@@ -1,0 +1,10 @@
+.venv/
+.cache/
+__pycache__/
+.pytest_cache/
+external/
+__simul__/
+results/**/simulator/
+.DS_Store
+.env
+.env.*

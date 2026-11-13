@@ -1,0 +1,49 @@
+{
+  "seed": 0,
+  "requested_training_steps": 2048,
+  "expected_training_steps": 2048,
+  "benchmark_commit": "21ed167cdfa3bca60cad28b01bff008654e16983",
+  "environment_commit": "6634d468c12d00d8d6b0950684bcd67a55f02551",
+  "argv": [
+    "/Users/erictan/Desktop/wind-farm/external/wfcrl-benchmark/algos/baseline_ippo.py",
+    "--seed",
+    "0",
+    "--env-id",
+    "Dec_Turb3_Row1_Floris",
+    "--total-timesteps",
+    "2048",
+    "--scenario",
+    "constant",
+    "--episode-length",
+    "150",
+    "--num-steps",
+    "2048",
+    "--load-coef",
+    "1",
+    "--no-track",
+    "--no-cuda"
+  ],
+  "torch_threads": 1,
+  "versions": {
+    "torch": "2.0.1",
+    "numpy": "1.26.4",
+    "FLORIS": "3.5",
+    "gymnasium": "0.29.1",
+    "pettingzoo": "1.24.3",
+    "tyro": "0.8.3",
+    "tensorboard": "2.11.2"
+  },
+  "paper_target": {
+    "table": 7,
+    "mean": 239.5,
+    "std": 2.4,
+    "seeds": 5
+  },
+  "protocol": "Unmodified upstream IPPO; deterministic final policy; 8 m/s, 270 degrees; load_coef=1; upstream 150-step horizon including reset.",
+  "execution_changes": [
+    "CPU with one Torch thread",
+    "online tracking disabled",
+    "isolated output directory",
+    "additional final deterministic evaluation"
+  ]
+}

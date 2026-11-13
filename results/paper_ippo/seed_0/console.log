@@ -1,0 +1,115 @@
+/Users/erictan/Desktop/wind-farm/.venv/lib/python3.11/site-packages/tyro/_fields.py:342: UserWarning: The field wandb_entity is annotated with type <class 'str'>, but the default value None has type <class 'NoneType'>. We'll try to handle this gracefully, but it may cause unexpected behavior.
+  warnings.warn(
+/Users/erictan/Desktop/wind-farm/.venv/lib/python3.11/site-packages/tyro/_fields.py:342: UserWarning: The field pretrained_models is annotated with type <class 'str'>, but the default value None has type <class 'NoneType'>. We'll try to handle this gracefully, but it may cause unexpected behavior.
+  warnings.warn(
+Evaluating at iteration 0
+Episode: 0 Score:  209.51057680711088
+model saved to runs/Dec_Turb3_Row1_Floris__baseline_ippo__constant_0__1794196857/baseline_ippo.cleanrl_model
+Evaluating at iteration 5
+Episode: 5 Score:  232.71850043703188
+Evaluating at iteration 10
+Episode: 10 Score:  237.61499126535088
+Evaluating at iteration 15
+Episode: 15 Score:  238.9597298886067
+Evaluating at iteration 20
+Episode: 20 Score:  239.51162242234727
+Evaluating at iteration 25
+Episode: 25 Score:  240.1659645171374
+Evaluating at iteration 30
+Episode: 30 Score:  240.4875776652494
+Evaluating at iteration 35
+Episode: 35 Score:  240.82247649929468
+Evaluating at iteration 40
+Episode: 40 Score:  241.45902105351576
+Evaluating at iteration 45
+Episode: 45 Score:  241.2493223268224
+Evaluating at iteration 50
+Episode: 50 Score:  241.32884003442504
+Evaluating at iteration 55
+Episode: 55 Score:  240.90399818125246
+Evaluating at iteration 60
+Episode: 60 Score:  241.13958806859875
+Evaluating at iteration 65
+Episode: 65 Score:  241.19460352122763
+Evaluating at iteration 70
+Episode: 70 Score:  241.3264953792797
+Evaluating at iteration 75
+Episode: 75 Score:  241.3830328378827
+Evaluating at iteration 80
+Episode: 80 Score:  241.39827988377522
+Evaluating at iteration 85
+Episode: 85 Score:  241.47931123070992
+Evaluating at iteration 90
+Episode: 90 Score:  241.45824048627122
+Evaluating at iteration 95
+Episode: 95 Score:  241.56423777747557
+model saved to runs/Dec_Turb3_Row1_Floris__baseline_ippo__constant_0__1794196857/baseline_ippo.cleanrl_model
+model saved to runs/Dec_Turb3_Row1_Floris__baseline_ippo__constant_0__1794196857/baseline_ippo.cleanrl_model
+model saved to runs/Dec_Turb3_Row1_Floris__baseline_ippo__constant_0__1794196857/baseline_ippo.cleanrl_model
+{
+  "score": 241.59439120212016,
+  "reward_power_sum": 278.22708172991923,
+  "reward_load_penalty_sum": 36.63269052779895,
+  "mean_farm_power_mw": 2.868166426423865,
+  "energy_mwh": 7.122613292285933,
+  "physical_control_intervals": 149,
+  "final_yaw_deg": [
+    32.45073699951172,
+    31.34372901916504,
+    -1.471106767654419
+  ],
+  "max_abs_yaw_deg": 32.45073699951172,
+  "yaw_target_travel_deg": 65.52560353279114,
+  "seed": 0,
+  "requested_training_steps": 200000,
+  "expected_training_action_rounds": 198656,
+  "benchmark_commit": "21ed167cdfa3bca60cad28b01bff008654e16983",
+  "environment_commit": "6634d468c12d00d8d6b0950684bcd67a55f02551",
+  "argv": [
+    "/Users/erictan/Desktop/wind-farm/external/wfcrl-benchmark/algos/baseline_ippo.py",
+    "--seed",
+    "0",
+    "--env-id",
+    "Dec_Turb3_Row1_Floris",
+    "--total-timesteps",
+    "200000",
+    "--scenario",
+    "constant",
+    "--episode-length",
+    "150",
+    "--num-steps",
+    "2048",
+    "--load-coef",
+    "1",
+    "--no-track",
+    "--no-cuda"
+  ],
+  "torch_threads": 1,
+  "versions": {
+    "torch": "2.0.1",
+    "numpy": "1.26.4",
+    "FLORIS": "3.5",
+    "gymnasium": "0.29.1",
+    "pettingzoo": "1.24.3",
+    "tyro": "0.8.3",
+    "tensorboard": "2.11.2"
+  },
+  "paper_target": {
+    "table": 7,
+    "mean": 239.5,
+    "std": 2.4,
+    "seeds": 5
+  },
+  "protocol": "Unmodified upstream IPPO; deterministic final policy; 8 m/s, 270 degrees; load_coef=1; upstream 150-step horizon including reset.",
+  "execution_changes": [
+    "CPU with one Torch thread",
+    "online tracking disabled",
+    "isolated output directory",
+    "additional final deterministic evaluation"
+  ],
+  "upstream_global_step": 199917,
+  "completed_training_action_rounds": 198656,
+  "global_step_note": "Upstream global_step also counts terminal agent cycles; optimizer batches count nonterminal action rounds.",
+  "wall_seconds": 619.6232847089996,
+  "status": "full_training_budget"
+}

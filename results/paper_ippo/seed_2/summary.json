@@ -1,0 +1,67 @@
+{
+  "score": 241.47513032362312,
+  "reward_power_sum": 277.9952435162244,
+  "reward_load_penalty_sum": 36.52011319260126,
+  "mean_farm_power_mw": 2.8657764700732926,
+  "energy_mwh": 7.116678234015344,
+  "physical_control_intervals": 149,
+  "final_yaw_deg": [
+    31.922964096069336,
+    31.83717918395996,
+    -3.656571626663208
+  ],
+  "max_abs_yaw_deg": 31.922964096069336,
+  "yaw_target_travel_deg": 67.4167149066925,
+  "seed": 2,
+  "requested_training_steps": 200000,
+  "expected_training_action_rounds": 198656,
+  "benchmark_commit": "21ed167cdfa3bca60cad28b01bff008654e16983",
+  "environment_commit": "6634d468c12d00d8d6b0950684bcd67a55f02551",
+  "argv": [
+    "/Users/erictan/Desktop/wind-farm/external/wfcrl-benchmark/algos/baseline_ippo.py",
+    "--seed",
+    "2",
+    "--env-id",
+    "Dec_Turb3_Row1_Floris",
+    "--total-timesteps",
+    "200000",
+    "--scenario",
+    "constant",
+    "--episode-length",
+    "150",
+    "--num-steps",
+    "2048",
+    "--load-coef",
+    "1",
+    "--no-track",
+    "--no-cuda"
+  ],
+  "torch_threads": 1,
+  "versions": {
+    "torch": "2.0.1",
+    "numpy": "1.26.4",
+    "FLORIS": "3.5",
+    "gymnasium": "0.29.1",
+    "pettingzoo": "1.24.3",
+    "tyro": "0.8.3",
+    "tensorboard": "2.11.2"
+  },
+  "paper_target": {
+    "table": 7,
+    "mean": 239.5,
+    "std": 2.4,
+    "seeds": 5
+  },
+  "protocol": "Unmodified upstream IPPO; deterministic final policy; 8 m/s, 270 degrees; load_coef=1; upstream 150-step horizon including reset.",
+  "execution_changes": [
+    "CPU with one Torch thread",
+    "online tracking disabled",
+    "isolated output directory",
+    "additional final deterministic evaluation"
+  ],
+  "upstream_global_step": 199917,
+  "completed_training_action_rounds": 198656,
+  "global_step_note": "Upstream global_step also counts terminal agent cycles; optimizer batches count nonterminal action rounds.",
+  "wall_seconds": 626.5062200000393,
+  "status": "full_training_budget"
+}

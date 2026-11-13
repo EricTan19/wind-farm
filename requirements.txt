@@ -1,0 +1,5 @@
+# The editable upstream installation supplies WFCRL, FLORIS, and their dependencies.
+# NumPy 1.x avoids compatibility problems with the paper's FLORIS 3.5 stack.
+numpy==1.26.4
+mpich==5.0.2
+-e ./external/wfcrl-env
