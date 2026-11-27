@@ -1,0 +1,70 @@
+{
+  "status": "completed",
+  "holdout_episodes": 12,
+  "seed_results": [
+    {
+      "seed": 0,
+      "shared_reward": {
+        "energy_kwh": 1795.5538991600185,
+        "commanded_yaw_deg": 12.160639327135868,
+        "mean_load_proxy": 0.2260457599917396,
+        "common_reward": 63.67122999133497
+      },
+      "difference_reward": {
+        "energy_kwh": 1835.6026604600308,
+        "commanded_yaw_deg": 45.352712204121055,
+        "mean_load_proxy": 0.22432449352453285,
+        "common_reward": 66.1260917446756
+      },
+      "difference_minus_shared": {
+        "energy_kwh": 40.0487613000123,
+        "commanded_yaw_deg": 33.192072876985186,
+        "mean_load_proxy": -0.0017212664672067446,
+        "common_reward": 2.454861753340637
+      }
+    },
+    {
+      "seed": 1,
+      "shared_reward": {
+        "energy_kwh": 1794.3397191024462,
+        "commanded_yaw_deg": 5.719265586434631,
+        "mean_load_proxy": 0.2262424375784349,
+        "common_reward": 63.74488724583599
+      },
+      "difference_reward": {
+        "energy_kwh": 1838.9052376751426,
+        "commanded_yaw_deg": 43.956018551625306,
+        "mean_load_proxy": 0.22427833024871072,
+        "common_reward": 66.10975308507284
+      },
+      "difference_minus_shared": {
+        "energy_kwh": 44.56551857269642,
+        "commanded_yaw_deg": 38.236752965190675,
+        "mean_load_proxy": -0.001964107329724185,
+        "common_reward": 2.364865839236849
+      }
+    },
+    {
+      "seed": 2,
+      "shared_reward": {
+        "energy_kwh": 1778.9912147512066,
+        "commanded_yaw_deg": 27.840395032893866,
+        "mean_load_proxy": 0.2255543929132934,
+        "common_reward": 63.25604577758374
+      },
+      "difference_reward": {
+        "energy_kwh": 1831.1905210260768,
+        "commanded_yaw_deg": 45.155759858402114,
+        "mean_load_proxy": 0.22304275136590176,
+        "common_reward": 65.98044335438904
+      },
+      "difference_minus_shared": {
+        "energy_kwh": 52.199306274870196,
+        "commanded_yaw_deg": 17.315364825508247,
+        "mean_load_proxy": -0.002511641547391641,
+        "common_reward": 2.724397576805295
+      }
+    }
+  ],
+  "transfer_seed_selected_before_training": 0
+}

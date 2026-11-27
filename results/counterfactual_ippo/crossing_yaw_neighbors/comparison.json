@@ -1,0 +1,132 @@
+{
+  "status": "completed",
+  "new_hold_replays": 3,
+  "evaluated_decisions": [
+    {
+      "minute": 19,
+      "turbine": 1,
+      "yaw_increment_deg": -0.5930178165435791,
+      "horizons": {
+        "60": {
+          "move_kwh": 32.14553200446257,
+          "hold_kwh": 32.23946763949919,
+          "move_minus_hold_kwh": -0.0939356350366225,
+          "per_turbine_move_minus_hold_kwh": [
+            -0.0939356350366225,
+            0.0,
+            0.0
+          ],
+          "higher_gross_energy": "hold"
+        },
+        "300": {
+          "move_kwh": 162.86928143607253,
+          "hold_kwh": 163.67680791769988,
+          "move_minus_hold_kwh": -0.8075264816273489,
+          "per_turbine_move_minus_hold_kwh": [
+            -0.36342868041874965,
+            -0.39971433766682196,
+            -0.044383463541777246
+          ],
+          "higher_gross_energy": "hold"
+        }
+      },
+      "ranking_reversed": false,
+      "maximum_pre_branch_power_difference_kw": 0.0
+    },
+    {
+      "minute": 20,
+      "turbine": 1,
+      "yaw_increment_deg": 1.1668179035186768,
+      "horizons": {
+        "60": {
+          "move_kwh": 31.118492620679863,
+          "hold_kwh": 30.9749121509126,
+          "move_minus_hold_kwh": 0.14358046976726158,
+          "per_turbine_move_minus_hold_kwh": [
+            0.14358046976726158,
+            0.0,
+            0.0
+          ],
+          "higher_gross_energy": "move"
+        },
+        "300": {
+          "move_kwh": 164.76220723597226,
+          "hold_kwh": 163.3967035764055,
+          "move_minus_hold_kwh": 1.365503659566759,
+          "per_turbine_move_minus_hold_kwh": [
+            0.6476340891526462,
+            0.6278681899176775,
+            0.09000138049643525
+          ],
+          "higher_gross_energy": "move"
+        }
+      },
+      "ranking_reversed": false,
+      "maximum_pre_branch_power_difference_kw": 0.0
+    },
+    {
+      "minute": 20,
+      "turbine": 2,
+      "yaw_increment_deg": 0.21893098950386047,
+      "horizons": {
+        "60": {
+          "move_kwh": 31.118492620679863,
+          "hold_kwh": 31.103868664635307,
+          "move_minus_hold_kwh": 0.014623956044556685,
+          "per_turbine_move_minus_hold_kwh": [
+            0.0,
+            0.014623956044556685,
+            0.0
+          ],
+          "higher_gross_energy": "move"
+        },
+        "300": {
+          "move_kwh": 164.76220723597226,
+          "hold_kwh": 164.59899908532063,
+          "move_minus_hold_kwh": 0.16320815065163785,
+          "per_turbine_move_minus_hold_kwh": [
+            0.0,
+            0.10062606769139393,
+            0.06258208296024392
+          ],
+          "higher_gross_energy": "move"
+        }
+      },
+      "ranking_reversed": false,
+      "maximum_pre_branch_power_difference_kw": 0.0
+    },
+    {
+      "minute": 21,
+      "turbine": 1,
+      "yaw_increment_deg": 1.1920745372772217,
+      "horizons": {
+        "60": {
+          "move_kwh": 32.52120654975038,
+          "hold_kwh": 32.39292901611372,
+          "move_minus_hold_kwh": 0.12827753363665906,
+          "per_turbine_move_minus_hold_kwh": [
+            0.12827753363665906,
+            0.0,
+            0.0
+          ],
+          "higher_gross_energy": "move"
+        },
+        "300": {
+          "move_kwh": 168.03032302686913,
+          "hold_kwh": 166.79366136550985,
+          "move_minus_hold_kwh": 1.236661661359264,
+          "per_turbine_move_minus_hold_kwh": [
+            0.5377543792717177,
+            0.6052531530592375,
+            0.09365412902830883
+          ],
+          "higher_gross_energy": "move"
+        }
+      },
+      "ranking_reversed": false,
+      "maximum_pre_branch_power_difference_kw": 0.0
+    }
+  ],
+  "ranking_reversals": 0,
+  "scope": "Descriptive results for nearby decisions from one frozen policy seed and one wind sequence."
+}

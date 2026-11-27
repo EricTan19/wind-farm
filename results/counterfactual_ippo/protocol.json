@@ -1,0 +1,325 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "transfer_seed": 0,
+  "updates": 128,
+  "episodes_per_update": 32,
+  "decisions_per_episode": 30,
+  "joint_training_decisions_per_seed_arm": 122880,
+  "ppo": {
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "minibatch": 240,
+    "epochs": 5,
+    "clip": 0.2,
+    "hidden_layers": [
+      64,
+      64
+    ]
+  },
+  "source_sha256": {
+    "train_counterfactual_ippo.py": "28c0dabe558c2d437b20f414f13aa12b4558dfc1473c297a2e9d2003f6dc1797",
+    "counterfactual_wake.py": "390ee64dc083aed2ffd5b0cbb3db8326e28945e5cb776b2baad7242cbc4689bd",
+    "external/wfcrl-benchmark/data/smarteole.csv": "5f177770b9a2670bebb1096ea4ee0cb15308991ee647e31f627ec7114133e5c8",
+    "results/ablaincourt_zero_yaw/floris.yaml": "0a75a9b35ecd648b48325003bcb4c23c6ebae5b5ab4c76addf5a93d5c74505c5"
+  },
+  "training_windows": 15158,
+  "floris_holdout": [
+    {
+      "start": "2018-01-24T10:20:00",
+      "regime": "crosses_270",
+      "samples": [
+        [
+          11.816666666666668,
+          268.0594163744196
+        ],
+        [
+          11.743333333333332,
+          268.67300868365595
+        ],
+        [
+          12.156666666666666,
+          275.42253230670667
+        ]
+      ]
+    },
+    {
+      "start": "2018-04-03T18:40:00",
+      "regime": "crosses_270",
+      "samples": [
+        [
+          6.33,
+          265.27166681018366
+        ],
+        [
+          6.684,
+          270.1948154544284
+        ],
+        [
+          7.151999999999999,
+          268.3644650454488
+        ]
+      ]
+    },
+    {
+      "start": "2018-08-07T14:20:00",
+      "regime": "crosses_270",
+      "samples": [
+        [
+          6.3100000000000005,
+          275.71
+        ],
+        [
+          5.895,
+          272.005
+        ],
+        [
+          5.675000000000001,
+          263.25
+        ]
+      ]
+    },
+    {
+      "start": "2018-12-08T15:30:00",
+      "regime": "crosses_270",
+      "samples": [
+        [
+          11.492,
+          268.7320430762572
+        ],
+        [
+          11.959999999999999,
+          267.1449370105403
+        ],
+        [
+          12.623999999999999,
+          273.2796707691186
+        ]
+      ]
+    },
+    {
+      "start": "2018-01-20T02:30:00",
+      "regime": "above_270",
+      "samples": [
+        [
+          7.27,
+          281.81979477044194
+        ],
+        [
+          7.6575,
+          281.11479351350386
+        ],
+        [
+          8.1125,
+          276.3911347315167
+        ]
+      ]
+    },
+    {
+      "start": "2018-03-31T12:10:00",
+      "regime": "above_270",
+      "samples": [
+        [
+          5.43,
+          282.64245163369685
+        ],
+        [
+          5.7925,
+          282.04813621734195
+        ],
+        [
+          6.0225,
+          275.9470696448782
+        ]
+      ]
+    },
+    {
+      "start": "2018-08-19T06:20:00",
+      "regime": "above_270",
+      "samples": [
+        [
+          5.662,
+          278.0920639628192
+        ],
+        [
+          5.532,
+          274.9619406186528
+        ],
+        [
+          5.694,
+          273.70792152113825
+        ]
+      ]
+    },
+    {
+      "start": "2018-12-05T23:10:00",
+      "regime": "above_270",
+      "samples": [
+        [
+          5.75,
+          280.05999999999995
+        ],
+        [
+          6.55,
+          280.0
+        ],
+        [
+          6.56,
+          274.35
+        ]
+      ]
+    },
+    {
+      "start": "2018-01-23T09:50:00",
+      "regime": "below_270",
+      "samples": [
+        [
+          8.285,
+          258.96101281732786
+        ],
+        [
+          8.2025,
+          265.02001042590837
+        ],
+        [
+          9.155,
+          262.7570456430516
+        ]
+      ]
+    },
+    {
+      "start": "2018-03-23T12:10:00",
+      "regime": "below_270",
+      "samples": [
+        [
+          6.9125,
+          260.97630517542495
+        ],
+        [
+          7.885,
+          264.19128935370264
+        ],
+        [
+          7.5200000000000005,
+          259.7604921638027
+        ]
+      ]
+    },
+    {
+      "start": "2018-07-30T08:30:00",
+      "regime": "below_270",
+      "samples": [
+        [
+          6.734,
+          259.14187355109004
+        ],
+        [
+          6.582000000000001,
+          260.95832149530906
+        ],
+        [
+          6.4375,
+          255.97399783137433
+        ]
+      ]
+    },
+    {
+      "start": "2018-11-30T06:40:00",
+      "regime": "below_270",
+      "samples": [
+        [
+          5.56,
+          265.18999999999994
+        ],
+        [
+          6.64,
+          259.49
+        ],
+        [
+          7.085,
+          259.62
+        ]
+      ]
+    }
+  ],
+  "native_test": [
+    {
+      "start": "2019-12-11T14:40:00",
+      "regime": "crosses_270",
+      "samples": [
+        [
+          6.9799999999999995,
+          274.63480457971855
+        ],
+        [
+          7.087999999999999,
+          270.0320156948243
+        ],
+        [
+          7.098000000000001,
+          265.08165778731023
+        ]
+      ]
+    },
+    {
+      "start": "2019-12-20T14:30:00",
+      "regime": "above_270",
+      "samples": [
+        [
+          9.86,
+          284.8776467040021
+        ],
+        [
+          8.081999999999999,
+          282.1866343267212
+        ],
+        [
+          8.66,
+          278.4457573407453
+        ]
+      ]
+    },
+    {
+      "start": "2019-11-04T15:20:00",
+      "regime": "below_270",
+      "samples": [
+        [
+          7.314,
+          266.659991142476
+        ],
+        [
+          7.62,
+          265.4541799928207
+        ],
+        [
+          7.290000000000001,
+          262.23928043256814
+        ]
+      ]
+    }
+  ],
+  "wind_selection": "SMARTEOLE before 2018 for training; 2018 for FLORIS holdout, 2019\u20132020 for FAST.Farm test. Bearings shifted by +60 degrees to the row sector. Each native case is the middle eligible record in its alignment regime, separated from other cases by at least 24 hours. No outcomes used.",
+  "reward": "Mean WFCRL normalized power minus local rotor load proxy integrated by time within the decision. Both arms use the same farm reward calculation. Difference arm subtracts the reward if only that turbine keeps its previous feasible target; other applied targets and wind stay fixed. Counterfactual evaluations never advance the plant.",
+  "observations": "Each actor sees its own commanded heading and available turn allowance, plus shared current upstream speed and direction. Independent actor/critic networks.",
+  "constraints": {
+    "decision_interval_s": 60,
+    "increment_bound_deg": 5.0,
+    "heading_bound_deg_from_270": 25.0,
+    "native_warmup_s": 300,
+    "yaw_rate_demand_deg_s": 0.3,
+    "commanded_travel_per_second_deg": 0.03
+  },
+  "prepared_sha256": {
+    "lookup.json": "5875294d2634d0f47c55b94ddd53c68ec06a98110dd3cf303519edf9387e3b62",
+    "training_grid.npy": "4676cb397496c4504c2cd8e446f51364c16f8b537ae01c0ed3886666d09cc3db",
+    "native/crosses_270/direction.wnd": "b3cccae13da2dcad38ed7fd154e5fa7963161e572247abb8834c8d497af5fc0b",
+    "native/above_270/direction.wnd": "628e750fa71223bd398e1b26e795412ab6f90fbb84287752b4b449b93f4e014e",
+    "native/below_270/direction.wnd": "1679fe819d548c0f2c5172882367e545759acb2cc5da03a2cfb351110d03a71b",
+    "training_winds.npy": "9f62a2e1a76cb725518966738fc3e72edc70d9138c759cc53bf64bc4ab79c317"
+  },
+  "wfcrl_environment_commit": "6634d468c12d00d8d6b0950684bcd67a55f02551"
+}

@@ -1,0 +1,79 @@
+{
+  "training_protocol_sha256": "a99497898f5b2097d98fc4516e69d9ecbea2c7c28bff61273b11e16f8d13dcad",
+  "episodes": [
+    {
+      "start": "2019-12-11T14:40:00",
+      "regime": "crosses_270",
+      "samples": [
+        [
+          6.9799999999999995,
+          274.63480457971855
+        ],
+        [
+          7.087999999999999,
+          270.0320156948243
+        ],
+        [
+          7.098000000000001,
+          265.08165778731023
+        ]
+      ]
+    },
+    {
+      "start": "2019-12-20T14:30:00",
+      "regime": "above_270",
+      "samples": [
+        [
+          9.86,
+          284.8776467040021
+        ],
+        [
+          8.081999999999999,
+          282.1866343267212
+        ],
+        [
+          8.66,
+          278.4457573407453
+        ]
+      ]
+    },
+    {
+      "start": "2019-11-04T15:20:00",
+      "regime": "below_270",
+      "samples": [
+        [
+          7.314,
+          266.659991142476
+        ],
+        [
+          7.62,
+          265.4541799928207
+        ],
+        [
+          7.290000000000001,
+          262.23928043256814
+        ]
+      ]
+    }
+  ],
+  "seed": 0,
+  "checkpoint_sha256": {
+    "shared_reward": "c200d2eed383cbaa4919d63ffbb4a59958219cf214078045d7d2cc50d1d06c3a",
+    "difference_reward": "f61da6e22a1c7e93249724993ef4cf641655d394fa73f50c739bc6938b3ed4f9"
+  },
+  "scored_duration_s": 1800,
+  "warmup_s": 300,
+  "threads_per_worker": 3,
+  "floris_lookup": "Direct steady-state FLORIS optimum over upstream heading pairs at the nearest speed/direction knot. Downstream turbine faces observed wind.",
+  "greedy_alignment": "Set all three heading goals to the observed upstream wind direction.",
+  "native_observations": "Causal turbine-1 hub speed and direction at the decision boundary. Every controller uses the same observation and target constraints.",
+  "load_indicator": "Mean absolute six native blade-root moments, scaled by 1e7.",
+  "source_sha256": {
+    "run_counterfactual_fastfarm.py": "cdb3ec02bc2ad9169c55882a24dcac4fb24f6d0bf6dd2c4a60d4485a1ed40907",
+    "fastfarm_backend.py": "e15122ef44ec17e5f6a8d208a1260cdc0dfa4d3f532cb94aee269c56d4cbf127",
+    "train_counterfactual_ippo.py": "28c0dabe558c2d437b20f414f13aa12b4558dfc1473c297a2e9d2003f6dc1797",
+    "counterfactual_wake.py": "390ee64dc083aed2ffd5b0cbb3db8326e28945e5cb776b2baad7242cbc4689bd",
+    "external/fastfarm-runtime/bin/FAST.Farm": "bed9651e19daf8ee6402100ff22b90867b756d96b72495ef9ee90df677a88d3f",
+    "external/fastfarm-controllers/build.json": "40465d8e9d4b0705499de5e09f2f1ffc5691c6448b51648bb6bf33185559b800"
+  }
+}

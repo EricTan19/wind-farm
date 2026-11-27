@@ -1,0 +1,92 @@
+[
+  {
+    "updates": 1,
+    "joint_training_steps": 960,
+    "training_grid_queries": 15360,
+    "wall_seconds": 0.08820841694250703,
+    "holdout_grid_mean_energy_kwh": 1805.5258787046623,
+    "holdout_grid_mean_common_reward": 64.35016302456854,
+    "holdout_grid_mean_commanded_yaw_deg": 5.300535405559155,
+    "holdout_grid_mean_mean_load_proxy": 0.22713520199034257
+  },
+  {
+    "updates": 16,
+    "joint_training_steps": 15360,
+    "training_grid_queries": 245760,
+    "wall_seconds": 1.1985576669685543,
+    "holdout_grid_mean_energy_kwh": 1829.6616987278976,
+    "holdout_grid_mean_common_reward": 65.89755078430879,
+    "holdout_grid_mean_commanded_yaw_deg": 33.438949465906866,
+    "holdout_grid_mean_mean_load_proxy": 0.22126705987561016
+  },
+  {
+    "updates": 32,
+    "joint_training_steps": 30720,
+    "training_grid_queries": 491520,
+    "wall_seconds": 2.350350334076211,
+    "holdout_grid_mean_energy_kwh": 1840.5413368484496,
+    "holdout_grid_mean_common_reward": 66.21928061648424,
+    "holdout_grid_mean_commanded_yaw_deg": 34.16607190129192,
+    "holdout_grid_mean_mean_load_proxy": 0.2204924228510821
+  },
+  {
+    "updates": 48,
+    "joint_training_steps": 46080,
+    "training_grid_queries": 737280,
+    "wall_seconds": 3.5560227090027183,
+    "holdout_grid_mean_energy_kwh": 1833.0449753791956,
+    "holdout_grid_mean_common_reward": 66.13212764933962,
+    "holdout_grid_mean_commanded_yaw_deg": 40.40310559846306,
+    "holdout_grid_mean_mean_load_proxy": 0.22180073656836785
+  },
+  {
+    "updates": 64,
+    "joint_training_steps": 61440,
+    "training_grid_queries": 983040,
+    "wall_seconds": 4.738143916940317,
+    "holdout_grid_mean_energy_kwh": 1840.2811812483424,
+    "holdout_grid_mean_common_reward": 66.34367965917139,
+    "holdout_grid_mean_commanded_yaw_deg": 39.456215589283964,
+    "holdout_grid_mean_mean_load_proxy": 0.22229254858240774
+  },
+  {
+    "updates": 80,
+    "joint_training_steps": 76800,
+    "training_grid_queries": 1228800,
+    "wall_seconds": 5.955896625062451,
+    "holdout_grid_mean_energy_kwh": 1842.9926501993239,
+    "holdout_grid_mean_common_reward": 66.470930872445,
+    "holdout_grid_mean_commanded_yaw_deg": 36.744933201054415,
+    "holdout_grid_mean_mean_load_proxy": 0.22261783546451833
+  },
+  {
+    "updates": 96,
+    "joint_training_steps": 92160,
+    "training_grid_queries": 1474560,
+    "wall_seconds": 7.131965291919187,
+    "holdout_grid_mean_energy_kwh": 1847.0174755582304,
+    "holdout_grid_mean_common_reward": 66.73815968718962,
+    "holdout_grid_mean_commanded_yaw_deg": 44.333111458939186,
+    "holdout_grid_mean_mean_load_proxy": 0.22266156489680877
+  },
+  {
+    "updates": 112,
+    "joint_training_steps": 107520,
+    "training_grid_queries": 1720320,
+    "wall_seconds": 8.30109529197216,
+    "holdout_grid_mean_energy_kwh": 1847.6140238731025,
+    "holdout_grid_mean_common_reward": 66.75888918818227,
+    "holdout_grid_mean_commanded_yaw_deg": 46.00858087457406,
+    "holdout_grid_mean_mean_load_proxy": 0.22288414562046358
+  },
+  {
+    "updates": 128,
+    "joint_training_steps": 122880,
+    "training_grid_queries": 1966080,
+    "wall_seconds": 9.439415541943163,
+    "holdout_grid_mean_energy_kwh": 1847.2922983040628,
+    "holdout_grid_mean_common_reward": 66.75713612986091,
+    "holdout_grid_mean_commanded_yaw_deg": 45.155759858402114,
+    "holdout_grid_mean_mean_load_proxy": 0.22323504665102778
+  }
+]

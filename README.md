@@ -1,8 +1,48 @@
-# Wind farm wake steering baseline
+# Wind farm wake steering with counterfactual IPPO
 
-The first working baseline is a zero-yaw policy in WFCRL with FLORIS 3.5.
-It starts all turbines at zero yaw and sends zero yaw increments throughout a
-constant-inflow episode. Python dependencies are installed locally in `.venv`.
+Can turbine-specific reward feedback help independent PPO (IPPO) steer a wind
+farm's wakes? We trained two matched policies for a row of three turbines in
+steady-state FLORIS and evaluated their frozen checkpoints in dynamic FAST.Farm.
+
+## Final dynamic comparison
+
+The four controllers ran on the same three held-out, changing-wind sequences.
+Each run scored 30 minutes after a five-minute warmup. The two IPPO variants
+used three matched training seeds each. The two deterministic baselines ran
+once per wind, for **24 rollouts** in total.
+
+| Controller | Mean farm energy | Mean measured yaw travel |
+| --- | ---: | ---: |
+| Greedy wind alignment | 1,842.4 kWh | 52.6° |
+| Static FLORIS lookup | **1,958.5 kWh** | 97.7° |
+| Shared-reward IPPO | 1,865.5 kWh | **24.5°** |
+| Counterfactual IPPO | 1,902.3 kWh | 53.5° |
+
+Counterfactual IPPO generated **1.98% more energy** than shared-reward IPPO with
+**29.0° more measured yaw travel** per run on average. It won six of nine
+matched seed–wind comparisons on energy. It lost on the wind that crossed the
+turbine-row alignment for all three seeds. Versus greedy alignment, it generated
+**3.26% more energy** with 0.9° more yaw travel. Static lookup produced the most
+energy on each wind. The three wind sequences support a comparison for these
+conditions, with limited evidence for generalization.
+
+In steady-state FLORIS, counterfactual IPPO generated **2.55% more energy** than
+shared-reward IPPO across three seeds and 12 held-out winds. In four paired
+FAST.Farm replays around the crossing, scoring five minutes instead of one
+captured downstream power differences and preserved all four move-versus-hold
+energy rankings. The replay used one wind and one policy seed.
+
+- [Final dynamic results, including each rollout and paired differences](results/counterfactual_ippo/native_multiseed/comparison.json)
+- [Steady-state results](results/counterfactual_ippo/floris_comparison.json)
+- [Crossing replay results](results/counterfactual_ippo/crossing_yaw_neighbors/comparison.json)
+- [Five-seed WFCRL paper reproduction](results/paper_ippo/comparison.json)
+
+The dynamic comparison integrates measured generator power over the scored
+window and sums measured yaw travel over all three turbines. All 24 rollouts
+obeyed the commanded heading, increment and travel bounds. The 0.3°/s yaw rate
+demand was exceeded by measured motion in 21 runs, with a peak of 0.4705°/s.
+The blade-root load indicator is a comparison metric. Fatigue limits were
+outside the evaluation scope.
 
 ## Run the baseline
 
@@ -66,11 +106,11 @@ original evaluation protocol. The upstream source is unmodified.
 .venv/bin/python -m pip check
 ```
 
-All three tests passed: energy integration and its zero-power limit, rejection of
-invalid integration inputs, and reproducible three-turbine rollouts with downstream
-wake losses. Every baseline run also checks the requested wind conditions, zero
-yaw, native W-to-MW conversion, constant power under constant inflow, and exact
-episode completion.
+The tests cover energy units and the zero-power case, invalid integration inputs,
+repeatable rollouts with downstream wake losses, yaw sign, hold-action reward
+calculation, and wind timing. Every baseline run also checks the requested wind
+conditions, zero yaw, native W-to-MW conversion, constant power under constant
+inflow, and exact episode completion.
 
 WFCRL imports MPI even for FLORIS. In a restricted Codex sandbox, MPI initialization
 fails with `OFI call ep_enable failed ... Operation not permitted`; run with the
@@ -92,23 +132,15 @@ does not already exist:
 git clone https://github.com/ifpen/wfcrl-env.git external/wfcrl-env
 git -C external/wfcrl-env checkout 6634d468c12d00d8d6b0950684bcd67a55f02551
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements-lock.txt
+.venv/bin/python -m pip install --no-deps -r requirements-lock.txt
 ```
 
 `requirements-lock.txt` records the installed versions and pins the OpenFAST
 toolbox source dependency. `requirements.txt` is the shorter, less restrictive
-dependency specification. The MPICH wheel provides MPI locally without changing
-the system's MPI installation. NumPy is pinned to 1.26.4 for the older FLORIS stack.
-
-## Dynamic baseline status
-
-FAST.Farm has not been built or run. Its bundled controller libraries are Windows
-x86-64 DLLs, which cannot run on this Apple Silicon machine. The upstream native
-build uses Conda's OpenFAST 3.5.3 plus CMake, a Fortran compiler, and compatible
-MPI libraries; CMake and a Fortran compiler are not currently on PATH.
-
-The next milestone is a native FAST.Farm build and a zero-yaw dynamic rollout.
-FLORIS results above establish the steady-state installation baseline only.
+dependency specification. Install the lock with `--no-deps` because it lists the
+transitive dependencies explicitly and WFCRL declares an unpinned URL for the
+same OpenFAST toolbox. The MPICH wheel provides MPI for the steady-state setup.
+NumPy is pinned to 1.26.4 for the older FLORIS stack.
 
 ## Explore wake steering
 
@@ -165,7 +197,7 @@ as the installed baseline. Both upstream repositories remain unmodified.
 ```sh
 git clone https://github.com/ifpen/wfcrl-benchmark.git external/wfcrl-benchmark
 git -C external/wfcrl-benchmark checkout 21ed167cdfa3bca60cad28b01bff008654e16983
-.venv/bin/python -m pip install -r requirements-reproduction-lock.txt
+.venv/bin/python -m pip install --no-deps -r requirements-reproduction-lock.txt
 .venv/bin/python reproduce_paper.py --seeds 0 1 2 3 4 --timesteps 200000 --jobs 5
 .venv/bin/python report_reproduction.py
 ```
@@ -205,6 +237,91 @@ The official PyTorch 2.0.1 macOS arm64 wheel has an internal WHEEL tag declaring
 x86-64. Consequently `pip check` reports a platform-tag mismatch in this training
 environment. The installed `_C` binary is verified as Mach-O arm64 and the
 training pipeline executes successfully. Package metadata has not been modified.
+
+## Counterfactual IPPO method
+
+Every minute, each actor observes its current yaw target, remaining turn
+allowance and the common upstream wind estimate, then proposes a yaw increment.
+The projection limits targets to ±25° around 270°, increments to ±5° per
+decision and cumulative commanded travel to 0.03° per second per turbine.
+Turning alters future headings and wake conditions. FAST.Farm simulates the
+actuator motion and wake propagation that a steady-state lookup omits.
+
+Both IPPO variants use the same architecture, training budget, wind draws and
+power-and-load reward calculation. For each turbine, counterfactual IPPO
+subtracts the predicted reward if it held its previous yaw target while the
+other two applied their chosen targets. The hold evaluations use the
+FLORIS-derived training grid. SMARTEOLE wind observations from the pinned
+WFCRL benchmark supply the inflow. Bearings are shifted into the row sector,
+and the simulator computes the power response to each controller's commands.
+The archived [training protocol](results/counterfactual_ippo/protocol.json)
+records the exact data split, constraints and input hashes.
+
+## Set up FAST.Farm on Apple Silicon
+
+From the repository root, follow [Recreate the environment](#recreate-the-environment)
+for Python 3.11 and the pinned `external/wfcrl-env` checkout. Clone the benchmark
+at the revision listed in [the paper reproduction setup](#reproduce-the-papers-ippo-experiment)
+and install `requirements-reproduction-lock.txt` for PyTorch and the simulator
+Python dependencies. The native setup below requires an arm64 Conda installation
+and Apple's Command Line Tools (`xcode-select --install` if missing).
+
+```sh
+conda create --yes --prefix "$PWD/external/fastfarm-runtime" \
+  --file requirements-fastfarm-osx-arm64.txt
+conda run --prefix "$PWD/external/fastfarm-runtime" \
+  "$PWD/.venv/bin/python" scripts/build_fastfarm_controllers.py
+```
+
+The Conda lock installs OpenFAST 3.5.3, MPICH 5.0.2 and GNU Fortran. The build
+script applies the controller patches to copies of the pinned WFCRL Fortran
+sources, then compiles with that runtime's `mpifort`. It clamps yaw-rate
+demand, initializes MPI command buffers, and removes a write to an unused
+global output. It records source and binary hashes in
+`external/fastfarm-controllers/build.json`. The generated libraries retain the
+`.dll` names expected by the WFCRL input files and contain native macOS code.
+The runtime and generated case files are local to each checkout.
+
+In a regular terminal that permits local MPI connections, check the install
+with a saved counterfactual checkpoint. This runs a 30-second warmup and scores
+one minute using the published crossing wind.
+
+```sh
+export FI_PROVIDER=tcp FI_TCP_IFACE=lo HYDRA_IFACE=lo0 MPIR_CVAR_OFI_SKIP_IPV6=1
+.venv/bin/python run_counterfactual_fastfarm.py \
+  --smoke --worker crosses_270 difference_reward
+```
+
+The smoke report is written to
+`results/counterfactual_ippo/native/crosses_270/smoke/summary.json`.
+
+## Rerun the matched comparison
+
+Use a fresh output directory to preserve the archived results and their
+original runtime hashes. To evaluate the saved policies, copy the published
+training inputs and checkpoints. Run the initial four controllers, then add
+the two remaining training seed pairs. The extension reuses the deterministic
+baseline runs and writes the combined report.
+
+```sh
+saved=results/counterfactual_ippo
+rerun=$(mktemp -d)
+mkdir -p "$rerun/native"
+cp "$saved"/{protocol.json,floris_comparison.json,lookup.json,training_grid.npy,training_winds.npy} "$rerun/"
+cp -R "$saved/training" "$rerun/"
+for regime in crosses_270 above_270 below_270; do
+  mkdir -p "$rerun/native/$regime"
+  cp "$saved/native/$regime/direction.wnd" "$rerun/native/$regime/"
+done
+.venv/bin/python run_counterfactual_fastfarm.py --output "$rerun"
+.venv/bin/python run_counterfactual_fastfarm_multiseed.py --output "$rerun"
+```
+
+The combined results are in `$rerun/native_multiseed/comparison.json`.
+To retrain both IPPO variants from scratch, run
+`.venv/bin/python train_counterfactual_ippo.py --output results/retrained` and use
+that directory for both dynamic evaluation commands. Full rollouts take
+substantially longer than the smoke check.
 
 ## Sources
 
