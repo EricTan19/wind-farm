@@ -1,0 +1,142 @@
+{
+  "simulator": "direct FLORIS",
+  "policies": [
+    {
+      "policy": "greedy_alignment",
+      "mean_energy_kwh": 1725.4412987914557,
+      "mean_commanded_yaw_deg": 44.276786802313694,
+      "mean_load_proxy": 0.23174418314867928,
+      "episodes": [
+        {
+          "start": "2018-01-24T10:20:00",
+          "energy_kwh": 4645.58986055464,
+          "commanded_yaw_deg": 27.91109867360251
+        },
+        {
+          "start": "2018-04-03T18:40:00",
+          "energy_kwh": 741.7951605872832,
+          "commanded_yaw_deg": 34.445496729122056
+        },
+        {
+          "start": "2018-08-07T14:20:00",
+          "energy_kwh": 590.3235302588068,
+          "commanded_yaw_deg": 54.50999999999988
+        },
+        {
+          "start": "2018-12-08T15:30:00",
+          "energy_kwh": 4579.539790714282,
+          "commanded_yaw_deg": 26.969390244114095
+        },
+        {
+          "start": "2018-01-20T02:30:00",
+          "energy_kwh": 1839.688537493667,
+          "commanded_yaw_deg": 51.74536442810165
+        },
+        {
+          "start": "2018-03-31T12:10:00",
+          "energy_kwh": 729.718161761402,
+          "commanded_yaw_deg": 58.013500867546554
+        },
+        {
+          "start": "2018-08-19T06:20:00",
+          "energy_kwh": 507.30446678131756,
+          "commanded_yaw_deg": 37.42861921350061
+        },
+        {
+          "start": "2018-12-05T23:10:00",
+          "energy_kwh": 891.6874315218874,
+          "commanded_yaw_deg": 47.309999999999604
+        },
+        {
+          "start": "2018-01-23T09:50:00",
+          "energy_kwh": 2321.2389757899064,
+          "commanded_yaw_deg": 58.08284872232832
+        },
+        {
+          "start": "2018-03-23T12:10:00",
+          "energy_kwh": 1565.9892128309666,
+          "commanded_yaw_deg": 50.00842857825796
+        },
+        {
+          "start": "2018-07-30T08:30:00",
+          "energy_kwh": 1222.0600697888497,
+          "commanded_yaw_deg": 52.97669417119113
+        },
+        {
+          "start": "2018-11-30T06:40:00",
+          "energy_kwh": 1070.3603874144558,
+          "commanded_yaw_deg": 31.91999999999996
+        }
+      ]
+    },
+    {
+      "policy": "floris_lookup",
+      "mean_energy_kwh": 1906.0659945643054,
+      "mean_commanded_yaw_deg": 82.68477243494257,
+      "mean_load_proxy": 0.2217780129154077,
+      "episodes": [
+        {
+          "start": "2018-01-24T10:20:00",
+          "energy_kwh": 5092.215441906194,
+          "commanded_yaw_deg": 117.3036995578675
+        },
+        {
+          "start": "2018-04-03T18:40:00",
+          "energy_kwh": 838.0370839962536,
+          "commanded_yaw_deg": 119.48183224304069
+        },
+        {
+          "start": "2018-08-07T14:20:00",
+          "energy_kwh": 685.6683924396356,
+          "commanded_yaw_deg": 126.16999999999996
+        },
+        {
+          "start": "2018-12-08T15:30:00",
+          "energy_kwh": 5106.765590924114,
+          "commanded_yaw_deg": 116.98979674803803
+        },
+        {
+          "start": "2018-01-20T02:30:00",
+          "energy_kwh": 1973.6328289547791,
+          "commanded_yaw_deg": 55.74536442810165
+        },
+        {
+          "start": "2018-03-31T12:10:00",
+          "energy_kwh": 798.9877491779041,
+          "commanded_yaw_deg": 65.51350086754655
+        },
+        {
+          "start": "2018-08-19T06:20:00",
+          "energy_kwh": 632.1845761966428,
+          "commanded_yaw_deg": 53.06036336222371
+        },
+        {
+          "start": "2018-12-05T23:10:00",
+          "energy_kwh": 1010.0809294939373,
+          "commanded_yaw_deg": 55.06999999999982
+        },
+        {
+          "start": "2018-01-23T09:50:00",
+          "energy_kwh": 2571.842151013655,
+          "commanded_yaw_deg": 62.50487435698403
+        },
+        {
+          "start": "2018-03-23T12:10:00",
+          "energy_kwh": 1731.0144741283304,
+          "commanded_yaw_deg": 70.41364927995778
+        },
+        {
+          "start": "2018-07-30T08:30:00",
+          "energy_kwh": 1278.0941917257692,
+          "commanded_yaw_deg": 67.5441883755513
+        },
+        {
+          "start": "2018-11-30T06:40:00",
+          "energy_kwh": 1154.2685248144478,
+          "commanded_yaw_deg": 82.41999999999996
+        }
+      ]
+    }
+  ],
+  "episodes": 12
+}

@@ -8,3 +8,24 @@ results/**/simulator/
 .DS_Store
 .env
 .env.*
+
+# Track the published experiment inputs, checkpoints and reports.
+/results/counterfactual_ippo/**
+!/results/counterfactual_ippo/**/
+!/results/counterfactual_ippo/protocol.json
+!/results/counterfactual_ippo/lookup.json
+!/results/counterfactual_ippo/training_grid.npy
+!/results/counterfactual_ippo/training_winds.npy
+!/results/counterfactual_ippo/floris_baseline_check.json
+!/results/counterfactual_ippo/floris_comparison.json
+!/results/counterfactual_ippo/training/*/seed_*/agents.pt
+!/results/counterfactual_ippo/training/*/seed_*/summary.json
+!/results/counterfactual_ippo/training/*/seed_*/learning_curve.json
+!/results/counterfactual_ippo/native/*/direction.wnd
+!/results/counterfactual_ippo/native/protocol.json
+!/results/counterfactual_ippo/native/comparison.json
+!/results/counterfactual_ippo/native/comparison.csv
+!/results/counterfactual_ippo/native_multiseed/protocol.json
+!/results/counterfactual_ippo/native_multiseed/comparison.json
+!/results/counterfactual_ippo/crossing_yaw_replay/comparison.json
+!/results/counterfactual_ippo/crossing_yaw_neighbors/comparison.json
