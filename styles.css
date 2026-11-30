@@ -67,6 +67,16 @@ p { margin: 0 0 14px; }
 .method-symbol { color: var(--evergreen); font: 1.6rem/1 var(--display); margin-bottom: 18px; }
 .method-grid p, .findings article > p:last-child { color: var(--muted); font-size: .95rem; margin-bottom: 0; }
 .split-note { color: var(--muted); font-size: .82rem; margin: 28px 0 0; border-top: 1px solid var(--line); padding-top: 12px; }
+.control-equations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; padding: 16px 20px; background: #dde7dd; border-radius: 5px; }
+.control-equations p { margin: 0; display: grid; gap: 3px; }
+.control-equations strong { color: var(--evergreen); font-size: .76rem; }
+.control-equations span { font: 1.18rem/1.5 var(--display); white-space: nowrap; }
+.baseline-grid { margin-top: 0; }
+.learning-rewards { display: grid; grid-template-columns: 1fr 1fr; gap: 25px 42px; padding-block: 18px; border-block: 1px solid #aebeb2; }
+.learning-rewards p, .learning-split { color: var(--muted); font-size: .95rem; }
+.learning-rewards p { margin: 0; }
+.learning-split { margin: 14px 0 24px; }
+.evidence-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 13px; }
 .section-header { display: grid; grid-template-columns: 1.1fr .72fr; gap: clamp(25px, 7vw, 115px); align-items: end; margin-bottom: 27px; }
 .section-header > p { margin: 0; max-width: 495px; }
 .table-wrap { overflow-x: auto; }
@@ -189,6 +199,7 @@ figcaption { padding: 12px 22px; border-top: 1px solid #e0e6dc; color: var(--mut
   .scope-grid div { padding-left: 12px; }
   .scope-grid div:nth-child(odd) { padding-left: 0; border-left: 0; }
   .method-grid, .findings { gap: 22px; grid-template-columns: 1fr; margin-top: 25px; }
+  .control-equations, .learning-rewards { grid-template-columns: 1fr; }
   .method-symbol { margin-bottom: 12px; }
   .experiment-table table { min-width: 520px; }
   .figure-grid { grid-template-columns: 1fr; }
