@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c21">
+  <meta name="description" content="A Turb3Row1 research project comparing shared and counterfactual IPPO rewards under changing winds. Explore 45-minute FAST.Farm results by wind trace.">
+  <title>Wake steering under changing winds</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="replay.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#purpose">Skip to project</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span> Wake steering study</a>
+      <nav aria-label="Project sections">
+        <a href="#purpose">Purpose</a><a href="#methodology">Methodology</a><a href="#experiments">Experiments</a><a href="#results">Results</a><a href="#discussion">Discussion</a><a href="#conclusion">Conclusion</a>
+      </nav>
+      <a class="source-link" href="https://github.com/EricTan19/wind-farm/tree/1c5636d">Source code <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-inner">
+        <p class="eyebrow hero-kicker"><span></span> WFCRL · Scenario III</p>
+        <h1 id="title">Wake steering under<br><em>changing winds</em></h1>
+        <p>How do wind conditions during training and the reward given to each turbine affect farm energy and yaw travel?</p>
+        <a class="button button-light" href="#results">Explore the results <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <div class="scope-strip">
+      <dl class="wrap scope-grid">
+        <div><dt>Turb3Row1</dt><dd>Three turbines in a row</dd></div>
+        <div><dt>3</dt><dd>Held-out wind traces</dd></div>
+        <div><dt>64</dt><dd>FAST.Farm rollouts</dd></div>
+        <div><dt>45 min</dt><dd>Scored per rollout</dd></div>
+      </dl>
+    </div>
+
+    <section class="wrap section purpose" id="purpose">
+      <div>
+        <p class="eyebrow">Introduction &amp; purpose</p>
+        <h2>When is it worth turning a turbine?</h2>
+      </div>
+      <div class="purpose-copy">
+        <p>A turbine leaves slower air in its wake. Turning the rotor slightly away from the wind can redirect that wake and let downstream turbines produce more power. When the wind shifts, the controller must decide whether a new turn will pay off before conditions change again.</p>
+        <p>WFCRL calls wind that changes <strong>within an episode</strong> Scenario III. We extended its published IPPO benchmark to this setting and tested two ways to give turbines credit for their yaw decisions.</p>
+        <a class="inline-link" href="https://arxiv.org/html/2501.13592v1#S2.SS1">Read the WFCRL paper <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="method-bg" id="methodology">
+      <div class="wrap section">
+        <p class="eyebrow">Methodology</p>
+        <h2>Train in FLORIS. Evaluate in FAST.Farm.</h2>
+        <div class="method-grid">
+          <article>
+            <div class="method-symbol" aria-hidden="true">⌁</div>
+            <h3>Train the yaw policies</h3>
+            <p>Each turbine used independent proximal policy optimization (IPPO) with local wind and yaw observations. Training used the WFCRL protocol with a nominal 150-step episode and 200,000-step budget per seed.</p>
+          </article>
+          <article>
+            <div class="method-symbol" aria-hidden="true">±</div>
+            <h3>Change the reward</h3>
+            <p>Shared reward gives every turbine the farm’s normalized power minus a load penalty. Difference reward subtracts what the farm would have scored if that turbine held its previous yaw target while the other turbines made their chosen moves.</p>
+          </article>
+          <article>
+            <div class="method-symbol" aria-hidden="true">↗</div>
+            <h3>Test the frozen policies</h3>
+            <p>FAST.Farm models wake propagation and turbine motion. Each rollout scored 45 minutes after warm-up. We recorded farm energy in kWh and total measured yaw travel across all three turbines.</p>
+          </article>
+        </div>
+        <p class="split-note">Changing-wind training used SMARTEOLE records from before 2018. Validation used 2018 records, and the final tests used three held-out 2019 traces.</p>
+      </div>
+    </section>
+
+    <section class="wrap section" id="experiments">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Experiments</p>
+          <h2>Three matched tests</h2>
+        </div>
+        <p>Both reward variants use the same trainer and wind inputs within each training regime. The five-seed FLORIS reproduction matched the paper’s episode score, <strong>239.49 ± 2.38</strong>.</p>
+      </div>
+      <div class="table-wrap experiment-table">
+        <table>
+          <thead><tr><th scope="col">Training wind</th><th scope="col">FAST.Farm test wind</th><th scope="col">Design</th><th scope="col">Rollouts</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Constant</th><td>Constant, 8 m/s at 270°</td><td>Two rewards × five seeds</td><td>10</td></tr>
+            <tr><th scope="row">Constant</th><td>Changing, held out</td><td>Two rewards × five seeds × three winds</td><td>30</td></tr>
+            <tr><th scope="row">Changing</th><td>Changing, held out</td><td>Two rewards × three seeds × three winds, plus six baseline runs</td><td>24</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  <section class="results-bg" id="results">
+      <div class="wrap section">
+        <div class="section-header" id="wake-replay">
+          <div><p class="eyebrow">Results · Interactive replay</p><h2 id="wake-replay-title">Explore the Turb3Row1 wake</h2></div>
+          <p>Choose a wind trace and controller. Scrub through the 45-minute test to see how the rotors turn and how much electricity each turbine generates.</p>
+        </div>
+        <figure class="figure replay" aria-labelledby="wake-replay-title">
+          <div class="figure-controls">
+            <label for="replay-wind">Test wind
+              <select id="replay-wind">
+                <option value="crosses_270">Crosses 270°</option>
+                <option value="above_270">Stays above 270°</option>
+                <option value="below_270">Stays below 270°</option>
+                <option value="constant_8ms_270">Constant 270°</option>
+              </select>
+            </label>
+            <label for="replay-controller">Controller
+              <select id="replay-controller">
+                <option value="changing_shared_reward">Shared-reward IPPO</option>
+                <option value="changing_difference_reward">Difference-reward IPPO</option>
+                <option value="changing_floris_lookup">Static FLORIS lookup</option>
+                <option value="changing_greedy_alignment">Greedy alignment</option>
+              </select>
+            </label>
+            <p class="replay-context" id="replay-context">Changing-wind training · seed 0</p>
+          </div>
+          <div class="replay-grid">
+            <div class="replay-visual">
+              <div class="replay-map">
+                <div class="replay-map-top">
+                  <strong>Hub-height wake · FLORIS</strong>
+                  <span id="replay-inflow">Loading wind…</span>
+                </div>
+                <canvas id="replay-canvas" role="img" aria-label="Plan view of three turbines in an east–west row, 504 metres apart. Rotor orientation follows the measured yaw angle."></canvas>
+                <div class="replay-map-bottom">
+                  <span id="replay-rotor-key">White bars show rotor orientation</span>
+                  <div class="replay-legend">
+                    <span>Wind speed loss</span>
+                    <span class="wake-ramp" aria-hidden="true"></span>
+                    <span>0–60+%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="replay-playback">
+                <button type="button" id="replay-play" disabled><span aria-hidden="true">▶</span> Play</button>
+                <label class="replay-slider" for="replay-time">
+                  <span>Scored time <strong id="replay-clock">0:00 / 45:00</strong></span>
+                  <input id="replay-time" type="range" min="0" max="90" step="1" value="0" aria-valuetext="0 minutes, 0 seconds" disabled>
+                </label>
+              </div>
+              <p id="replay-status" class="replay-status" role="status" hidden></p>
+            </div>
+            <div class="replay-readout">
+              <p class="eyebrow">FAST.Farm output</p>
+              <h3>Farm totals</h3>
+              <dl class="replay-metrics">
+                <div><dt>Energy generated</dt><dd><span id="replay-energy">—</span> <small>kWh</small></dd></div>
+                <div><dt>Yaw travel</dt><dd><span id="replay-travel">—</span> <small>°</small></dd></div>
+                <div><dt>Power now</dt><dd><span id="replay-power">—</span> <small>MW</small></dd></div>
+              </dl>
+              <table class="replay-table" aria-label="Turbine yaw relative to inflow, instantaneous power, and cumulative energy">
+                <thead><tr><th scope="col">Turbine</th><th scope="col">Yaw (°)</th><th scope="col">MW</th><th scope="col">kWh</th></tr></thead>
+                <tbody id="replay-turbines"></tbody>
+              </table>
+              <p class="replay-note">Yaw is relative to the incoming wind. Energy and yaw travel accumulate from the end of warm-up.</p>
+            </div>
+          </div>
+          <figcaption>The wake maps are steady-state FLORIS estimates at 90 m, driven by the prescribed wind and recorded rotor headings. They update every 30 simulated seconds and omit wake propagation delay. Yaw, power and energy come from one FAST.Farm rollout per selection. The comparison below aggregates the full experiment.</figcaption>
+          <noscript><p>Enable JavaScript to replay the 45-minute turbine records and wake maps.</p></noscript>
+        </figure>
+        <div class="section-header">
+          <div><p class="eyebrow">Rollout comparison</p><h2>Energy and yaw travel</h2></div>
+          <p>Choose a training and test condition, then isolate a wind trace. Select a point or a controller name for its exact values.</p>
+        </div>
+        <figure class="figure">
+          <div class="figure-controls">
+            <label for="comparison">Training → test wind
+              <select id="comparison">
+                <option value="main">Changing → changing</option>
+                <option value="transfer">Constant → changing</option>
+                <option value="constant">Constant → constant</option>
+              </select>
+            </label>
+            <label for="wind">Test wind
+              <select id="wind"></select>
+            </label>
+            <a class="data-link" href="https://github.com/EricTan19/wind-farm/blob/1c5636d/results/wfcrl_reward_experiment_45min/fastfarm_comparison.json">View run data <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="figure-grid">
+            <div>
+              <div class="plot-shell">
+                <div id="plot" class="plot" aria-label="Interactive scatter plot of energy against yaw travel">
+                  <canvas aria-hidden="true" id="axes"></canvas>
+                  <div id="markers"></div>
+                </div>
+              </div>
+              <div class="axis-note"><span aria-hidden="true">↖</span> Higher energy and less yaw travel</div>
+            </div>
+            <div class="details">
+              <div class="details-top">
+                <p id="plot-scope" class="eyebrow"></p>
+                <h3>Mean per rollout</h3>
+              </div>
+              <table aria-label="Controller results for the selected wind">
+                <thead><tr><th scope="col">Controller</th><th scope="col">kWh</th><th scope="col">Yaw</th></tr></thead>
+                <tbody id="controller-table"></tbody>
+              </table>
+              <p id="selection" class="selection" aria-live="polite"></p>
+            </div>
+          </div>
+          <figcaption id="figure-caption"></figcaption>
+          <noscript><p>JavaScript enables the filters. In the main test, shared-reward IPPO averaged 2,822.9 kWh and 41.1° of yaw travel. The static lookup averaged 3,020.3 kWh and 144.3°.</p></noscript>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section" id="discussion">
+      <p class="eyebrow">Discussion</p>
+      <h2>The training winds mattered most</h2>
+      <div class="findings">
+        <article>
+          <p class="finding-stat">+20.2%</p>
+          <h3>Shared-reward energy gain</h3>
+          <p>Switching from constant- to changing-wind training gave shared-reward IPPO 20.2% more energy and 38.7° less measured yaw on the same three test winds and matched seeds. Difference-reward IPPO gained 4.4% energy and reduced yaw by 17.7°.</p>
+        </article>
+        <article>
+          <p class="finding-stat">+7.8%</p>
+          <h3>Difference-reward transfer gain</h3>
+          <p>When both variants trained on constant wind and transferred to changing winds, difference reward delivered 7.8% more energy and used 15.8° less yaw. The wind that stayed above 270° drove most of the energy gain.</p>
+        </article>
+        <article>
+          <p class="finding-stat">3 of 9</p>
+          <h3>Difference-reward wins in the main test</h3>
+          <p>With changing-wind training, difference reward produced 1.7% less energy overall and about 1° more yaw than shared reward. Its three energy wins all occurred on the above-270° trace.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="conclusion-bg" id="conclusion">
+      <div class="wrap section conclusion">
+        <div>
+          <p class="eyebrow">Conclusion</p>
+          <h2>Scenario III training improved performance on held-out winds.</h2>
+        </div>
+        <div>
+          <p>Shared-reward IPPO was the strongest learned controller in the changing-wind test. It delivered <strong>93.5% of the static lookup’s energy</strong> with <strong>71.5% less yaw travel</strong>. The lookup led on energy on all three traces.</p>
+          <p>These findings describe Turb3Row1 on three held-out wind traces. The study adds a matched Scenario III evaluation and shows how the effect of difference rewards depends on the training regime and the test wind.</p>
+          <a class="button button-outline" href="https://github.com/EricTan19/wind-farm/blob/1c5636d/README.md">Project and reproducibility guide <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap"><span>Wake steering study · Turb3Row1</span><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>
