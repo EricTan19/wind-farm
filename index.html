@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="data.js" defer></script>
   <script src="main.js" defer></script>
-  <script src="replay.js" defer></script>
+  <script src="replay.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#purpose">Skip to project</a>
@@ -210,7 +210,7 @@
               <p class="replay-note">Yaw is relative to the incoming wind. Energy and yaw travel accumulate from the end of warm-up.</p>
             </div>
           </div>
-          <figcaption>The wake maps are steady-state FLORIS estimates at 90 m, driven by the prescribed wind and recorded rotor headings. They update every 30 simulated seconds and omit wake propagation delay. Yaw, power and energy come from one FAST.Farm rollout per selection. The comparison below aggregates the full experiment.</figcaption>
+          <figcaption>The wake maps are steady-state FLORIS estimates at 90 m. FLORIS starts each wake downstream of a plane through the hub and perpendicular to the incoming wind. The white bar shows the yawed rotor, so the two edges can meet at an angle. The maps update every 30 simulated seconds and omit wake propagation delay. Yaw, power and energy come from one FAST.Farm rollout per selection. The comparison below aggregates the full experiment.</figcaption>
           <noscript><p>Enable JavaScript to replay the 45-minute turbine records and wake maps.</p></noscript>
         </figure>
         <div class="section-header">

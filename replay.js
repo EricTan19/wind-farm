@@ -42,7 +42,7 @@
     if (!cached.has(id)) {
       const src = `replay/${id}`;
       const image = new Image();
-      image.src = `${src}.png`;
+      image.src = `${src}.png?v=2`;
       const request = Promise.all([fetchJson(`${src}.json`), image.decode()])
         .then(([rows]) => ({ rows, image }))
         .catch((error) => { cached.delete(id); throw error; });
@@ -146,7 +146,11 @@
     const yOf = (y) => (maxY - y) / (maxY - minY) * height;
     const rad = Math.PI / 180;
     const row = active.rows[frame];
-    ctx.drawImage(active.image, 0, frame * layout.height, layout.width, layout.height, 0, 0, width, height);
+    // The saved bounds describe the grid sample centers, not the sprite edges.
+    const cellWidth = width / (layout.width - 1);
+    const cellHeight = height / (layout.height - 1);
+    ctx.drawImage(active.image, 0, frame * layout.height, layout.width, layout.height,
+      -cellWidth / 2, -cellHeight / 2, width + cellWidth, height + cellHeight);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.font = "600 11px system-ui, sans-serif";
@@ -174,8 +178,8 @@
       const x = xOf(site);
       const y = yOf(0);
       const yaw = row[2 + index] * rad;
-      const dx = Math.sin(yaw) * Math.max(xOf(minX + 63), 10);
-      const dy = Math.cos(yaw) * Math.max(yOf(-63) - yOf(0), 10);
+      const dx = Math.sin(yaw) * xOf(minX + 63);
+      const dy = Math.cos(yaw) * (yOf(-63) - yOf(0));
       line(x - dx, y - dy, x + dx, y + dy, "#091c25", 6);
       line(x - dx, y - dy, x + dx, y + dy, "#f9f8e7", 3);
       ctx.beginPath();
@@ -233,7 +237,7 @@
     }, 240);
   });
   new ResizeObserver(draw).observe(canvas);
-  fetchJson("replay/layout.json").then((meta) => {
+  fetchJson("replay/layout.json?v=2").then((meta) => {
     layout = meta;
     setControllers();
     load();
