@@ -1,10 +1,23 @@
 # Wind farm wake steering with counterfactual IPPO
 
-Can turbine-specific reward feedback help independent PPO (IPPO) steer a wind
-farm's wakes? We trained two matched policies for a row of three turbines in
-steady-state FLORIS and evaluated their frozen checkpoints in dynamic FAST.Farm.
+We reproduced the WFCRL constant-wind IPPO benchmark and extended it to
+Scenario III, where wind changes within an episode. On Turb3Row1, we compared
+shared-reward and hold-counterfactual IPPO in FLORIS and evaluated their frozen
+checkpoints in FAST.Farm.
 
-## Final dynamic comparison
+## Scenario III results
+
+The final FAST.Farm evaluation used three held-out winds and 45 scored
+minutes per rollout. Changing-wind-trained shared-reward IPPO averaged
+2,822.9 kWh and 41.1° of measured yaw travel. Difference-reward IPPO averaged
+2,775.4 kWh and 42.0°. The static FLORIS lookup produced 3,020.3 kWh with
+144.3° of yaw travel.
+
+- [45-minute FAST.Farm results and paired differences](results/wfcrl_reward_experiment_45min/fastfarm_comparison.json)
+- [45-minute FLORIS results](results/wfcrl_reward_experiment_45min/floris_comparison.json)
+- [WFCRL reward experiment setup](#wfcrl-reward-experiment)
+
+## Earlier custom-trainer comparison
 
 The four controllers ran on the same three held-out, changing-wind sequences.
 Each run scored 30 minutes after a five-minute warmup. The two IPPO variants
@@ -32,9 +45,10 @@ FAST.Farm replays around the crossing, scoring five minutes instead of one
 captured downstream power differences and preserved all four move-versus-hold
 energy rankings. The replay used one wind and one policy seed.
 
-- [Final dynamic results, including each rollout and paired differences](results/counterfactual_ippo/native_multiseed/comparison.json)
+- [Custom-trainer FAST.Farm results and paired differences](results/counterfactual_ippo/native_multiseed/comparison.json)
 - [Steady-state results](results/counterfactual_ippo/floris_comparison.json)
 - [Crossing replay results](results/counterfactual_ippo/crossing_yaw_neighbors/comparison.json)
+- [Load-aware lookup sensitivity test](results/counterfactual_ippo/load_aware_lookup/comparison.json)
 - [Five-seed WFCRL paper reproduction](results/paper_ippo/comparison.json)
 
 The dynamic comparison integrates measured generator power over the scored
@@ -136,29 +150,10 @@ python3.11 -m venv .venv
 ```
 
 `requirements-lock.txt` records the installed versions and pins the OpenFAST
-toolbox source dependency. `requirements.txt` is the shorter, less restrictive
-dependency specification. Install the lock with `--no-deps` because it lists the
+toolbox source dependency. Install the lock with `--no-deps` because it lists the
 transitive dependencies explicitly and WFCRL declares an unpinned URL for the
 same OpenFAST toolbox. The MPICH wheel provides MPI for the steady-state setup.
 NumPy is pinned to 1.26.4 for the older FLORIS stack.
-
-## Explore wake steering
-
-`visualize_wakes.py` generates hub-height wind-speed fields and per-turbine powers
-for turbine 1 yaw offsets from -30 to +30 degrees in 5-degree steps. It uses the
-saved baseline configuration for Ablaincourt and an additional aligned three-turbine
-layout. All other turbines stay at zero yaw. Generate the data with:
-
-```sh
-.venv/bin/python visualize_wakes.py
-```
-
-The interactive view in the chat uses `results/wake_data.json`. Its zero-yaw
-Ablaincourt powers are checked against the completed baseline. Wind-speed fields
-are sampled on a 160 by 72 grid at 90 m and quantized to approximately 0.035 m/s;
-power calculations use the original turbine-grid solver. Changing the slider
-selects a precomputed steady-state solution, not a transient simulation or an
-actuator-constrained trajectory. This one-turbine sweep is not a farm-wide optimizer.
 
 ## Reproduce the paper's IPPO experiment
 
@@ -322,6 +317,45 @@ To retrain both IPPO variants from scratch, run
 `.venv/bin/python train_counterfactual_ippo.py --output results/retrained` and use
 that directory for both dynamic evaluation commands. Full rollouts take
 substantially longer than the smoke check.
+
+## WFCRL reward experiment
+
+This experiment runs the pinned WFCRL IPPO trainer on Turb3Row1. It reuses the
+five reproduced fixed-wind shared-reward checkpoints at 8 m/s and 270°.
+It trains five fixed-wind difference-reward runs and three matched pairs under
+changing wind. All new runs use the paper's nominal 150-step horizon and
+200,000-step budget. The difference reward subtracts the reward for holding
+one turbine's previous yaw target while preserving the other turbines' applied
+targets and that step's wind. An independent FLORIS solver scores the hold.
+
+The changing-wind training episodes use contiguous SMARTEOLE records from
+before 2018. The protocol reserves 2018 winds for training-time checks and
+uses three 2019 wind sequences in the final FLORIS and FAST.Farm evaluations.
+The native experiment includes 10 fixed-wind benchmark rollouts, 30
+changing-wind transfer rollouts using the fixed-wind-trained policies, and
+24 rollouts comparing the changing-wind-trained policies with static FLORIS
+lookup and greedy alignment. The fixed-wind benchmark uses 3-second policy
+decisions. The changing-wind tests use 60-second policy decisions in FAST.Farm
+and the same yaw limits for every controller.
+
+```sh
+.venv/bin/python train_wfcrl_reward_experiment.py --jobs 6
+export FI_PROVIDER=tcp FI_TCP_IFACE=lo HYDRA_IFACE=lo0 MPIR_CVAR_OFI_SKIP_IPV6=1
+.venv/bin/python run_wfcrl_reward_fastfarm_45min.py --jobs 4 --threads 3
+```
+
+The final evaluator reuses the saved checkpoints and lookup. It uses 900
+three-second decisions for the constant-wind benchmark and 45 one-minute
+decisions for the changing-wind tests. Each changing wind starts at the
+same recorded time as the 30-minute test and includes measured records at
+minutes 30 and 40. The 64 rollouts write to
+`results/wfcrl_reward_experiment_45min/`. Use `--prepare-only` to verify
+the inputs before running FAST.Farm. Keep the pinned runtime and controller
+build referenced by the archived protocol for exact reruns.
+
+The repository includes checkpoint files, training curves, wind inputs,
+protocols, and result summaries. Raw simulator output and logs are generated
+locally during an experiment.
 
 ## Sources
 

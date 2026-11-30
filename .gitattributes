@@ -2,3 +2,5 @@
 *.csv text eol=lf
 *.py text eol=lf
 *.md text eol=lf
+results/counterfactual_ippo/native/*/*/*.csv -text whitespace=cr-at-eol
+results/counterfactual_ippo/crossing_yaw_replay/actual/native/*/*/*.csv -text whitespace=cr-at-eol

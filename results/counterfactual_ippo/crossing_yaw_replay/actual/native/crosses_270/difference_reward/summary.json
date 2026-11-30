@@ -1,0 +1,51 @@
+{
+  "status": "completed",
+  "regime": "crosses_270",
+  "policy": "difference_reward",
+  "seed": 0,
+  "native_protocol_sha256": "04d34d1aa52f49d67a0d075657869e651844c1d40063e299f17dca740fb2d1f6",
+  "warmup_s": 300,
+  "duration_s": 1800,
+  "energy_kwh": 1052.8243681021797,
+  "commanded_yaw_deg": 57.09039159864187,
+  "measured_yaw_deg": 62.029717931361525,
+  "mean_blade_root_load_indicator": 0.2923782354127062,
+  "command_envelope_violations": 0,
+  "wall_seconds": 1817.6643886668608,
+  "energy_mwh": 1.0528243681021798,
+  "mean_farm_power_mw": 2.1056487362043597,
+  "mean_turbine_power_mw": [
+    1.1334642050815216,
+    0.5016882495218942,
+    0.4704962816009495
+  ],
+  "min_turbine_power_mw": [
+    1.06026940918,
+    0.3602550354004,
+    0.32601239013669997
+  ],
+  "max_turbine_power_mw": [
+    1.1959343261720001,
+    0.6828536376952999,
+    0.719885559082
+  ],
+  "actual_yaw_travel_deg": [
+    28.33950921671987,
+    17.720023633295668,
+    15.97018508134599
+  ],
+  "max_abs_actual_yaw_deg": 14.82905197144,
+  "max_abs_measured_yaw_rate_deg_s": 0.4636709988117,
+  "measured_rate_samples_above_0_31_deg_s": 415,
+  "measured_rate_samples_above_0_3_deg_s": 586,
+  "measured_heading_samples_above_25_1_deg": 0,
+  "mpi_measurement_alignment_seconds": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "native_output_interval_seconds": 0.10000000000002274,
+  "native_vs_mpi_power_max_abs_error_mw": 6.630908200000452e-05,
+  "native_vs_mpi_power_all_time_max_abs_error_mw": 0.0010475644529999162,
+  "energy_integration": "trapezoid of native 0.1-second GenPwr samples, kW to MW, excluding warmup"
+}

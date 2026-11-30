@@ -1,0 +1,34 @@
+{
+  "status": "completed",
+  "scenario": "constant",
+  "arm": "difference_reward",
+  "seed": 3,
+  "protocol_sha256": "3e8588a41615674f707eb2a5f771e87d4bb5ad31252cd7a255eb983d4659012b",
+  "argv": [
+    "/Users/erictan/Desktop/wind-farm/external/wfcrl-benchmark/algos/baseline_ippo.py",
+    "--seed",
+    "3",
+    "--env-id",
+    "Dec_Turb3_Row1_Floris",
+    "--total-timesteps",
+    "200000",
+    "--scenario",
+    "constant",
+    "--episode-length",
+    "150",
+    "--num-steps",
+    "2048",
+    "--load-coef",
+    "1",
+    "--no-track",
+    "--no-cuda"
+  ],
+  "collected_decisions": 198656,
+  "counterfactual_solver_queries": 531689,
+  "wall_seconds": 1247.799951583147,
+  "checkpoint_sha256": {
+    "runs/Dec_Turb3_Row1_Floris__baseline_ippo__constant_3__1795906744/baseline_ippo.cleanrl_model_0": "19becaf5d178b5899f631a206e97a71c2470f234b5ab972b4035c17b3517feab",
+    "runs/Dec_Turb3_Row1_Floris__baseline_ippo__constant_3__1795906744/baseline_ippo.cleanrl_model_1": "0bc4a70280aaaad47629261528106f0325d8feaea5adb04d90357f21da68449c",
+    "runs/Dec_Turb3_Row1_Floris__baseline_ippo__constant_3__1795906744/baseline_ippo.cleanrl_model_2": "30fa9512a65dac90dfe9baf6cfa8fef2fd9f6ba86f76f9ec14f97154612e2aa8"
+  }
+}
