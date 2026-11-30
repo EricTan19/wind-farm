@@ -5,58 +5,51 @@ Scenario III, where wind changes within an episode. On Turb3Row1, we compared
 shared-reward and hold-counterfactual IPPO in FLORIS and evaluated their frozen
 checkpoints in FAST.Farm.
 
-## Scenario III results
+The project asks whether turbine-specific difference rewards improve the
+energy–yaw trade-off and whether training on changing winds helps the policies
+handle wind changes in FAST.Farm.
 
-The final FAST.Farm evaluation used three held-out winds and 45 scored
-minutes per rollout. Changing-wind-trained shared-reward IPPO averaged
-2,822.9 kWh and 41.1° of measured yaw travel. Difference-reward IPPO averaged
-2,775.4 kWh and 42.0°. The static FLORIS lookup produced 3,020.3 kWh with
-144.3° of yaw travel.
+[Project website and interactive results](https://erictan19.github.io/wind-farm/)
+
+## Final experiments and results
+
+We first reproduced the paper's Scenario I result in FLORIS at 8 m/s and 270°.
+The five shared-reward IPPO seeds averaged **239.49 ± 2.38** in normalized episode
+score, matching the paper's **239.5 ± 2.4** to its reported precision. See the
+[five-seed reproduction](results/paper_ippo/comparison.json).
+
+The final FAST.Farm evaluation scored 45 minutes per rollout after warm-up.
+The changing-wind tests used three held-out wind traces. Each metric below is
+a mean per rollout. Energy is total farm generation in kWh, and yaw travel
+is the sum of measured turbine motion in degrees.
+
+| Training wind | Test wind | Matched seed–wind pairs | Shared-reward IPPO (kWh / °) | Difference-reward IPPO (kWh / °) |
+| --- | --- | ---: | ---: | ---: |
+| Constant | Constant at 8 m/s, 270° | 5 | 2,354.7 / 86.4 | 2,298.0 / 94.7 |
+| Constant | Changing | 15 | 2,411.4 / 80.1 | 2,599.0 / 64.3 |
+| Changing | Changing | 9 | 2,822.9 / 41.1 | 2,775.4 / 42.0 |
+
+The six baseline rollouts bring the total to **64**. Across the three changing
+winds, static FLORIS lookup averaged **3,020.3 kWh and 144.3°** and led on energy
+on each trace. Greedy alignment averaged **2,764.4 kWh and 65.6°**.
+
+On the same held-out winds and matched seeds, changing-wind training increased
+shared-reward IPPO's mean energy by **20.2%** and reduced yaw travel by **38.7°**
+relative to constant-wind training. For constant-trained policies tested on
+changing winds, difference rewards improved mean energy by **7.8%** and reduced
+yaw travel by **15.8°** relative to shared rewards. With both policies trained on
+changing winds, difference rewards yielded **1.7% less energy** and **1.0° more
+yaw travel** on average. All three energy wins for difference rewards in that
+comparison occurred on the trace above 270°. These results cover one layout and
+three changing-wind traces.
+
+In the 45-minute FLORIS comparisons, shared-reward IPPO also produced more
+energy in both training regimes. FLORIS yaw values measure commanded target travel.
 
 - [45-minute FAST.Farm results and paired differences](results/wfcrl_reward_experiment_45min/fastfarm_comparison.json)
-- [45-minute FLORIS results](results/wfcrl_reward_experiment_45min/floris_comparison.json)
-- [WFCRL reward experiment setup](#wfcrl-reward-experiment)
-
-## Earlier custom-trainer comparison
-
-The four controllers ran on the same three held-out, changing-wind sequences.
-Each run scored 30 minutes after a five-minute warmup. The two IPPO variants
-used three matched training seeds each. The two deterministic baselines ran
-once per wind, for **24 rollouts** in total.
-
-| Controller | Mean farm energy | Mean measured yaw travel |
-| --- | ---: | ---: |
-| Greedy wind alignment | 1,842.4 kWh | 52.6° |
-| Static FLORIS lookup | **1,958.5 kWh** | 97.7° |
-| Shared-reward IPPO | 1,865.5 kWh | **24.5°** |
-| Counterfactual IPPO | 1,902.3 kWh | 53.5° |
-
-Counterfactual IPPO generated **1.98% more energy** than shared-reward IPPO with
-**29.0° more measured yaw travel** per run on average. It won six of nine
-matched seed–wind comparisons on energy. It lost on the wind that crossed the
-turbine-row alignment for all three seeds. Versus greedy alignment, it generated
-**3.26% more energy** with 0.9° more yaw travel. Static lookup produced the most
-energy on each wind. The three wind sequences support a comparison for these
-conditions, with limited evidence for generalization.
-
-In steady-state FLORIS, counterfactual IPPO generated **2.55% more energy** than
-shared-reward IPPO across three seeds and 12 held-out winds. In four paired
-FAST.Farm replays around the crossing, scoring five minutes instead of one
-captured downstream power differences and preserved all four move-versus-hold
-energy rankings. The replay used one wind and one policy seed.
-
-- [Custom-trainer FAST.Farm results and paired differences](results/counterfactual_ippo/native_multiseed/comparison.json)
-- [Steady-state results](results/counterfactual_ippo/floris_comparison.json)
-- [Crossing replay results](results/counterfactual_ippo/crossing_yaw_neighbors/comparison.json)
-- [Load-aware lookup sensitivity test](results/counterfactual_ippo/load_aware_lookup/comparison.json)
-- [Five-seed WFCRL paper reproduction](results/paper_ippo/comparison.json)
-
-The dynamic comparison integrates measured generator power over the scored
-window and sums measured yaw travel over all three turbines. All 24 rollouts
-obeyed the commanded heading, increment and travel bounds. The 0.3°/s yaw rate
-demand was exceeded by measured motion in 21 runs, with a peak of 0.4705°/s.
-The blade-root load indicator is a comparison metric. Fatigue limits were
-outside the evaluation scope.
+- [45-minute FLORIS results for constant → constant and changing → changing](results/wfcrl_reward_experiment_45min/floris_comparison.json)
+- [Final training and evaluation setup](#wfcrl-reward-experiment)
+- [Earlier 30-minute custom-trainer comparison](#earlier-custom-trainer-comparison)
 
 ## Run the baseline
 
@@ -109,9 +102,8 @@ separately with `load_coef=1.0`; it is not energy. FLORIS's load proxy is not a
 physical fatigue-damage estimate.
 
 Upstream reset advances FLORIS once. The runner reserves one extra initialization
-step so exactly 150 control intervals, excluding initialization, are saved. This
-adapter is intentionally separate from a future reproduction of the paper's
-original evaluation protocol. The upstream source is unmodified.
+step so exactly 150 control intervals, excluding initialization, are saved.
+The paper reproduction below preserves the upstream episode bookkeeping.
 
 ## Verification
 
@@ -135,7 +127,7 @@ requested approval or run these commands in your normal terminal.
 Tested on macOS arm64 with Python 3.11.14. Teammates can first clone this project:
 
 ```sh
-git clone https://github.com/EricTan19/wind-farm.git
+git clone --branch codex/counterfactual-ippo https://github.com/EricTan19/wind-farm.git
 cd wind-farm
 ```
 
@@ -183,7 +175,7 @@ reloaded and their deterministic scores matched the recorded final scores.
 
 See `results/paper_ippo/reproduction.png`, `comparison.json`, `seed_results.csv`,
 and `checkpoint_verification.json`. This reproduces one Table 7 FLORIS result;
-FAST.Farm, other layouts, and Wind Scenario II have not been reproduced.
+the FAST.Farm runs in this project are separate transfer experiments.
 
 The reproduction uses the authors' separate benchmark repository at commit
 `21ed167cdfa3bca60cad28b01bff008654e16983`, with the same environment revision
@@ -233,7 +225,34 @@ x86-64. Consequently `pip check` reports a platform-tag mismatch in this trainin
 environment. The installed `_C` binary is verified as Mach-O arm64 and the
 training pipeline executes successfully. Package metadata has not been modified.
 
-## Counterfactual IPPO method
+## Earlier custom-trainer comparison
+
+This exploratory comparison used a custom IPPO trainer and 30 scored minutes
+per FAST.Farm rollout after five minutes of warm-up. The two IPPO variants
+used three matched training seeds across three held-out winds. The two
+deterministic baselines ran once per wind, for **24 rollouts** in total.
+
+| Controller | Mean farm energy | Mean measured yaw travel |
+| --- | ---: | ---: |
+| Greedy wind alignment | 1,842.4 kWh | 52.6° |
+| Static FLORIS lookup | **1,958.5 kWh** | 97.7° |
+| Shared-reward IPPO | 1,865.5 kWh | **24.5°** |
+| Counterfactual IPPO | 1,902.3 kWh | 53.5° |
+
+Counterfactual IPPO generated **1.98% more energy** than shared-reward IPPO with
+**29.0° more measured yaw travel**. It won six of nine matched comparisons on
+energy and lost for all three seeds on the trace that crossed 270°. In
+steady-state FLORIS it generated **2.55% more energy** across three seeds and
+12 held-out winds. In four matched FAST.Farm move-versus-hold replays from one
+wind and policy seed, the energy ranking of each pair held when extending the
+scored interval from one minute to five.
+
+- [Custom-trainer FAST.Farm results and paired differences](results/counterfactual_ippo/native_multiseed/comparison.json)
+- [Custom-trainer FLORIS results](results/counterfactual_ippo/floris_comparison.json)
+- [Crossing replay results](results/counterfactual_ippo/crossing_yaw_neighbors/comparison.json)
+- [Load-aware lookup sensitivity test](results/counterfactual_ippo/load_aware_lookup/comparison.json)
+
+### Custom-trainer method
 
 Every minute, each actor observes its current yaw target, remaining turn
 allowance and the common upstream wind estimate, then proposes a yaw increment.
@@ -251,6 +270,11 @@ WFCRL benchmark supply the inflow. Bearings are shifted into the row sector,
 and the simulator computes the power response to each controller's commands.
 The archived [training protocol](results/counterfactual_ippo/protocol.json)
 records the exact data split, constraints and input hashes.
+
+All 24 rollouts obeyed the commanded heading, increment, and travel bounds.
+Measured yaw rate exceeded the 0.3°/s demand in 21 runs and peaked at 0.4705°/s.
+The blade-root load indicator is a comparison metric. Fatigue limits were
+outside the evaluation scope.
 
 ## Set up FAST.Farm on Apple Silicon
 
@@ -290,7 +314,7 @@ export FI_PROVIDER=tcp FI_TCP_IFACE=lo HYDRA_IFACE=lo0 MPIR_CVAR_OFI_SKIP_IPV6=1
 The smoke report is written to
 `results/counterfactual_ippo/native/crosses_270/smoke/summary.json`.
 
-## Rerun the matched comparison
+## Rerun the custom-trainer comparison
 
 Use a fresh output directory to preserve the archived results and their
 original runtime hashes. To evaluate the saved policies, copy the published
@@ -331,27 +355,41 @@ targets and that step's wind. An independent FLORIS solver scores the hold.
 The changing-wind training episodes use contiguous SMARTEOLE records from
 before 2018. The protocol reserves 2018 winds for training-time checks and
 uses three 2019 wind sequences in the final FLORIS and FAST.Farm evaluations.
+Within each matched seed, both variants use the same training wind windows
+and WFCRL settings. Each policy observes its turbine's wind speed, wind
+direction, and last commanded yaw target.
 The native experiment includes 10 fixed-wind benchmark rollouts, 30
 changing-wind transfer rollouts using the fixed-wind-trained policies, and
 24 rollouts comparing the changing-wind-trained policies with static FLORIS
 lookup and greedy alignment. The fixed-wind benchmark uses 3-second policy
-decisions. The changing-wind tests use 60-second policy decisions in FAST.Farm
-and the same yaw limits for every controller.
+decisions after a 30-second warm-up. The changing-wind tests use 60-second
+policy decisions after a five-minute warm-up, with the same yaw command
+limits for every controller in those tests.
+
+The published checkpoints and reports are included. Give the trainer a fresh
+output directory when training the WFCRL variants from scratch.
 
 ```sh
-.venv/bin/python train_wfcrl_reward_experiment.py --jobs 6
-export FI_PROVIDER=tcp FI_TCP_IFACE=lo HYDRA_IFACE=lo0 MPIR_CVAR_OFI_SKIP_IPV6=1
-.venv/bin/python run_wfcrl_reward_fastfarm_45min.py --jobs 4 --threads 3
+training_rerun=$(mktemp -d)
+.venv/bin/python train_wfcrl_reward_experiment.py --output "$training_rerun" --jobs 6
 ```
 
-The final evaluator reuses the saved checkpoints and lookup. It uses 900
-three-second decisions for the constant-wind benchmark and 45 one-minute
-decisions for the changing-wind tests. Each changing wind starts at the
-same recorded time as the 30-minute test and includes measured records at
-minutes 30 and 40. The 64 rollouts write to
-`results/wfcrl_reward_experiment_45min/`. Use `--prepare-only` to verify
-the inputs before running FAST.Farm. Keep the pinned runtime and controller
-build referenced by the archived protocol for exact reruns.
+The 45-minute FAST.Farm wrapper uses the archived checkpoints and lookup.
+The command below repeats that evaluation in a fresh output directory.
+
+```sh
+evaluation_rerun=$(mktemp -d)
+export FI_PROVIDER=tcp FI_TCP_IFACE=lo HYDRA_IFACE=lo0 MPIR_CVAR_OFI_SKIP_IPV6=1
+.venv/bin/python run_wfcrl_reward_fastfarm_45min.py --output "$evaluation_rerun" --jobs 4 --threads 3
+```
+
+The evaluator uses 900 decisions for the constant-wind benchmark and 45 for
+the changing-wind tests. Each changing wind starts at the same recorded time as
+in the 30-minute WFCRL batch and includes measured records at minutes 30 and
+40. The [archived FAST.Farm protocol](results/wfcrl_reward_experiment_45min/fastfarm_protocol.json)
+records the runtime and controller build. The wrapper checks the original
+runtime hash and build metadata, including absolute paths. Use
+`--prepare-only` to check whether your installation can rerun that archive.
 
 The repository includes checkpoint files, training curves, wind inputs,
 protocols, and result summaries. Raw simulator output and logs are generated
