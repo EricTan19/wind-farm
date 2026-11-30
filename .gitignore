@@ -9,6 +9,13 @@ results/**/simulator/
 .env
 .env.*
 
+# Keep generated demonstrations and duplicate logs available locally.
+/results/wake_data.json
+/results/paper_ippo_smoke/
+/results/paper_ippo/**/console.log
+/results/paper_ippo/**/events.out.tfevents.*
+/results/paper_ippo/**/plot.png
+
 # Track the published experiment inputs, checkpoints and reports.
 /results/counterfactual_ippo/**
 !/results/counterfactual_ippo/**/
@@ -22,10 +29,41 @@ results/**/simulator/
 !/results/counterfactual_ippo/training/*/seed_*/summary.json
 !/results/counterfactual_ippo/training/*/seed_*/learning_curve.json
 !/results/counterfactual_ippo/native/*/direction.wnd
+!/results/counterfactual_ippo/native/*/greedy_alignment/provenance.json
+!/results/counterfactual_ippo/native/*/floris_lookup/provenance.json
+!/results/counterfactual_ippo/native/*/floris_lookup/trajectory.csv
+!/results/counterfactual_ippo/native/crosses_270/difference_reward/decisions.csv
+!/results/counterfactual_ippo/native/crosses_270/difference_reward/provenance.json
+!/results/counterfactual_ippo/native/crosses_270/difference_reward/summary.json
+!/results/counterfactual_ippo/native/crosses_270/difference_reward/trajectory.csv
 !/results/counterfactual_ippo/native/protocol.json
 !/results/counterfactual_ippo/native/comparison.json
 !/results/counterfactual_ippo/native/comparison.csv
 !/results/counterfactual_ippo/native_multiseed/protocol.json
 !/results/counterfactual_ippo/native_multiseed/comparison.json
 !/results/counterfactual_ippo/crossing_yaw_replay/comparison.json
+!/results/counterfactual_ippo/crossing_yaw_replay/actual/native/crosses_270/difference_reward/decisions.csv
+!/results/counterfactual_ippo/crossing_yaw_replay/actual/native/crosses_270/difference_reward/provenance.json
+!/results/counterfactual_ippo/crossing_yaw_replay/actual/native/crosses_270/difference_reward/summary.json
+!/results/counterfactual_ippo/crossing_yaw_replay/actual/native/crosses_270/difference_reward/trajectory.csv
 !/results/counterfactual_ippo/crossing_yaw_neighbors/comparison.json
+!/results/counterfactual_ippo/load_aware_lookup/lookup.json
+!/results/counterfactual_ippo/load_aware_lookup/comparison.json
+
+/results/wfcrl_reward_experiment/**
+!/results/wfcrl_reward_experiment/**/
+!/results/wfcrl_reward_experiment/protocol.json
+!/results/wfcrl_reward_experiment/training_winds.npy
+!/results/wfcrl_reward_experiment/floris_comparison.json
+!/results/wfcrl_reward_experiment/fastfarm_protocol.json
+!/results/wfcrl_reward_experiment/native_lookup.json
+!/results/wfcrl_reward_experiment/training/*/*/seed_*/summary.json
+!/results/wfcrl_reward_experiment/training/*/*/seed_*/runs/*/config.yaml
+!/results/wfcrl_reward_experiment/training/*/*/seed_*/runs/*/eval.csv
+!/results/wfcrl_reward_experiment/training/*/*/seed_*/runs/*/*.cleanrl_model_*
+
+/results/wfcrl_reward_experiment_45min/*
+!/results/wfcrl_reward_experiment_45min/protocol.json
+!/results/wfcrl_reward_experiment_45min/fastfarm_protocol.json
+!/results/wfcrl_reward_experiment_45min/fastfarm_comparison.json
+!/results/wfcrl_reward_experiment_45min/floris_comparison.json

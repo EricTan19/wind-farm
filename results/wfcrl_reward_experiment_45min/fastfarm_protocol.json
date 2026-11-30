@@ -1,0 +1,71 @@
+{
+  "training_protocol_sha256": "4db5cb35095cf1191c18b5f3c90e481903bae4df4563b4dfed7ae1acd1fcfdc9",
+  "workflow_sha256": "c6ff55b1dfb03c8cbec46a9376277bf7533e4e11505e187ae5c5d0d486ac18a2",
+  "native_runtime_sha256": "bed9651e19daf8ee6402100ff22b90867b756d96b72495ef9ee90df677a88d3f",
+  "controllers": {
+    "DISCON": {
+      "upstream_sha256": "ee13cafa2c07d5063b6e67bdbddf0ba722cd9772a8c339a329bbf28db18ef675",
+      "source_sha256": "4b268d5f7815146a477861054b8335a983281d17664d6fba303dcff5121d1a75",
+      "library_sha256": "299ea9db6aee685c01227f2bf69d8a057c2520d0efe8ce4e6fd7e42a3ac0b449",
+      "changes": [
+        "Clamp demanded yaw rate to +/-0.3 degrees/second."
+      ],
+      "build_command": [
+        "/Users/erictan/Desktop/wind-farm/external/fastfarm-runtime/bin/mpifort",
+        "-shared",
+        "-fPIC",
+        "-cpp",
+        "-DIMPLICIT_DLLEXPORT",
+        "-ffree-line-length-none",
+        "-fdefault-real-8",
+        "-fallow-argument-mismatch",
+        "-O2",
+        "/Users/erictan/Desktop/wind-farm/external/fastfarm-controllers/DISCON.F90",
+        "-o",
+        "/Users/erictan/Desktop/wind-farm/external/fastfarm-controllers/DISCON_WT1.dll"
+      ]
+    },
+    "SC_DLL": {
+      "upstream_sha256": "117f7a21b817462ee4a0f3151e65fb6b5b296c52bf6f663b39debe376fb90a5f",
+      "source_sha256": "0e4fb7f8c41a1f228e47630bb7a3d297a0d5b438e3959c9a6f233c8150ee4bea",
+      "library_sha256": "e951ea7d206aa5b0e9dbddb0552aac1b9d880929f58699ebbd8872f31c1a7f0c",
+      "changes": [
+        "Remove unused write to global output 1 when NumSC2CtrlGlob=0.",
+        "Initialize command buffers to zero before the first MPI receive."
+      ],
+      "build_command": [
+        "/Users/erictan/Desktop/wind-farm/external/fastfarm-runtime/bin/mpifort",
+        "-shared",
+        "-fPIC",
+        "-cpp",
+        "-DIMPLICIT_DLLEXPORT",
+        "-ffree-line-length-none",
+        "-fdefault-real-8",
+        "-fallow-argument-mismatch",
+        "-O2",
+        "/Users/erictan/Desktop/wind-farm/external/fastfarm-controllers/SC_DLL.F90",
+        "-o",
+        "/Users/erictan/Desktop/wind-farm/external/fastfarm-controllers/SC_DLL.dll"
+      ]
+    },
+    "runtime_prefix": "/Users/erictan/Desktop/wind-farm/external/fastfarm-runtime",
+    "compiler": "GNU Fortran (conda-forge gcc 15.3.0-7) 15.3.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "openfast_version": "\n **************************************************************************************************\n FAST.Farm\n\n Copyright (C) 2024 National Renewable Energy Laboratory\n Copyright (C) 2024 Envision Energy USA LTD\n\n This program is licensed under Apache License Version 2.0 and comes with ABSOLUTELY NO WARRANTY.\n See the \"LICENSE\" file distributed with this software for details.\n **************************************************************************************************\n\n FAST.Farm-v3.5.3-dirty\n Compile Info:\n  - Compiler: GCC version 12.3.0\n  - Architecture: 64 bit\n  - Precision: single\n  - OpenMP: Yes, number of threads: 14/14\n  - Date: Apr 26 2024\n  - Time: 16:41:09\n Execution Info:\n  - Date: 11/16/2026\n  - Time: 10:54:17-0500\n\n\n  FAST.Farm terminated normally.\n\n"
+  },
+  "lookup_sha256": "06942014a461460f1be4615e0eac01494d044be371900b2fc89f0a38390b5984",
+  "threads_per_worker": 3,
+  "layout": "Dec_Turb3_Row1_Fastfarm",
+  "reference": {
+    "warmup_s": 30,
+    "steps": 900,
+    "decision_interval_s": 3.0
+  },
+  "changing": {
+    "warmup_s": 300,
+    "duration_s": 2700,
+    "decision_interval_s": 60
+  },
+  "yaw_limits": "WFCRL \u00b15 degree increment, \u00b140 degree target, prior-command 10% actuation gate; native reference turbine yaw motor, all controllers at matched decision times.",
+  "observation": "WFCRL commanded yaw target and causal turbine-local FAST.Farm wind speed/direction. Lookups use the upstream turbine wind estimate.",
+  "wind": "8 m/s and 270 degrees for the reference; the frozen held-out time series for transfer and changing."
+}
