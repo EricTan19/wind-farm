@@ -1,0 +1,19 @@
+# Cross-platform dependencies for wind_farm_colab.ipynb.
+#
+# This is deliberately a small, resolved-at-install-time specification rather
+# than the macOS/Python-3.11 snapshot in requirements-reproduction-lock.txt.
+# It is installed only into the notebook's private virtual environment.
+numpy>=1.26.4,<2
+pandas==2.2.*
+PyYAML==6.0.1
+gymnasium==0.29.1
+pettingzoo==1.24.3
+FLORIS==3.5
+openfast_toolbox @ git+https://github.com/cibeah/openfast_toolbox@d2eb063e3fcf00a3c50e952248e355b0f19be588
+mpi4py==4.1.2
+torch>=2.2
+tensorboard>=2.15
+tyro==0.8.3
+stable-baselines3==2.1.0
+seaborn>=0.13,<0.14
+python-dotenv>=1,<2
