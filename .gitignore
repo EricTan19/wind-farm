@@ -67,3 +67,7 @@ results/**/simulator/
 !/results/wfcrl_reward_experiment_45min/fastfarm_protocol.json
 !/results/wfcrl_reward_experiment_45min/fastfarm_comparison.json
 !/results/wfcrl_reward_experiment_45min/floris_comparison.json
+
+/results/ablaincourt/wfcrl_reward_experiment/**/console.log
+/results/ablaincourt/wfcrl_reward_experiment/**/events.out.tfevents.*
+/results/ablaincourt/wfcrl_reward_experiment/**/plot.png

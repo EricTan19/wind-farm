@@ -2,7 +2,6 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import fcntl
 import os
 from pathlib import Path
 import subprocess
@@ -15,6 +14,7 @@ import numpy as np
 import counterfactual_wake as farm
 import run_counterfactual_fastfarm as evaluation
 from run_counterfactual_fastfarm_multiseed import copy_frozen
+from fastfarm_backend import exclusive_lock
 
 
 BASE = farm.OUT
@@ -234,8 +234,7 @@ def main():
         worker(args.worker, farm.read_json(OUT / "protocol.json"))
         return
     OUT.mkdir(parents=True, exist_ok=True)
-    with (OUT / ".coordinator.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with exclusive_lock(OUT / ".coordinator.lock"):
         protocol = prepare()
         if not args.prepare:
             batch(protocol)

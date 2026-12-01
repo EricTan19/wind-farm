@@ -357,6 +357,40 @@ The repository includes checkpoint files, training curves, wind inputs,
 protocols, and result summaries. Raw simulator output and logs are generated
 locally during an experiment.
 
+## Run Ablaincourt on Windows
+
+Use 64-bit Python 3.11, the pinned WFCRL environment and benchmark checkouts
+above, and FLORIS 3.5 with NumPy 1.26.4. The macOS lockfiles include
+platform-specific packages. Use Intel MPI for the Windows Python environment.
+
+```powershell
+python -m pip install "impi-devel==2021.19.3" "mpi4py==4.1.2"
+New-Item -ItemType Directory -Force external/fastfarm-runtime/bin
+curl.exe -fL https://github.com/OpenFAST/openfast/releases/download/v3.5.3/FAST.Farm_x64.exe -o external/fastfarm-runtime/bin/FAST.Farm-original.exe
+python scripts/build_fastfarm_controllers.py --gfortran external/mingw64/bin/gfortran.exe
+```
+
+Extract the [WinLibs x64 GNU Fortran distribution](https://github.com/brechtsanders/winlibs_mingw/releases/tag/16.2.0posix-23.1.3-14.0.0-ucrt-r3)
+into `external` before building. The builder uses the Intel MPI SDK from the
+active Python environment, records the controller and runtime hashes, and
+increases the local executable's stack reservation for the Ablaincourt grid.
+
+Run the unit tests and the zero-yaw FLORIS check, then use the Ablaincourt training
+directory for the steady-state and native evaluations. Use fresh output
+directories for a new simulator build.
+
+```powershell
+python -m unittest discover -s tests -v
+python baseline.py --layout Ablaincourt --output results/ablaincourt/zero_yaw
+python train_wfcrl_reward_experiment.py --layout Ablaincourt --jobs 6
+python run_ablaincourt_floris.py
+python run_wfcrl_reward_fastfarm_45min.py --training-output results/ablaincourt/wfcrl_reward_experiment --output results/ablaincourt/wfcrl_reward_experiment_45min_fastfarm --jobs 4 --threads 1
+```
+
+Add `--smoke` to the FAST.Farm command for a 60-second fixed-wind policy check.
+The full native batch writes comparable energy and measured yaw travel to
+`fastfarm_comparison.json`. FLORIS reports yaw-target travel separately.
+
 ## Sources
 
 - [WFCRL paper](https://arxiv.org/abs/2501.13592)

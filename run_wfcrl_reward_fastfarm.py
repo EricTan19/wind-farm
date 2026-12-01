@@ -22,6 +22,15 @@ REFERENCE = "constant_8ms_270"
 LAYOUT = "Dec_Turb3_Row1_Fastfarm"
 
 
+def coordinates(protocol):
+    if protocol.get("layout") == training.ABLAINCOURT_ENV:
+        # Import without MPI: the coordinator needs only the published geometry.
+        from floris.tools import FlorisInterface
+        config = FlorisInterface(str(farm.CONFIG))
+        return config.layout_x.tolist(), config.layout_y.tolist()
+    return [0, 504, 1008], [0, 0, 0]
+
+
 def make_tasks(protocol, scopes):
     tasks = []
     if "constant" in scopes:
@@ -41,19 +50,27 @@ def make_tasks(protocol, scopes):
 
 def plant_protocol(output, threads):
     protocol = farm.read_json(output / "protocol.json")
+    ablaincourt = protocol.get("layout") == training.ABLAINCOURT_ENV
     baseline = output / "native_lookup.json"
     if not baseline.exists():
-        # The lookup searches the same heading range available to the WFCRL policies.
-        with patch.object(farm, "HEADING_LIMIT", 40.0):
-            farm.save_json(baseline, farm.build_lookup(farm.FlorisFarm()))
+        if ablaincourt:
+            from floris.tools import FlorisInterface
+            from run_ablaincourt_floris import lookup_table
+            table = lookup_table(FlorisInterface(str(farm.CONFIG)))
+            table["yaw_offsets"] = np.swapaxes(table["yaw_offsets"], 0, 1).tolist()
+        else:
+            # The lookup searches the same heading range available to the WFCRL policies.
+            with patch.object(farm, "HEADING_LIMIT", 40.0):
+                table = farm.build_lookup(farm.FlorisFarm())
+        farm.save_json(baseline, table)
     signature = {
         "training_protocol_sha256": farm.digest(output / "protocol.json"),
         "workflow_sha256": farm.digest(Path(__file__)),
-        "native_runtime_sha256": farm.digest(farm.PREFIX / "bin/FAST.Farm"),
+        "native_runtime_sha256": farm.digest(native.executable(farm.PREFIX)),
         "controllers": farm.read_json(farm.ROOT / "external/fastfarm-controllers/build.json"),
         "lookup_sha256": farm.digest(baseline),
         "threads_per_worker": threads,
-        "layout": LAYOUT,
+        "layout": "Dec_Ablaincourt_Fastfarm" if ablaincourt else LAYOUT,
         "reference": {"warmup_s": PAPER_WARMUP, "steps": PAPER_SCORE_STEPS, "decision_interval_s": native.DT},
         "changing": {"warmup_s": farm.WARMUP, "duration_s": farm.MINUTES * farm.INTERVAL,
                      "decision_interval_s": farm.INTERVAL},
@@ -80,11 +97,11 @@ def write_inflow(file, samples, warmup, duration):
             handle.write(f"{time_s:g} {speed:.9f} {direction - farm.CENTER:.9f} 0 0 0.2 0 0\n")
 
 
-def physical_results(simulator, warmup, duration, records):
+def physical_results(simulator, warmup, duration, records, num_turbines=3):
     """Integrate the native disk channels, with the MPI tap retained as an audit."""
-    native.wait_for_native_outputs(simulator, warmup + duration)
+    native.wait_for_native_outputs(simulator, warmup + duration, num_turbines=num_turbines)
     frames = [native.read_native_output(simulator / f"FarmInputs/Case.T{i+1}.out")
-              for i in range(3)]
+              for i in range(num_turbines)]
     times = frames[0][0]["Time"]
     for frame, units in frames:
         np.testing.assert_array_equal(frame["Time"], times)
@@ -101,9 +118,9 @@ def physical_results(simulator, warmup, duration, records):
     energy_mwh = np.trapz(power, time_s, axis=0) / 3600
     scored = [record for record in records if record["native_time_s"] >= warmup]
     observed_time = [record["native_time_s"] for record in scored]
-    mpi_power = np.array([[record[f"turbine_{i+1}_power_mw"] for i in range(3)] for record in scored])
+    mpi_power = np.array([[record[f"turbine_{i+1}_power_mw"] for i in range(num_turbines)] for record in scored])
     disk_power_at_mpi_times = np.column_stack(
-        [np.interp(observed_time, time_s, power[:, i]) for i in range(3)])
+        [np.interp(observed_time, time_s, power[:, i]) for i in range(num_turbines)])
     return {
         "energy_mwh": float(energy_mwh.sum()),
         "mean_turbine_power_mw": (energy_mwh * 3600 / duration).tolist(),
@@ -116,7 +133,7 @@ def physical_results(simulator, warmup, duration, records):
 
 def lookup_action(output, arm, heading, speed, native_direction):
     compass_direction = float((2 * farm.CENTER - native_direction) % 360)
-    goal = np.full(3, farm.CENTER - compass_direction)
+    goal = np.full_like(heading, farm.CENTER - compass_direction)
     if arm == "floris_lookup":
         table = farm.read_json(output / "native_lookup.json")
         i = np.abs(np.array(table["speeds"]) - speed).argmin()
@@ -133,7 +150,8 @@ def task_folder(output, item):
 def inputs_signature(output, item):
     scenario, wind, arm, seed = item
     protocol = farm.read_json(output / "protocol.json")
-    checkpoints = (training.checkpoint_files(output, scenario, arm, seed)
+    training_output = Path(protocol.get("training_directory", output))
+    checkpoints = (training.checkpoint_files(training_output, scenario, arm, seed)
                    if arm in farm.ARMS else [])
     return {
         "case": list(item),
@@ -159,6 +177,9 @@ def worker(output, item, threads, smoke=False):
 
     scenario, wind, arm, seed = item
     signature = inputs_signature(output, item)
+    protocol = farm.read_json(output / "protocol.json")
+    layout = coordinates(protocol)
+    num_turbines = len(layout[0])
     reference = wind == REFERENCE
     warmup = PAPER_WARMUP if reference or smoke else farm.WARMUP
     duration = 60 if smoke else PAPER_SCORE_STEPS * native.DT if reference else farm.MINUTES * farm.INTERVAL
@@ -170,19 +191,20 @@ def worker(output, item, threads, smoke=False):
     folder.mkdir(parents=True, exist_ok=True)
     os.chdir(folder)
     if arm in farm.ARMS:
-        shape_env = environments.make(training.paper.ENV_ID, max_num_steps=training.EPISODE_LENGTH, load_coef=1.0)
+        shape_env = environments.make(protocol.get("layout", training.paper.ENV_ID),
+                                      max_num_steps=training.EPISODE_LENGTH, load_coef=1.0)
         agents, policy = training.load_policy(shape_env, list(map(Path, signature["checkpoint_sha256"])))
         shape_env.close()
     inflow = folder / "direction.wnd"
     samples = signature["inflow"][:1] if smoke else signature["inflow"]
     write_inflow(inflow, samples, warmup, duration)
-    filename, simulator = native.prepare_case(folder, total_frames, inflow)
-    interface = PatientFastFarmInterface(num_turbines=3, fstf_file=str(filename), max_iter=total_frames,
-                                         fast_farm_executable=str(farm.PREFIX / "bin/FAST.Farm"),
+    filename, simulator = native.prepare_case(folder, total_frames, inflow, layout)
+    interface = PatientFastFarmInterface(num_turbines=num_turbines, fstf_file=str(filename), max_iter=total_frames,
+                                         fast_farm_executable=str(native.executable(farm.PREFIX)),
                                          default_avg_window=1)
     started = time.monotonic()
-    heading = np.zeros(3, dtype=np.float32)
-    command_budget = np.zeros(3, dtype=np.float32)
+    heading = np.zeros(num_turbines, dtype=np.float32)
+    command_budget = np.zeros_like(heading)
     commanded_travel = 0.0
     step_count = 0
     records = []
@@ -238,7 +260,7 @@ def worker(output, item, threads, smoke=False):
         if not MPI.Is_finalized():
             MPI.Finalize()
     farm.save_json(folder / "controller_trace.json", records)
-    metrics = physical_results(simulator, warmup, duration, records)
+    metrics = physical_results(simulator, warmup, duration, records, num_turbines)
     farm.save_json(folder / "summary.json", {
         "status": "completed", "inputs": signature, "training": scenario, "arm": arm,
         "wind": wind, "inflow": "constant" if reference else "changing", "seed": seed,

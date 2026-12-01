@@ -3,7 +3,6 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
-import fcntl
 import os
 from pathlib import Path
 import subprocess
@@ -47,7 +46,7 @@ def frozen_native_protocol(output, spec, threads):
                 "load_indicator": "Mean absolute six native blade-root moments, scaled by 1e7.",
                 "source_sha256": {str(path.relative_to(farm.ROOT)): farm.digest(path) for path in
                                   (Path(__file__), Path(native.__file__), Path(training.__file__),
-                                   Path(farm.__file__), farm.PREFIX / "bin/FAST.Farm",
+                                   Path(farm.__file__), native.executable(farm.PREFIX),
                                    farm.ROOT / "external/fastfarm-controllers/build.json")}}
     path = output / "native" / "protocol.json"
     if path.exists() and farm.read_json(path) != protocol:
@@ -133,7 +132,7 @@ def worker(output, regime, arm, threads, smoke=False):
     filename, simulator = native.prepare_case(folder, total, wind_file)
     config_hashes = {str(p.relative_to(simulator)): farm.digest(p) for p in simulator.rglob("*") if p.is_file()}
     interface = PatientFastFarmInterface(num_turbines=3, fstf_file=str(filename), max_iter=total,
-                                        fast_farm_executable=str(farm.PREFIX / "bin/FAST.Farm"),
+                                        fast_farm_executable=str(native.executable(farm.PREFIX)),
                                         default_avg_window=1)
     farm.save_json(folder / "provenance.json", {"inputs_sha256": config_hashes, "regime": regime, "arm": arm,
                                               "native_wind_sha256": farm.digest(wind_file), "seed": seed})
@@ -327,8 +326,7 @@ def main():
         return
     if farm.read_json(output / "floris_comparison.json")["status"] != "completed":
         raise ValueError("Matched FLORIS training must complete first.")
-    with (output / "native" / ".native.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with native.exclusive_lock(output / "native" / ".native.lock"):
         batch(output, spec, args.jobs, args.threads)
 
 

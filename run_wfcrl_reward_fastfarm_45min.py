@@ -3,7 +3,6 @@
 import argparse
 import csv
 from datetime import datetime, timedelta
-import fcntl
 import os
 from pathlib import Path
 import sys
@@ -21,7 +20,6 @@ OUTPUT = REFERENCE.with_name("wfcrl_reward_experiment_45min")
 MINUTES = 45
 REFERENCE_STEPS = round(MINUTES * farm.INTERVAL / evaluation.native.DT)
 RUNNER = Path(__file__).resolve()
-ORIGINAL_RUNNER = Path(evaluation.__file__).resolve()
 
 
 def extend_cases(cases):
@@ -39,37 +37,54 @@ def extend_cases(cases):
     return extended
 
 
-def prepare(output):
-    archived_spec = REFERENCE / "protocol.json"
-    archived_native = farm.read_json(REFERENCE / "fastfarm_protocol.json")
-    protocol = farm.read_json(archived_spec)
-    if (farm.digest(archived_spec) != archived_native["training_protocol_sha256"]
-            or farm.digest(ORIGINAL_RUNNER) != archived_native["workflow_sha256"]
-            or farm.digest(farm.DATA) != protocol["wind_data_sha256"]):
-        raise ValueError("The archived training protocol, runner or wind records have changed")
-    if (farm.digest(farm.PREFIX / "bin/FAST.Farm") != archived_native["native_runtime_sha256"]
-            or farm.read_json(farm.ROOT / "external/fastfarm-controllers/build.json") != archived_native["controllers"]):
-        raise ValueError("The current FAST.Farm runtime does not match the original batch")
+def prepare(output, source, exact_archive):
+    training_spec = source / "protocol.json"
+    protocol = farm.read_json(training_spec)
+    if farm.digest(farm.DATA) != protocol["wind_data_sha256"]:
+        raise ValueError("The training wind data has changed")
+    if exact_archive:
+        archived_native = farm.read_json(source / "fastfarm_protocol.json")
+        if farm.digest(training_spec) != archived_native["training_protocol_sha256"]:
+            raise ValueError("The archived training protocol has changed")
+        if (farm.digest(evaluation.native.executable(farm.PREFIX)) != archived_native["native_runtime_sha256"]
+                or farm.read_json(farm.ROOT / "external/fastfarm-controllers/build.json") != archived_native["controllers"]):
+            raise ValueError("The current FAST.Farm runtime does not match the original batch")
+        copy_frozen(source / "native_lookup.json", output / "native_lookup.json", archived_native["lookup_sha256"])
 
     protocol["test"] = extend_cases(protocol["test"])
+    protocol["training_directory"] = str(source)
     protocol["evaluation_45min"] = {
-        "archived_training_protocol_sha256": farm.digest(archived_spec),
-        "original_evaluation_runner_sha256": farm.digest(ORIGINAL_RUNNER),
+        "source_training_protocol_sha256": farm.digest(training_spec),
         "reference_steps": REFERENCE_STEPS,
         "scored_duration_s": MINUTES * farm.INTERVAL,
         "changing_wind": "Same start dates as the 30-minute tests, continued with the next two measured records.",
     }
     freeze(output / "protocol.json", protocol)
-    copy_frozen(REFERENCE / "native_lookup.json", output / "native_lookup.json", archived_native["lookup_sha256"])
-    checkpoints = output / "training"
-    if not checkpoints.exists():
-        checkpoints.symlink_to(REFERENCE / "training", target_is_directory=True)
-    if not checkpoints.is_symlink() or checkpoints.resolve() != (REFERENCE / "training").resolve():
-        raise ValueError(f"Training directory does not link to the archived checkpoints: {checkpoints}")
 
 
 def wait_for_previous(pid):
     print(f"Waiting for the 30-minute FAST.Farm coordinator (PID {pid}) to exit.", flush=True)
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+        kernel.OpenProcess.restype = wintypes.HANDLE
+        kernel.WaitForSingleObject.argtypes = (wintypes.HANDLE, wintypes.DWORD)
+        kernel.WaitForSingleObject.restype = wintypes.DWORD
+        kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+        handle = kernel.OpenProcess(0x00100000, False, pid)  # SYNCHRONIZE
+        if not handle:
+            if ctypes.get_last_error() == 87:  # ERROR_INVALID_PARAMETER (process already exited)
+                return
+            raise ctypes.WinError(ctypes.get_last_error())
+        try:
+            if kernel.WaitForSingleObject(handle, 0xFFFFFFFF) != 0:
+                raise ctypes.WinError(ctypes.get_last_error())
+        finally:
+            kernel.CloseHandle(handle)
+        return
     while True:
         try:
             os.kill(pid, 0)
@@ -90,14 +105,16 @@ def run_evaluator(output, remaining):
 def main():
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--training-output", type=Path)
     parser.add_argument("--after-pid", type=int)
     args, remaining = parser.parse_known_args()
     output = args.output.resolve()
+    source = (args.training_output or REFERENCE).resolve()
     if "--help" in remaining or "-h" in remaining:
         run_evaluator(output, remaining)
         return
-    if output == REFERENCE.resolve() or REFERENCE.resolve() in output.parents:
-        parser.error("Choose an output directory separate from the archived experiment")
+    if output == source or source in output.parents:
+        parser.error("Choose an output directory separate from the training experiment")
     if args.after_pid is not None and args.after_pid <= 1:
         parser.error("--after-pid requires a coordinator process ID greater than 1")
     if "--worker" in remaining:
@@ -105,9 +122,8 @@ def main():
         return
 
     output.mkdir(parents=True, exist_ok=True)
-    with (output / ".coordinator.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        prepare(output)
+    with evaluation.native.exclusive_lock(output / ".coordinator.lock"):
+        prepare(output, source, exact_archive=args.training_output is None)
         if args.after_pid is not None:
             wait_for_previous(args.after_pid)
         run_evaluator(output, remaining)

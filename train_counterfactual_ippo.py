@@ -2,7 +2,6 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-import fcntl
 import os
 from pathlib import Path
 import subprocess
@@ -16,6 +15,7 @@ from torch.distributions import Normal
 
 import counterfactual_wake as farm
 from reproduce_paper import revision
+from fastfarm_backend import exclusive_lock
 
 SEEDS = (0, 1, 2)
 TRANSFER_SEED = 0
@@ -319,8 +319,7 @@ def main():
         train(output, arm, int(seed))
         return
     output.mkdir(parents=True, exist_ok=True)
-    with (output / ".training.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with exclusive_lock(output / ".training.lock"):
         spec = protocol(output, args.updates)
         if not args.prepare:
             training_report(output, spec, args.jobs)

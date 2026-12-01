@@ -2,7 +2,6 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import fcntl
 from pathlib import Path
 
 import numpy as np
@@ -11,6 +10,7 @@ import counterfactual_wake as farm
 import run_counterfactual_fastfarm as native
 from run_counterfactual_fastfarm_multiseed import contrast, copy_frozen, means
 from run_counterfactual_fastfarm_replay import freeze
+from fastfarm_backend import exclusive_lock
 
 
 POLICY = "load_aware_lookup"
@@ -148,8 +148,7 @@ def main():
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    with (output / ".coordinator.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with exclusive_lock(output / ".coordinator.lock"):
         protocol, archived = prepare(output)
         if args.prepare:
             return

@@ -2,7 +2,6 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import fcntl
 import os
 from pathlib import Path
 
@@ -10,6 +9,7 @@ import numpy as np
 
 import counterfactual_wake as farm
 import run_counterfactual_fastfarm as evaluation
+from fastfarm_backend import exclusive_lock
 
 
 NEW_SEEDS = (1, 2)
@@ -217,8 +217,7 @@ def main():
     original = args.output.resolve()
     output = original / "native_multiseed"
     output.mkdir(parents=True, exist_ok=True)
-    with (output / ".coordinator.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with exclusive_lock(output / ".coordinator.lock"):
         protocol, report = prepare(original, output)
         if not args.prepare:
             batch(original, output, protocol, report)

@@ -1,7 +1,9 @@
 """Native FAST.Farm transport and validated power accounting, reused from the dynamic harness."""
 
+from contextlib import contextmanager
 import os
 from pathlib import Path
+import sys
 import time
 
 import numpy as np
@@ -11,10 +13,36 @@ from baseline import ROOT
 DT = 3.0
 
 
+@contextmanager
+def exclusive_lock(path):
+    with path.open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+def executable(prefix):
+    return prefix / "bin" / ("FAST.Farm.exe" if os.name == "nt" else "FAST.Farm")
+
+
 def native_environment(prefix, threads):
     env = os.environ.copy()
     env["PATH"] = str(prefix / "bin") + os.pathsep + env["PATH"]
-    env["MPI4PY_LIBMPI"] = str(prefix / "lib/libmpi.dylib")
+    if os.name == "nt":
+        mpi_bin = Path(sys.prefix) / "Library/bin"
+        env["PATH"] = os.pathsep.join((str(mpi_bin), env["PATH"]))
+        env.setdefault("MPI4PY_LIBMPI", str(mpi_bin / "impi.dll"))
+        env.setdefault("I_MPI_FABRICS", "shm:ofi")
+        env.setdefault("FI_PROVIDER", "tcp")
+    else:
+        env["MPI4PY_LIBMPI"] = str(prefix / "lib/libmpi.dylib")
     env["OMP_NUM_THREADS"] = str(threads)
     env["OMP_DYNAMIC"] = "FALSE"
     env["OPENBLAS_NUM_THREADS"] = "1"
@@ -35,10 +63,10 @@ def read_native_output(filename):
     return {name: data[:, i] for i, name in enumerate(columns)}, dict(zip(columns, units))
 
 
-def wait_for_native_outputs(simulator, end_time, timeout=60.0):
+def wait_for_native_outputs(simulator, end_time, timeout=60.0, num_turbines=3):
     """The last MPI exchange precedes the final turbine output-file flush."""
     deadline = time.monotonic() + timeout
-    paths = [simulator / f"FarmInputs/Case.T{i+1}.out" for i in range(3)]
+    paths = [simulator / f"FarmInputs/Case.T{i+1}.out" for i in range(num_turbines)]
     while True:
         ready = True
         for path in paths:
@@ -118,12 +146,13 @@ def physical_metrics(simulator, warmup, duration, trajectory):
             "energy_integration": "trapezoid of native 0.1-second GenPwr samples, kW to MW, excluding warmup"}
 
 
-def prepare_case(output, total_frames, wind_file):
+def prepare_case(output, total_frames, wind_file, layout=None):
     from openfast_toolbox.io.fast_input_file import FASTInputFile
     from wfcrl.environments.data_cases import FastFarmCase
     from wfcrl import simul_utils
     simul_utils.SERVO_DIR = str(ROOT / "external/fastfarm-controllers") + "/"
-    case = FastFarmCase(num_turbines=3, xcoords=[0, 504, 1008], ycoords=[0, 0, 0],
+    x, y = layout if layout is not None else ([0, 504, 1008], [0, 0, 0])
+    case = FastFarmCase(num_turbines=len(x), xcoords=x, ycoords=y,
                         dt=3, buffer_window=3, t_init=0, max_iter=total_frames,
                         set_wind_speed=True, set_wind_direction=True)
     simulator = output / "simulator"

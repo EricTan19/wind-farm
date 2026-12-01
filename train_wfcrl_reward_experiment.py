@@ -20,6 +20,8 @@ import reproduce_paper as paper
 
 
 OUTPUT = farm.ROOT / "results/wfcrl_reward_experiment"
+ABLAINCOURT_OUTPUT = farm.ROOT / "results/ablaincourt/wfcrl_reward_experiment"
+ABLAINCOURT_ENV = "Dec_Ablaincourt_Floris"
 PAPER_RESULTS = farm.ROOT / "results/paper_ippo"
 EPISODE_LENGTH = 150
 TRAINING_STEPS = 200_000
@@ -48,7 +50,8 @@ def configure_python():
 
 def checkpoint_files(output, scenario, arm, seed):
     if scenario == "constant" and arm == farm.ARMS[0]:
-        return [next((PAPER_RESULTS / f"seed_{seed}/runs").glob(f"*/*model_{i}")) for i in range(3)]
+        if farm.read_json(output / "protocol.json").get("layout", paper.ENV_ID) == paper.ENV_ID:
+            return [next((PAPER_RESULTS / f"seed_{seed}/runs").glob(f"*/*model_{i}")) for i in range(3)]
     directory = output / "training" / scenario / arm / f"seed_{seed}"
     report = farm.read_json(directory / "summary.json")
     paths = [directory / path for path in report["checkpoint_sha256"]]
@@ -105,7 +108,7 @@ def wind_profile(case, count):
                             for column in values.T])
 
 
-def prepare(output, timesteps):
+def prepare(output, timesteps, env_id=paper.ENV_ID):
     output.mkdir(parents=True, exist_ok=True)
     settings = {
         "requested_steps_per_run": timesteps,
@@ -126,11 +129,14 @@ def prepare(output, timesteps):
         "wind": "SMARTEOLE rotated +60 degrees. Pre-2018 training, 2018 validation, 2019–2020 test.",
         "train_wind_windows": "Sampled by a separate seed-specific generator, independent of policy actions.",
     }
+    if env_id != paper.ENV_ID:
+        settings["layout"] = env_id
     protocol = output / "protocol.json"
     arrays = output / "training_winds.npy"
     if protocol.exists():
         existing = farm.read_json(protocol)
-        if (any(existing[key] != value for key, value in
+        if (existing.get("layout", paper.ENV_ID) != env_id
+                or any(existing.get(key) != value for key, value in
                 {**settings, "constant_wind": list(CONSTANT_WIND), "constant_seeds": list(PAPER_SEEDS),
                  "changing_seeds": list(CHANGING_SEEDS)}.items())
                 or farm.digest(arrays) != existing["training_winds_sha256"]):
@@ -248,6 +254,8 @@ def load_policy(env, paths):
     from baseline_ippo import Agent
     from extractors import VectorExtractor
 
+    if len(paths) != env.num_turbines:
+        raise ValueError(f"Expected {env.num_turbines} actor checkpoints, got {len(paths)}")
     obs = VectorExtractor(env.observation_space(env.possible_agents[0]))
     actions = VectorExtractor(env.action_space(env.possible_agents[0]))
     agents = []
@@ -301,7 +309,7 @@ def train_worker(output, scenario, arm, seed):
                 reward.active = True
 
     script = paper.BENCHMARK / "algos/baseline_ippo.py"
-    argv = [str(script), "--seed", str(seed), "--env-id", paper.ENV_ID,
+    argv = [str(script), "--seed", str(seed), "--env-id", protocol.get("layout", paper.ENV_ID),
             "--total-timesteps", str(protocol["requested_steps_per_run"]), "--scenario", "constant",
             "--episode-length", str(EPISODE_LENGTH), "--num-steps", str(BATCH_SIZE),
             "--load-coef", "1", "--no-track", "--no-cuda"]
@@ -310,9 +318,11 @@ def train_worker(output, scenario, arm, seed):
         with patch.object(sys, "argv", argv):
             namespace = runpy.run_path(str(script), run_name="__main__")
 
-    checkpoints = sorted(Path(namespace["model_path"]).parent.glob("*model_*"))
-    if len(checkpoints) != 3:
-        raise RuntimeError(f"Expected all three actor checkpoints in {directory}")
+    count = namespace["env"].num_turbines
+    model_path = namespace["model_path"]
+    checkpoints = [Path(f"{model_path}_{index}") for index in range(count)]
+    if not all(path.is_file() for path in checkpoints):
+        raise RuntimeError(f"Expected {count} actor checkpoints in {directory}")
     farm.save_json(directory / "summary.json", {
         "status": "completed", "scenario": scenario, "arm": arm, "seed": seed,
         "protocol_sha256": farm.digest(output / "protocol.json"), "argv": argv,
@@ -330,13 +340,14 @@ def evaluate_floris(output):
     from wfcrl import environments
 
     protocol = farm.read_json(output / "protocol.json")
+    env_id = protocol.get("layout", paper.ENV_ID)
     results = []
     for scenario, cases, seeds, length in (
         ("constant", [None], PAPER_SEEDS, EPISODE_LENGTH),
         ("changing", protocol["test"], CHANGING_SEEDS, farm.MINUTES + 1),
     ):
         # For a 30-minute test the final action uses the last held wind sample at minute 30.
-        env = environments.make(paper.ENV_ID, max_num_steps=length, load_coef=1.0)
+        env = environments.make(env_id, max_num_steps=length, load_coef=1.0)
         if scenario == "changing":
             bind_winds(env)
         for seed in seeds:
@@ -349,10 +360,11 @@ def evaluate_floris(output):
         env.close()
     constant_shared = [r["score"] for r in results if r["training"] == "constant"
                        and r["arm"] == farm.ARMS[0]]
-    expected = [row["score"] for row in farm.read_json(PAPER_RESULTS / "comparison.json")["results"]]
-    np.testing.assert_allclose(constant_shared, expected, rtol=0, atol=1e-8)
+    if env_id == paper.ENV_ID:
+        expected = [row["score"] for row in farm.read_json(PAPER_RESULTS / "comparison.json")["results"]]
+        np.testing.assert_allclose(constant_shared, expected, rtol=0, atol=1e-8)
     farm.save_json(output / "floris_comparison.json", {
-        "status": "completed", "runs": results, "comparisons": summarize(results),
+        "status": "completed", "layout": env_id, "runs": results, "comparisons": summarize(results),
     })
 
 
@@ -385,25 +397,28 @@ def launch(output, item):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--layout", choices=["Turb3_Row1", "Ablaincourt"], default="Turb3_Row1")
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--timesteps", type=int, default=TRAINING_STEPS)
     parser.add_argument("--jobs", type=int, default=5)
     parser.add_argument("--worker", nargs=3, metavar=("SCENARIO", "ARM", "SEED"))
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--floris-only", action="store_true")
     args = parser.parse_args()
-    output = args.output.resolve()
+    ablaincourt = args.layout == "Ablaincourt"
+    output = (args.output or (ABLAINCOURT_OUTPUT if ablaincourt else OUTPUT)).resolve()
     if args.worker:
         scenario, arm, seed = args.worker
         train_worker(output, scenario, arm, int(seed))
         return
     if args.timesteps < BATCH_SIZE or args.jobs < 1:
         parser.error("Training requires at least one batch and a positive worker count")
-    prepare(output, args.timesteps)
+    prepare(output, args.timesteps, ABLAINCOURT_ENV if ablaincourt else paper.ENV_ID)
     if args.prepare_only:
         return
     if not args.floris_only:
-        tasks = [("constant", "difference_reward", seed) for seed in PAPER_SEEDS]
+        constant_arms = farm.ARMS if ablaincourt else (farm.ARMS[1],)
+        tasks = [("constant", arm, seed) for seed in PAPER_SEEDS for arm in constant_arms]
         tasks += [("changing", arm, seed) for seed in CHANGING_SEEDS for arm in farm.ARMS]
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             for future in as_completed([pool.submit(launch, output, item) for item in tasks]):
