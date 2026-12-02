@@ -1,0 +1,468 @@
+{
+  "status": "completed",
+  "algorithm": "MAPPO",
+  "protocol_sha256": "e92d3f02b7f32e2d0a57e1e71a62a5bdcf33de8b4a37da524814c11513f715d9",
+  "duration_s": 2700,
+  "decision_interval_s": 60,
+  "yaw_metric": "Commanded yaw target travel",
+  "comparisons": [
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "difference_reward",
+      "runs": 9,
+      "energy_kwh": 2778.948883093012,
+      "yaw_travel_deg": 40.004732159276806,
+      "score": 93.54891379658676
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "shared_reward",
+      "runs": 9,
+      "energy_kwh": 2653.69791423452,
+      "yaw_travel_deg": 36.767759197288086,
+      "score": 87.33212050527209
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "difference_reward",
+      "runs": 5,
+      "energy_kwh": 2087.1460826651632,
+      "yaw_travel_deg": 59.838782674074174,
+      "score": 70.3431828250117
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "shared_reward",
+      "runs": 5,
+      "energy_kwh": 2113.391465706181,
+      "yaw_travel_deg": 64.64613281488418,
+      "score": 71.24789575740775
+    }
+  ],
+  "runs": [
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "difference_reward",
+      "seed": 0,
+      "wind": "constant",
+      "score": 71.61325626353116,
+      "energy_kwh": 2113.450648726391,
+      "yaw_travel_deg": 60.002243995666504,
+      "final_yaw_deg": [
+        30.056997299194336,
+        28.435503005981445,
+        -1.5097436904907227
+      ]
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "difference_reward",
+      "seed": 1,
+      "wind": "constant",
+      "score": 71.84657059482394,
+      "energy_kwh": 2119.7792521337424,
+      "yaw_travel_deg": 61.37798619270325,
+      "final_yaw_deg": [
+        30.161670684814453,
+        28.954195022583008,
+        -1.1911039352416992
+      ]
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "difference_reward",
+      "seed": 2,
+      "wind": "constant",
+      "score": 68.797929393059,
+      "energy_kwh": 2050.3195074511364,
+      "yaw_travel_deg": 57.46039617061615,
+      "final_yaw_deg": [
+        -29.915096282958984,
+        -26.277210235595703,
+        1.1846064329147339
+      ]
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "difference_reward",
+      "seed": 3,
+      "wind": "constant",
+      "score": 70.11105537256338,
+      "energy_kwh": 2087.282136798277,
+      "yaw_travel_deg": 60.92067265510559,
+      "final_yaw_deg": [
+        -29.814697265625,
+        -29.99439239501953,
+        1.1115829944610596
+      ]
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "difference_reward",
+      "seed": 4,
+      "wind": "constant",
+      "score": 69.347102501081,
+      "energy_kwh": 2064.8988682162685,
+      "yaw_travel_deg": 59.43261435627937,
+      "final_yaw_deg": [
+        -29.368513107299805,
+        -28.79317283630371,
+        1.0461750030517578
+      ]
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "shared_reward",
+      "seed": 0,
+      "wind": "constant",
+      "score": 72.20012137826642,
+      "energy_kwh": 2129.840287387066,
+      "yaw_travel_deg": 65.56072974205017,
+      "final_yaw_deg": [
+        31.201940536499023,
+        29.739505767822266,
+        -1.31827712059021
+      ]
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "shared_reward",
+      "seed": 1,
+      "wind": "constant",
+      "score": 72.19859593495225,
+      "energy_kwh": 2129.8111735051184,
+      "yaw_travel_deg": 63.3766610622406,
+      "final_yaw_deg": [
+        31.19437026977539,
+        30.084880828857422,
+        -1.56667160987854
+      ]
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "shared_reward",
+      "seed": 2,
+      "wind": "constant",
+      "score": 70.60008778906513,
+      "energy_kwh": 2101.9186674490334,
+      "yaw_travel_deg": 64.9949598312378,
+      "final_yaw_deg": [
+        -30.63292694091797,
+        -31.078798294067383,
+        1.168715000152588
+      ]
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "shared_reward",
+      "seed": 3,
+      "wind": "constant",
+      "score": 70.62372205838601,
+      "energy_kwh": 2102.9576951416475,
+      "yaw_travel_deg": 62.522598564624786,
+      "final_yaw_deg": [
+        -30.77780532836914,
+        -30.872140884399414,
+        0.8726523518562317
+      ]
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "shared_reward",
+      "seed": 4,
+      "wind": "constant",
+      "score": 70.6169516263689,
+      "energy_kwh": 2102.42950504804,
+      "yaw_travel_deg": 66.77571487426758,
+      "final_yaw_deg": [
+        -30.490482330322266,
+        -31.071435928344727,
+        1.073218822479248
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "difference_reward",
+      "seed": 0,
+      "wind": "crosses_270",
+      "score": 73.78882660280223,
+      "energy_kwh": 1459.0165901275006,
+      "yaw_travel_deg": 48.37591361999512,
+      "final_yaw_deg": [
+        -1.6302064657211304,
+        23.867122650146484,
+        -1.4519264698028564
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "difference_reward",
+      "seed": 0,
+      "wind": "above_270",
+      "score": 121.22626121698062,
+      "energy_kwh": 4947.34885374652,
+      "yaw_travel_deg": 39.4636932015419,
+      "final_yaw_deg": [
+        20.583690643310547,
+        7.740781307220459,
+        -0.5014262795448303
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "difference_reward",
+      "seed": 0,
+      "wind": "below_270",
+      "score": 79.07327574553317,
+      "energy_kwh": 1803.215046707,
+      "yaw_travel_deg": 35.22532677650452,
+      "final_yaw_deg": [
+        -6.14703369140625,
+        17.480894088745117,
+        -1.399385690689087
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "difference_reward",
+      "seed": 1,
+      "wind": "crosses_270",
+      "score": 73.79536875632542,
+      "energy_kwh": 1459.7800268306294,
+      "yaw_travel_deg": 41.128339648246765,
+      "final_yaw_deg": [
+        -4.704601764678955,
+        20.846771240234375,
+        -1.9028936624526978
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "difference_reward",
+      "seed": 1,
+      "wind": "above_270",
+      "score": 121.10329459119954,
+      "energy_kwh": 4946.383218570494,
+      "yaw_travel_deg": 36.13538375496864,
+      "final_yaw_deg": [
+        20.03719711303711,
+        7.382723808288574,
+        -0.41415008902549744
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "difference_reward",
+      "seed": 1,
+      "wind": "below_270",
+      "score": 80.617442285443,
+      "energy_kwh": 1838.0479628306352,
+      "yaw_travel_deg": 32.951303362846375,
+      "final_yaw_deg": [
+        -10.048887252807617,
+        13.888014793395996,
+        -1.7218235731124878
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "difference_reward",
+      "seed": 2,
+      "wind": "crosses_270",
+      "score": 80.49873592164327,
+      "energy_kwh": 1586.3900262099946,
+      "yaw_travel_deg": 45.23368486762047,
+      "final_yaw_deg": [
+        -8.67585277557373,
+        -23.500213623046875,
+        -0.24069538712501526
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "difference_reward",
+      "seed": 2,
+      "wind": "above_270",
+      "score": 118.95430095636026,
+      "energy_kwh": 4877.723552719449,
+      "yaw_travel_deg": 42.08481262624264,
+      "final_yaw_deg": [
+        19.075946807861328,
+        0.12823262810707092,
+        -0.03837628662586212
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "difference_reward",
+      "seed": 2,
+      "wind": "below_270",
+      "score": 92.88271809299337,
+      "energy_kwh": 2092.6346700948843,
+      "yaw_travel_deg": 39.44413157552481,
+      "final_yaw_deg": [
+        -12.735377311706543,
+        -18.459857940673828,
+        -0.3354460299015045
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "shared_reward",
+      "seed": 0,
+      "wind": "crosses_270",
+      "score": 69.25436246044094,
+      "energy_kwh": 1375.352387380716,
+      "yaw_travel_deg": 41.62248229980469,
+      "final_yaw_deg": [
+        14.089613914489746,
+        23.047344207763672,
+        -4.4855241775512695
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "shared_reward",
+      "seed": 0,
+      "wind": "above_270",
+      "score": 120.863333672321,
+      "energy_kwh": 4947.859316825874,
+      "yaw_travel_deg": 38.05987000465393,
+      "final_yaw_deg": [
+        15.935819625854492,
+        18.60190773010254,
+        3.5221426486968994
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "shared_reward",
+      "seed": 0,
+      "wind": "below_270",
+      "score": 72.72488330088045,
+      "energy_kwh": 1672.0435790032666,
+      "yaw_travel_deg": 39.625523805618286,
+      "final_yaw_deg": [
+        13.751169204711914,
+        21.887447357177734,
+        -3.9869072437286377
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "shared_reward",
+      "seed": 1,
+      "wind": "crosses_270",
+      "score": 67.33994158607806,
+      "energy_kwh": 1343.0476432119917,
+      "yaw_travel_deg": 37.8530330657959,
+      "final_yaw_deg": [
+        19.10608673095703,
+        9.408365249633789,
+        9.338581085205078
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "shared_reward",
+      "seed": 1,
+      "wind": "above_270",
+      "score": 119.49991205619965,
+      "energy_kwh": 4892.274390705688,
+      "yaw_travel_deg": 52.00550556182861,
+      "final_yaw_deg": [
+        21.023494720458984,
+        14.256590843200684,
+        16.725419998168945
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "shared_reward",
+      "seed": 1,
+      "wind": "below_270",
+      "score": 70.9695906601702,
+      "energy_kwh": 1638.836385642321,
+      "yaw_travel_deg": 38.00733947753906,
+      "final_yaw_deg": [
+        18.70676040649414,
+        9.502121925354004,
+        9.798457145690918
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "shared_reward",
+      "seed": 2,
+      "wind": "crosses_270",
+      "score": 71.506072107138,
+      "energy_kwh": 1418.76168938947,
+      "yaw_travel_deg": 30.891342639923096,
+      "final_yaw_deg": [
+        3.383145332336426,
+        22.865516662597656,
+        4.642680644989014
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "shared_reward",
+      "seed": 2,
+      "wind": "above_270",
+      "score": 117.91979904914949,
+      "energy_kwh": 4854.1100859136195,
+      "yaw_travel_deg": 24.34524756669998,
+      "final_yaw_deg": [
+        5.532410144805908,
+        17.427734375,
+        0.8902108073234558
+      ]
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "shared_reward",
+      "seed": 2,
+      "wind": "below_270",
+      "score": 75.91118965507094,
+      "energy_kwh": 1740.9957500377309,
+      "yaw_travel_deg": 28.499488353729248,
+      "final_yaw_deg": [
+        3.4832146167755127,
+        21.132789611816406,
+        3.883484125137329
+      ]
+    }
+  ]
+}
