@@ -1,0 +1,582 @@
+{
+  "status": "completed",
+  "ippo_report_sha256": "a5d1ce461121a29f4a83cf6dd2a0df1482b7310bb9550715cdd1d651bd6eaf6c",
+  "mappo_report_sha256": "0f7323f5c1293637d044187af46e2d5a753da367e5a481bddd24ad65d54b62c3",
+  "cohorts": [
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "paired_cases": 9,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -47.48679442478013,
+        "yaw_travel_deg": 0.9576279838205876
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": -33.11045133078177,
+        "yaw_travel_deg": 4.814122465996075
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 14.376343093998356,
+        "yaw_travel_deg": 3.8564944821754867
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "paired_cases": 15,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 187.5304380735761,
+        "yaw_travel_deg": -15.768199530353895
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 75.99807154453474,
+        "yaw_travel_deg": -7.471078375127182
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -111.53236652904135,
+        "yaw_travel_deg": 8.297121155226712
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "paired_cases": 5,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -56.6789271906553,
+        "yaw_travel_deg": 8.398897791267505
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 2.106808445405477,
+        "yaw_travel_deg": -7.1980148991496575
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 58.78573563606078,
+        "yaw_travel_deg": -15.596912690417161
+      }
+    }
+  ],
+  "paired_reward_effects": [
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 0,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 33.70697859872507,
+        "yaw_travel_deg": 18.78136446573967
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": -153.9061453450813,
+        "yaw_travel_deg": 9.493627938243847
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -187.6131239438064,
+        "yaw_travel_deg": -9.287736527495824
+      }
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 1,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 65.97266814000068,
+        "yaw_travel_deg": 1.872904060572651
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": -37.3281040683587,
+        "yaw_travel_deg": -7.271670352830547
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -103.30077220835938,
+        "yaw_travel_deg": -9.144574413403198
+      }
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 2,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 337.04502076978224,
+        "yaw_travel_deg": -9.03983438697285
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": -386.70540891012024,
+        "yaw_travel_deg": 13.805147151662716
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -723.7504296799025,
+        "yaw_travel_deg": 22.844981538635565
+      }
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 0,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -175.09405500411776,
+        "yaw_travel_deg": 36.660958545445865
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": -82.71790418413207,
+        "yaw_travel_deg": -0.8431954384864468
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 92.3761508199857,
+        "yaw_travel_deg": -37.50415398393231
+      }
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 1,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -26.302428155694315,
+        "yaw_travel_deg": -23.47590733143264
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": -29.850155943557183,
+        "yaw_travel_deg": -3.96186579565655
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -3.5477277878628684,
+        "yaw_travel_deg": 19.51404153577609
+      }
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 2,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -311.469750370449,
+        "yaw_travel_deg": -14.680028274742362
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 212.38395408249335,
+        "yaw_travel_deg": 11.287813850218377
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 523.8537044529423,
+        "yaw_travel_deg": 25.96784212496074
+      }
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 0,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -108.99133709885405,
+        "yaw_travel_deg": 39.487442389863006
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": -1.7786153360991648,
+        "yaw_travel_deg": 0.13993568324232797
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 107.21272176275488,
+        "yaw_travel_deg": -39.34750670662068
+      }
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 1,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -18.83920743603221,
+        "yaw_travel_deg": -26.02312886846498
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 15.390286256579202,
+        "yaw_travel_deg": 1.9662113487336086
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 34.22949369261141,
+        "yaw_travel_deg": 27.98934021719859
+      }
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 2,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -223.4090392663818,
+        "yaw_travel_deg": -14.965118745623073
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 166.5180314712402,
+        "yaw_travel_deg": 18.711097808837337
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 389.927070737622,
+        "yaw_travel_deg": 33.67621655446041
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 0,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 468.96619143505905,
+        "yaw_travel_deg": -8.478499149840644
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 300.73143927682077,
+        "yaw_travel_deg": -7.154324382278972
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -168.23475215823828,
+        "yaw_travel_deg": 1.3241747675616722
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 1,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 712.5717210015137,
+        "yaw_travel_deg": -19.074518769553677
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 112.84416287739623,
+        "yaw_travel_deg": -5.899269342884708
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -599.7275581241174,
+        "yaw_travel_deg": 13.17524942666897
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 2,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 649.4690874125363,
+        "yaw_travel_deg": -25.452334931150638
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 124.31221138425508,
+        "yaw_travel_deg": -11.393353989294084
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -525.1568760282812,
+        "yaw_travel_deg": 14.058980941856554
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 3,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 1051.9104208560384,
+        "yaw_travel_deg": -17.545415361383107
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 81.38413358560865,
+        "yaw_travel_deg": -2.537876605693711
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -970.5262872704297,
+        "yaw_travel_deg": 15.007538755689396
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 4,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 379.30550674863343,
+        "yaw_travel_deg": 12.316946066713967
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 106.53296393755318,
+        "yaw_travel_deg": -13.794872099930856
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -272.77254281108026,
+        "yaw_travel_deg": -26.111818166644824
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 0,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 206.32813726934023,
+        "yaw_travel_deg": -8.47674137537767
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 37.958118607421284,
+        "yaw_travel_deg": -9.430347438700394
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -168.37001866191895,
+        "yaw_travel_deg": -0.9536060633227237
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 1,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 381.5513749207396,
+        "yaw_travel_deg": -30.195051062523227
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 22.00931167008821,
+        "yaw_travel_deg": -3.9708844422948175
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -359.5420632506514,
+        "yaw_travel_deg": 26.22416662022841
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 2,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 284.9120670030352,
+        "yaw_travel_deg": -22.305511580994136
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 83.87496450040499,
+        "yaw_travel_deg": -5.825188875289058
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -201.0371025026302,
+        "yaw_travel_deg": 16.480322705705078
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 3,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -347.1496420313372,
+        "yaw_travel_deg": -30.97670627982385
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 52.29990632544013,
+        "yaw_travel_deg": -1.7842844127087716
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 399.4495483567773,
+        "yaw_travel_deg": 29.19242186711508
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 4,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -589.9570642530616,
+        "yaw_travel_deg": 3.9837798175697117
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 87.36626530879767,
+        "yaw_travel_deg": -9.694462508527536
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 677.3233295618593,
+        "yaw_travel_deg": -13.678242326097248
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 0,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -4.84475871128825,
+        "yaw_travel_deg": -11.295757729134124
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": -12.949509493518008,
+        "yaw_travel_deg": -12.354848146354684
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -8.104750782229758,
+        "yaw_travel_deg": -1.0590904172205597
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 1,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 72.42408208083748,
+        "yaw_travel_deg": -30.82994537922542
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": -10.651566991582513,
+        "yaw_travel_deg": -5.231408834148681
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": -83.07564907241999,
+        "yaw_travel_deg": 25.59853654507674
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 2,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": 31.74803624598644,
+        "yaw_travel_deg": -24.474243130617644
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 68.71849593946331,
+        "yaw_travel_deg": -9.331843733591143
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 36.97045969347687,
+        "yaw_travel_deg": 15.142399397026502
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 3,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -216.84973559273658,
+        "yaw_travel_deg": -29.267368217967487
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 30.326520790108816,
+        "yaw_travel_deg": -2.934421914440108
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 247.1762563828454,
+        "yaw_travel_deg": 26.33294630352738
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 4,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -267.4288532816547,
+        "yaw_travel_deg": 5.548374127999523
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 55.21365544976334,
+        "yaw_travel_deg": -10.728788900770212
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 322.64250873141805,
+        "yaw_travel_deg": -16.277163028769735
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "wind": "constant_8ms_270",
+      "seed": 0,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -50.778530269222756,
+        "yaw_travel_deg": 15.10957288907052
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": -14.059573992409241,
+        "yaw_travel_deg": -9.910098167326524
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 36.718956276813515,
+        "yaw_travel_deg": -25.019671056397044
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "wind": "constant_8ms_270",
+      "seed": 1,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -45.258795218564956,
+        "yaw_travel_deg": 18.9439505509025
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": -10.671306301550885,
+        "yaw_travel_deg": -4.928827166562371
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 34.58748891701407,
+        "yaw_travel_deg": -23.87277771746487
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "wind": "constant_8ms_270",
+      "seed": 2,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -51.532976488746044,
+        "yaw_travel_deg": 6.299184621293691
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": 71.17850352648247,
+        "yaw_travel_deg": -10.150662305257427
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 122.71148001522852,
+        "yaw_travel_deg": -16.449846926551118
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "wind": "constant_8ms_270",
+      "seed": 3,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -57.97683859762128,
+        "yaw_travel_deg": -12.893527650785614
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": -17.068223075847072,
+        "yaw_travel_deg": -2.3557387580417384
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 40.90861552177421,
+        "yaw_travel_deg": 10.537788892743876
+      }
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "wind": "constant_8ms_270",
+      "seed": 4,
+      "ippo_difference_minus_shared": {
+        "energy_kwh": -77.84749537912148,
+        "yaw_travel_deg": 14.535308545856424
+      },
+      "mappo_difference_minus_shared": {
+        "energy_kwh": -18.84535792964789,
+        "yaw_travel_deg": -8.644748098560228
+      },
+      "mappo_minus_ippo_reward_effect": {
+        "energy_kwh": 59.002137449473594,
+        "yaw_travel_deg": -23.180056644416652
+      }
+    }
+  ]
+}

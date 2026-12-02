@@ -1,0 +1,87 @@
+--- baseline_mappo.py
++++ baseline_mappo.py
+@@ -124 +124 @@
+-    def __init__(self, observation_space, hidden_layers):
++    def __init__(self, observation_space, hidden_layers, num_agents):
+@@ -133 +133 @@
+-            layer_init(nn.Linear(input_layers[-1], 1), std=1.0),
++            layer_init(nn.Linear(input_layers[-1], num_agents), std=1.0),
+@@ -235 +235 @@
+-    shared_critic = SharedCritic(global_obs_space, hidden_layer_nn).to(device)
++    shared_critic = SharedCritic(global_obs_space, hidden_layer_nn, args.num_agents).to(device)
+@@ -270 +270 @@
+-    global_obs = torch.zeros((args.episode_length, args.num_steps) + global_obs_space.shape).to(device)
++    global_obs = torch.zeros((args.episode_length, num_episodes) + global_obs_space.shape).to(device)
+@@ -330,0 +331 @@
++                    terminations[pt, episode_id, idagent] = float(termination)
+@@ -360,7 +361,23 @@
+-        # normalize rewards
+-        rewards_mean = rewards[:, :, 0].flatten()[:-(args.episode_length - pt)].mean()
+-        rewards_std = rewards[:, :, 0].flatten()[:-(args.episode_length - pt)].std()
+-        rewards = (rewards - rewards_mean) / (rewards_std + 1e-8)
+-
+-        # bootstrap value for all agents and compute GAE
+-        dones[pt-1, episode_id, :] = 1
++        # Capture the reward and bootstrap value after the last collected move.
++        # Earlier episodes already stored this information during their final AEC cycle.
++        with torch.no_grad():
++            final_obs = torch.as_tensor(global_obs_extractor(env.state()), dtype=torch.float32, device=device)
++            values[pt, episode_id] = shared_critic.get_value(final_obs)
++        rewards[pt, episode_id] = rewards.new_tensor([
++            np.asarray(env.rewards[agent]).item() for agent in env.possible_agents
++        ])
++        terminations[pt, episode_id] = terminations.new_tensor([
++            env.terminations[agent] for agent in env.possible_agents
++        ])
++        dones[pt, episode_id] = 1
++
++        # Use the actual transition rewards across all agents, excluding resets and padding.
++        batch_rewards = rewards[1:].transpose(0, 1).reshape(-1, args.num_agents)[:args.batch_size]
++        if not torch.isfinite(batch_rewards).all():
++            raise FloatingPointError(f"Non-finite simulator rewards in MAPPO iteration {iteration}")
++        # Keep the reusable buffer in raw units. Otherwise the unused tail is
++        # normalized again each iteration and can overflow before GAE reaches the cutoff.
++        normalized_rewards = (rewards - batch_rewards.mean()) / (batch_rewards.std(unbiased=False) + 1e-8)
++        normalized_rewards[pt + 1:, episode_id] = 0.0
++
++        # Bootstrap value for all agents and compute GAE.
+@@ -374 +391 @@
+-                delta = rewards[t + 1] + args.gamma * nextvalues * nextnonterminal - values[t]
++                delta = normalized_rewards[t + 1] + args.gamma * nextvalues * nextnonterminal - values[t]
+@@ -386,0 +404,3 @@
++        if not torch.isfinite(b_advantages).all() or not torch.isfinite(b_returns).all():
++            raise FloatingPointError(f"Non-finite MAPPO returns in iteration {iteration}")
++
+@@ -423 +443 @@
+-                    nn.utils.clip_grad_norm_(agent.parameters(), args.max_grad_norm)
++                    nn.utils.clip_grad_norm_(agent.parameters(), args.max_grad_norm, error_if_nonfinite=True)
+@@ -434,2 +454 @@
+-                # Global Value loss
+-                # global_obs = b_obs[mb_inds, :].view(args.minibatch_size, -1)
++                # Each centralized value head predicts that turbine's own return.
+@@ -437,2 +456,3 @@
+-                newvalue = newvalue.view(-1)
+-
++                targets = b_returns[mb_inds]
++                old_values = b_values[mb_inds]
++                squared_error = (newvalue - targets) ** 2
+@@ -440,6 +460,2 @@
+-                    # the return/value is the same for all agents
+-                    v_loss_unclipped = (newvalue - b_returns[mb_inds, 0]) ** 2
+-                    v_clipped = b_values[mb_inds, 0] + torch.clamp(
+-                        newvalue - b_values[mb_inds, 0],
+-                        -args.clip_coef,
+-                        args.clip_coef,
++                    clipped_values = old_values + torch.clamp(
++                        newvalue - old_values, -args.clip_coef, args.clip_coef,
+@@ -447,5 +463,2 @@
+-                    v_loss_clipped = (v_clipped - b_returns[mb_inds, 0]) ** 2
+-                    v_loss_max = torch.max(v_loss_unclipped, v_loss_clipped)
+-                    v_loss = 0.5 * v_loss_max.mean()
+-                else:
+-                    v_loss = 0.5 * ((newvalue - b_returns[mb_inds, 0]) ** 2).mean()
++                    squared_error = torch.maximum(squared_error, (clipped_values - targets) ** 2)
++                v_loss = 0.5 * squared_error.mean()
+@@ -456 +469 @@
+-                nn.utils.clip_grad_norm_(shared_critic.parameters(), args.max_grad_norm)
++                nn.utils.clip_grad_norm_(shared_critic.parameters(), args.max_grad_norm, error_if_nonfinite=True)

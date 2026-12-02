@@ -1,0 +1,4496 @@
+{
+  "status": "completed",
+  "completed_rollouts": 64,
+  "planned_rollouts": 64,
+  "failures": [],
+  "comparisons": [
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "difference_reward",
+      "runs": 9,
+      "energy_kwh": 2677.2945573943302,
+      "yaw_travel_deg": 53.90444945210316
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "floris_lookup",
+      "runs": 3,
+      "energy_kwh": 3020.30533454824,
+      "yaw_travel_deg": 144.2589054864956
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "greedy_alignment",
+      "runs": 3,
+      "energy_kwh": 2764.4308455169053,
+      "yaw_travel_deg": 65.59359377323575
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "arm": "shared_reward",
+      "runs": 9,
+      "energy_kwh": 2710.405008725112,
+      "yaw_travel_deg": 49.09032698610708
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "arm": "difference_reward",
+      "runs": 15,
+      "energy_kwh": 2519.1335445619657,
+      "yaw_travel_deg": 75.29247350497484
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "arm": "shared_reward",
+      "runs": 15,
+      "energy_kwh": 2443.1354730174307,
+      "yaw_travel_deg": 82.76355188010201
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "difference_reward",
+      "runs": 5,
+      "energy_kwh": 2344.746388967049,
+      "yaw_travel_deg": 82.1035497829047,
+      "score": 1536.4226453902722
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "shared_reward",
+      "runs": 5,
+      "energy_kwh": 2342.639580521644,
+      "yaw_travel_deg": 89.30156468205433,
+      "score": 1543.942237831046
+    }
+  ],
+  "paired_differences": [
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 0,
+      "comparison": "shared_reward",
+      "energy_kwh": -153.9061453450813,
+      "yaw_travel_deg": 9.493627938243847
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 0,
+      "comparison": "greedy_alignment",
+      "energy_kwh": -101.88662369113263,
+      "yaw_travel_deg": -31.802908838320846
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 0,
+      "comparison": "floris_lookup",
+      "energy_kwh": -341.5393299814905,
+      "yaw_travel_deg": -61.58377927591758
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 1,
+      "comparison": "shared_reward",
+      "energy_kwh": -37.3281040683587,
+      "yaw_travel_deg": -7.271670352830547
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 1,
+      "comparison": "greedy_alignment",
+      "energy_kwh": -175.0057294616663,
+      "yaw_travel_deg": -35.086095527204044
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 1,
+      "comparison": "floris_lookup",
+      "energy_kwh": -414.65843575202416,
+      "yaw_travel_deg": -64.86696596480078
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 2,
+      "comparison": "shared_reward",
+      "energy_kwh": -386.70540891012024,
+      "yaw_travel_deg": 13.805147151662716
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 2,
+      "comparison": "greedy_alignment",
+      "energy_kwh": -297.81060990734386,
+      "yaw_travel_deg": -40.501131475743975
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 2,
+      "comparison": "floris_lookup",
+      "energy_kwh": -537.4633161977017,
+      "yaw_travel_deg": -70.28200191334071
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 0,
+      "comparison": "shared_reward",
+      "energy_kwh": -82.71790418413207,
+      "yaw_travel_deg": -0.8431954384864468
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 0,
+      "comparison": "greedy_alignment",
+      "energy_kwh": -214.07147591061448,
+      "yaw_travel_deg": 5.45201502913315
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 0,
+      "comparison": "floris_lookup",
+      "energy_kwh": -581.7784681845819,
+      "yaw_travel_deg": -68.40922938129995
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 1,
+      "comparison": "shared_reward",
+      "energy_kwh": -29.850155943557183,
+      "yaw_travel_deg": -3.96186579565655
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 1,
+      "comparison": "greedy_alignment",
+      "energy_kwh": -145.49475649049646,
+      "yaw_travel_deg": 0.395785676173972
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 1,
+      "comparison": "floris_lookup",
+      "energy_kwh": -513.2017487644639,
+      "yaw_travel_deg": -73.46545873425913
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 2,
+      "comparison": "shared_reward",
+      "energy_kwh": 212.38395408249335,
+      "yaw_travel_deg": 11.287813850218377
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 2,
+      "comparison": "greedy_alignment",
+      "energy_kwh": 151.76433886295717,
+      "yaw_travel_deg": 7.994646408123039
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 2,
+      "comparison": "floris_lookup",
+      "energy_kwh": -215.94265341101027,
+      "yaw_travel_deg": -65.86659800231007
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 0,
+      "comparison": "shared_reward",
+      "energy_kwh": -1.7786153360991648,
+      "yaw_travel_deg": 0.13993568324232797
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 0,
+      "comparison": "greedy_alignment",
+      "energy_kwh": -76.86231819109844,
+      "yaw_travel_deg": -5.710893737871558
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 0,
+      "comparison": "floris_lookup",
+      "energy_kwh": -237.12608672077613,
+      "yaw_travel_deg": -138.06471402962123
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 1,
+      "comparison": "shared_reward",
+      "energy_kwh": 15.390286256579202,
+      "yaw_travel_deg": 1.9662113487336086
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 1,
+      "comparison": "greedy_alignment",
+      "energy_kwh": -54.484487138540544,
+      "yaw_travel_deg": -8.50448047626547
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 1,
+      "comparison": "floris_lookup",
+      "energy_kwh": -214.74825566821823,
+      "yaw_travel_deg": -140.85830076801514
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 2,
+      "comparison": "shared_reward",
+      "energy_kwh": 166.5180314712402,
+      "yaw_travel_deg": 18.711097808837337
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 2,
+      "comparison": "greedy_alignment",
+      "energy_kwh": 129.62506882475986,
+      "yaw_travel_deg": 2.560764051782364
+    },
+    {
+      "training": "changing",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 2,
+      "comparison": "floris_lookup",
+      "energy_kwh": -30.638699704917826,
+      "yaw_travel_deg": -129.7930562399673
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 0,
+      "comparison": "shared_reward",
+      "energy_kwh": 300.73143927682077,
+      "yaw_travel_deg": -7.154324382278972
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 1,
+      "comparison": "shared_reward",
+      "energy_kwh": 112.84416287739623,
+      "yaw_travel_deg": -5.899269342884708
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 2,
+      "comparison": "shared_reward",
+      "energy_kwh": 124.31221138425508,
+      "yaw_travel_deg": -11.393353989294084
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 3,
+      "comparison": "shared_reward",
+      "energy_kwh": 81.38413358560865,
+      "yaw_travel_deg": -2.537876605693711
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "above_270",
+      "seed": 4,
+      "comparison": "shared_reward",
+      "energy_kwh": 106.53296393755318,
+      "yaw_travel_deg": -13.794872099930856
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 0,
+      "comparison": "shared_reward",
+      "energy_kwh": 37.958118607421284,
+      "yaw_travel_deg": -9.430347438700394
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 1,
+      "comparison": "shared_reward",
+      "energy_kwh": 22.00931167008821,
+      "yaw_travel_deg": -3.9708844422948175
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 2,
+      "comparison": "shared_reward",
+      "energy_kwh": 83.87496450040499,
+      "yaw_travel_deg": -5.825188875289058
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 3,
+      "comparison": "shared_reward",
+      "energy_kwh": 52.29990632544013,
+      "yaw_travel_deg": -1.7842844127087716
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "below_270",
+      "seed": 4,
+      "comparison": "shared_reward",
+      "energy_kwh": 87.36626530879767,
+      "yaw_travel_deg": -9.694462508527536
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "wind": "constant_8ms_270",
+      "seed": 0,
+      "comparison": "shared_reward",
+      "energy_kwh": -14.059573992409241,
+      "yaw_travel_deg": -9.910098167326524
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "wind": "constant_8ms_270",
+      "seed": 1,
+      "comparison": "shared_reward",
+      "energy_kwh": -10.671306301550885,
+      "yaw_travel_deg": -4.928827166562371
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "wind": "constant_8ms_270",
+      "seed": 2,
+      "comparison": "shared_reward",
+      "energy_kwh": 71.17850352648247,
+      "yaw_travel_deg": -10.150662305257427
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "wind": "constant_8ms_270",
+      "seed": 3,
+      "comparison": "shared_reward",
+      "energy_kwh": -17.068223075847072,
+      "yaw_travel_deg": -2.3557387580417384
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "wind": "constant_8ms_270",
+      "seed": 4,
+      "comparison": "shared_reward",
+      "energy_kwh": -18.84535792964789,
+      "yaw_travel_deg": -8.644748098560228
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 0,
+      "comparison": "shared_reward",
+      "energy_kwh": -12.949509493518008,
+      "yaw_travel_deg": -12.354848146354684
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 1,
+      "comparison": "shared_reward",
+      "energy_kwh": -10.651566991582513,
+      "yaw_travel_deg": -5.231408834148681
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 2,
+      "comparison": "shared_reward",
+      "energy_kwh": 68.71849593946331,
+      "yaw_travel_deg": -9.331843733591143
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 3,
+      "comparison": "shared_reward",
+      "energy_kwh": 30.326520790108816,
+      "yaw_travel_deg": -2.934421914440108
+    },
+    {
+      "training": "constant",
+      "inflow": "changing",
+      "wind": "crosses_270",
+      "seed": 4,
+      "comparison": "shared_reward",
+      "energy_kwh": 55.21365544976334,
+      "yaw_travel_deg": -10.728788900770212
+    }
+  ],
+  "runs": [
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "above_270",
+          "difference_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_0": "3be69291cfdd69894fb97d80e8b628ee15f95d8c8141faa4f80f9633a83b7dd6",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_1": "0e390c7ecdaa515c29504ef6d3fe0899c5c687f4e3f9ce8538a2da6b62cbab92",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_2": "ac947e54f1c44114aa06c62e534620c19c936cccfa2e540a794d7c6963bb7424"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "difference_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 0,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 4652.609391253988,
+      "yaw_travel_deg": 65.45722060060345,
+      "commanded_yaw_deg": 47.286113262176514,
+      "wall_seconds": 6052.398639332969,
+      "energy_mwh": 4.652609391253988,
+      "mean_turbine_power_mw": [
+        2.492942462167236,
+        1.7918191094676745,
+        1.9187176167037405
+      ],
+      "actual_yaw_travel_deg": [
+        20.969421246629743,
+        35.35468671439357,
+        9.133112639580133
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.468660980463,
+      "native_vs_mpi_power_max_abs_error_mw": 0.03749300781199949,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "above_270",
+          "difference_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072924/baseline_mappo.cleanrl_model_0": "0434340035857bc0574bdccfc77dba9166ca88b0783e45ed03ed0b8a68613bd4",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072924/baseline_mappo.cleanrl_model_1": "67f3a9029d86ca6faa1e820ec1c3c16ffdd2d17eb2f54968de6265c6cc8b25fa",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072924/baseline_mappo.cleanrl_model_2": "f41e4031d7febf34461ee20083b4051bf592a69d009ed437b68fa357e35fa29a"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "difference_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 4579.4902854834545,
+      "yaw_travel_deg": 62.17403391172025,
+      "commanded_yaw_deg": 45.062562465667725,
+      "wall_seconds": 6136.206654124893,
+      "energy_mwh": 4.5794902854834545,
+      "mean_turbine_power_mw": [
+        2.4679691507161468,
+        1.7770211906466913,
+        1.860996705948435
+      ],
+      "actual_yaw_travel_deg": [
+        21.37754879304785,
+        32.25709988890515,
+        8.539385229767248
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4671442508698,
+      "native_vs_mpi_power_max_abs_error_mw": 0.03651444726600017,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "above_270",
+          "difference_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072927/baseline_mappo.cleanrl_model_0": "4ae9e524e8e557798bd4fbb79d5f8b5b473547872ce77f3c457e59a55ca17335",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072927/baseline_mappo.cleanrl_model_1": "4096f79e49ab894a19d3639aad10dcdb62a3243f94f64fe0fa0b4c9efad4ba88",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072927/baseline_mappo.cleanrl_model_2": "80f8ecd21d7ab2c3892d6065397c4a0b07bc565581a9d263f6d96ce9f3888ee7"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "difference_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 2,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 4456.685405037777,
+      "yaw_travel_deg": 56.75899796318032,
+      "commanded_yaw_deg": 40.69964745640755,
+      "wall_seconds": 6112.072018458042,
+      "energy_mwh": 4.456685405037777,
+      "mean_turbine_power_mw": [
+        2.4675532661810995,
+        1.702279769698523,
+        1.7724141708374133
+      ],
+      "actual_yaw_travel_deg": [
+        23.99918589946624,
+        26.33072555693791,
+        6.429086506776169
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4687803983688,
+      "native_vs_mpi_power_max_abs_error_mw": 0.0360473007809996,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "above_270",
+          "floris_lookup",
+          -1
+        ],
+        "native_protocol_sha256": "a8d26bde03ffc197327bf2e6ff8e5473ad8c7177758159d4a3e694fc2d71a16b",
+        "checkpoint_sha256": {},
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "floris_lookup",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": -1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 4994.148721235479,
+      "yaw_travel_deg": 127.04099987652103,
+      "commanded_yaw_deg": 101.29812431335449,
+      "wall_seconds": 6216.8302362081595,
+      "energy_mwh": 4.9941487212354785,
+      "mean_turbine_power_mw": [
+        2.2933447551111037,
+        2.0439907782321556,
+        2.3215294283040464
+      ],
+      "actual_yaw_travel_deg": [
+        46.05347237940957,
+        46.24450955508324,
+        34.74301794202821
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4708375036716,
+      "native_vs_mpi_power_max_abs_error_mw": 0.03779669140599973,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup.",
+      "reused_from": "results/wfcrl_reward_experiment_45min/fastfarm_comparison.json"
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "above_270",
+          "greedy_alignment",
+          -1
+        ],
+        "native_protocol_sha256": "a8d26bde03ffc197327bf2e6ff8e5473ad8c7177758159d4a3e694fc2d71a16b",
+        "checkpoint_sha256": {},
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "greedy_alignment",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": -1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 4754.496014945121,
+      "yaw_travel_deg": 97.2601294389243,
+      "commanded_yaw_deg": 73.79809713363647,
+      "wall_seconds": 6029.078457416967,
+      "energy_mwh": 4.754496014945121,
+      "mean_turbine_power_mw": [
+        2.530219695886679,
+        1.8939020507269766,
+        1.9152062733131725
+      ],
+      "actual_yaw_travel_deg": [
+        29.714508870625124,
+        34.36932454229232,
+        33.17629602600685
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4667645692825,
+      "native_vs_mpi_power_max_abs_error_mw": 0.03809830468800035,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup.",
+      "reused_from": "results/wfcrl_reward_experiment_45min/fastfarm_comparison.json"
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "above_270",
+          "shared_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796073497/baseline_mappo.cleanrl_model_0": "6cbc678022328c20ed6d20379ca9ac6bcf7c1d2f49430b1afda598e209263b1d",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796073497/baseline_mappo.cleanrl_model_1": "bce923082a500890942d86fcc56fb35d53114cfcbae7d9dac94018ca00d292df",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796073497/baseline_mappo.cleanrl_model_2": "ac2ae1d5701a24cc77886d86b346b61b565f7313e89b983570b0f684d225fa0e"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "shared_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 0,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 4806.5155365990695,
+      "yaw_travel_deg": 55.9635926623596,
+      "commanded_yaw_deg": 31.568352937698364,
+      "wall_seconds": 5999.456853457959,
+      "energy_mwh": 4.806515536599069,
+      "mean_turbine_power_mw": [
+        2.2369625495334278,
+        1.96513332408086,
+        2.206591508517805
+      ],
+      "actual_yaw_travel_deg": [
+        19.686450003722864,
+        23.737818902708327,
+        12.539323755928411
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4688706994057,
+      "native_vs_mpi_power_max_abs_error_mw": 0.031068869141000377,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "above_270",
+          "shared_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796073540/baseline_mappo.cleanrl_model_0": "41820d50b4618860df2a0e11dc5be4e7503d12a969d448719426177bf432ec2a",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796073540/baseline_mappo.cleanrl_model_1": "3c0963cc462b9889a1cb701d30a13ce0c8d4df02762beccfcd4467596d1dad9b",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796073540/baseline_mappo.cleanrl_model_2": "1613561ec7a27fec6ce22c32a363f47aedffa9f8694be27df369ebfb533d92e6"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "shared_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 4616.818389551813,
+      "yaw_travel_deg": 69.4457042645508,
+      "commanded_yaw_deg": 45.7425012588501,
+      "wall_seconds": 6083.774811458075,
+      "energy_mwh": 4.616818389551813,
+      "mean_turbine_power_mw": [
+        2.1308821984004305,
+        2.056970662159117,
+        1.9679049921762046
+      ],
+      "actual_yaw_travel_deg": [
+        24.97524100402362,
+        21.439604646054168,
+        23.03085861447301
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4682445526123,
+      "native_vs_mpi_power_max_abs_error_mw": 0.034222582030999815,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "above_270",
+          "shared_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796073656/baseline_mappo.cleanrl_model_0": "f5f3991562073061ab108a5ddcd7a0774178f36882f75ac13f0f060e2b53fe1e",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796073656/baseline_mappo.cleanrl_model_1": "ee7cd5f93fb90ce6b43f4db28993bf74ff398a336e1a8fdc0795493b8cbe9c5c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796073656/baseline_mappo.cleanrl_model_2": "0eb496174944fda56357fbae65566c6dc1188dd402c597296655051f276c7323"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "shared_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 2,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 4843.390813947897,
+      "yaw_travel_deg": 42.953850811517604,
+      "commanded_yaw_deg": 18.798489928245544,
+      "wall_seconds": 6052.327171666082,
+      "energy_mwh": 4.843390813947897,
+      "mean_turbine_power_mw": [
+        2.381081903736251,
+        1.8807609040527495,
+        2.196011610808196
+      ],
+      "actual_yaw_travel_deg": [
+        10.361364870205795,
+        20.673393136682634,
+        11.919092804629171
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4671196639538,
+      "native_vs_mpi_power_max_abs_error_mw": 0.032616119141000155,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "below_270",
+          "difference_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_0": "3be69291cfdd69894fb97d80e8b628ee15f95d8c8141faa4f80f9633a83b7dd6",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_1": "0e390c7ecdaa515c29504ef6d3fe0899c5c687f4e3f9ce8538a2da6b62cbab92",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_2": "ac947e54f1c44114aa06c62e534620c19c936cccfa2e540a794d7c6963bb7424"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "difference_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 0,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1735.3273375985837,
+      "yaw_travel_deg": 49.89617414937811,
+      "commanded_yaw_deg": 41.390220284461975,
+      "wall_seconds": 6015.073926083976,
+      "energy_mwh": 1.7353273375985836,
+      "mean_turbine_power_mw": [
+        1.3300395076881648,
+        0.5204510328403034,
+        0.46327924293631
+      ],
+      "actual_yaw_travel_deg": [
+        14.712655667702649,
+        30.41196804294676,
+        4.771550438728703
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4638053178787,
+      "native_vs_mpi_power_max_abs_error_mw": 0.048506299804999875,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "below_270",
+          "difference_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072924/baseline_mappo.cleanrl_model_0": "0434340035857bc0574bdccfc77dba9166ca88b0783e45ed03ed0b8a68613bd4",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072924/baseline_mappo.cleanrl_model_1": "67f3a9029d86ca6faa1e820ec1c3c16ffdd2d17eb2f54968de6265c6cc8b25fa",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072924/baseline_mappo.cleanrl_model_2": "f41e4031d7febf34461ee20083b4051bf592a69d009ed437b68fa357e35fa29a"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "difference_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1803.9040570187017,
+      "yaw_travel_deg": 44.83994479641893,
+      "commanded_yaw_deg": 36.12563359737396,
+      "wall_seconds": 6003.980406208895,
+      "energy_mwh": 1.8039040570187017,
+      "mean_turbine_power_mw": [
+        1.352506579243977,
+        0.5759292910597062,
+        0.4767695390545858
+      ],
+      "actual_yaw_travel_deg": [
+        12.219656292729223,
+        26.870261004190585,
+        5.750027499499125
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4635365903378,
+      "native_vs_mpi_power_max_abs_error_mw": 0.014043651367199983,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "below_270",
+          "difference_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072927/baseline_mappo.cleanrl_model_0": "4ae9e524e8e557798bd4fbb79d5f8b5b473547872ce77f3c457e59a55ca17335",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072927/baseline_mappo.cleanrl_model_1": "4096f79e49ab894a19d3639aad10dcdb62a3243f94f64fe0fa0b4c9efad4ba88",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072927/baseline_mappo.cleanrl_model_2": "80f8ecd21d7ab2c3892d6065397c4a0b07bc565581a9d263f6d96ce9f3888ee7"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "difference_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 2,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 2101.1631523721553,
+      "yaw_travel_deg": 52.438805528368,
+      "commanded_yaw_deg": 38.822618186473846,
+      "wall_seconds": 3289.5133453328162,
+      "energy_mwh": 2.1011631523721555,
+      "mean_turbine_power_mw": [
+        1.3538602191342999,
+        0.5195271767272978,
+        0.9281634739679429
+      ],
+      "actual_yaw_travel_deg": [
+        10.908207361055288,
+        34.758657416951635,
+        6.7719407503610745
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4652159810066,
+      "native_vs_mpi_power_max_abs_error_mw": 0.011538815429699922,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "below_270",
+          "floris_lookup",
+          -1
+        ],
+        "native_protocol_sha256": "a8d26bde03ffc197327bf2e6ff8e5473ad8c7177758159d4a3e694fc2d71a16b",
+        "checkpoint_sha256": {},
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "floris_lookup",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": -1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 2317.1058057831656,
+      "yaw_travel_deg": 118.30540353067806,
+      "commanded_yaw_deg": 98.12041783332825,
+      "wall_seconds": 5824.350398082985,
+      "energy_mwh": 2.3171058057831657,
+      "mean_turbine_power_mw": [
+        1.1152178695972605,
+        0.8328432302053921,
+        1.141413307908235
+      ],
+      "actual_yaw_travel_deg": [
+        44.16501927768151,
+        55.87585397679325,
+        18.264530276203303
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4697934389114,
+      "native_vs_mpi_power_max_abs_error_mw": 0.014470690429999822,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup.",
+      "reused_from": "results/wfcrl_reward_experiment_45min/fastfarm_comparison.json"
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "below_270",
+          "greedy_alignment",
+          -1
+        ],
+        "native_protocol_sha256": "a8d26bde03ffc197327bf2e6ff8e5473ad8c7177758159d4a3e694fc2d71a16b",
+        "checkpoint_sha256": {},
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "greedy_alignment",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": -1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1949.3988135091981,
+      "yaw_travel_deg": 44.44415912024496,
+      "commanded_yaw_deg": 34.12039637565613,
+      "wall_seconds": 5926.459677624982,
+      "energy_mwh": 1.9493988135091982,
+      "mean_turbine_power_mw": [
+        1.356921715359158,
+        0.6491988236027447,
+        0.5930778790503619
+      ],
+      "actual_yaw_travel_deg": [
+        14.359061424145958,
+        15.409954836702504,
+        14.675142859396498
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4638034701347,
+      "native_vs_mpi_power_max_abs_error_mw": 0.010167122069999923,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup.",
+      "reused_from": "results/wfcrl_reward_experiment_45min/fastfarm_comparison.json"
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "below_270",
+          "shared_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796073497/baseline_mappo.cleanrl_model_0": "6cbc678022328c20ed6d20379ca9ac6bcf7c1d2f49430b1afda598e209263b1d",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796073497/baseline_mappo.cleanrl_model_1": "bce923082a500890942d86fcc56fb35d53114cfcbae7d9dac94018ca00d292df",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796073497/baseline_mappo.cleanrl_model_2": "ac2ae1d5701a24cc77886d86b346b61b565f7313e89b983570b0f684d225fa0e"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "shared_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 0,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1818.0452417827157,
+      "yaw_travel_deg": 50.73936958786456,
+      "commanded_yaw_deg": 42.088104248046875,
+      "wall_seconds": 6055.20700312499,
+      "energy_mwh": 1.8180452417827158,
+      "mean_turbine_power_mw": [
+        1.342308889881278,
+        0.575659175681215,
+        0.5060922568144613
+      ],
+      "actual_yaw_travel_deg": [
+        17.770427946366155,
+        25.770776441440717,
+        7.198165200057688
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4671133756638,
+      "native_vs_mpi_power_max_abs_error_mw": 0.012576555664099986,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "below_270",
+          "shared_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796073540/baseline_mappo.cleanrl_model_0": "41820d50b4618860df2a0e11dc5be4e7503d12a969d448719426177bf432ec2a",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796073540/baseline_mappo.cleanrl_model_1": "3c0963cc462b9889a1cb701d30a13ce0c8d4df02762beccfcd4467596d1dad9b",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796073540/baseline_mappo.cleanrl_model_2": "1613561ec7a27fec6ce22c32a363f47aedffa9f8694be27df369ebfb533d92e6"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "shared_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1833.7542129622589,
+      "yaw_travel_deg": 48.80181059207548,
+      "commanded_yaw_deg": 39.946943283081055,
+      "wall_seconds": 6051.872480000136,
+      "energy_mwh": 1.8337542129622588,
+      "mean_turbine_power_mw": [
+        1.3185429444512278,
+        0.5773128331129292,
+        0.5491498397188547
+      ],
+      "actual_yaw_travel_deg": [
+        22.947498027533115,
+        13.021366169757755,
+        12.83294639478461
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4637043774128,
+      "native_vs_mpi_power_max_abs_error_mw": 0.011053012207000001,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "below_270",
+          "shared_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796073656/baseline_mappo.cleanrl_model_0": "f5f3991562073061ab108a5ddcd7a0774178f36882f75ac13f0f060e2b53fe1e",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796073656/baseline_mappo.cleanrl_model_1": "ee7cd5f93fb90ce6b43f4db28993bf74ff398a336e1a8fdc0795493b8cbe9c5c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796073656/baseline_mappo.cleanrl_model_2": "0eb496174944fda56357fbae65566c6dc1188dd402c597296655051f276c7323"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "shared_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 2,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1888.779198289662,
+      "yaw_travel_deg": 41.15099167814962,
+      "commanded_yaw_deg": 31.458567917346954,
+      "wall_seconds": 3439.0057936669327,
+      "energy_mwh": 1.888779198289662,
+      "mean_turbine_power_mw": [
+        1.3494831663004536,
+        0.6495083398618324,
+        0.5193807582239298
+      ],
+      "actual_yaw_travel_deg": [
+        6.710606996350837,
+        26.492186835208535,
+        7.948197846590248
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.46831163764,
+      "native_vs_mpi_power_max_abs_error_mw": 0.013445459960899964,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "crosses_270",
+          "difference_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_0": "3be69291cfdd69894fb97d80e8b628ee15f95d8c8141faa4f80f9633a83b7dd6",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_1": "0e390c7ecdaa515c29504ef6d3fe0899c5c687f4e3f9ce8538a2da6b62cbab92",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_2": "ac947e54f1c44114aa06c62e534620c19c936cccfa2e540a794d7c6963bb7424"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "difference_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 0,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1512.5353899052986,
+      "yaw_travel_deg": 49.36559902266645,
+      "commanded_yaw_deg": 42.62987732887268,
+      "wall_seconds": 6136.820657916833,
+      "energy_mwh": 1.5125353899052987,
+      "mean_turbine_power_mw": [
+        1.1687583310953822,
+        0.41141741661750025,
+        0.4365381054941826
+      ],
+      "actual_yaw_travel_deg": [
+        15.350772091175056,
+        29.443651200916747,
+        4.571175730574646
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4633018672466,
+      "native_vs_mpi_power_max_abs_error_mw": 0.008592227050799983,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "crosses_270",
+          "difference_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072924/baseline_mappo.cleanrl_model_0": "0434340035857bc0574bdccfc77dba9166ca88b0783e45ed03ed0b8a68613bd4",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072924/baseline_mappo.cleanrl_model_1": "67f3a9029d86ca6faa1e820ec1c3c16ffdd2d17eb2f54968de6265c6cc8b25fa",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072924/baseline_mappo.cleanrl_model_2": "f41e4031d7febf34461ee20083b4051bf592a69d009ed437b68fa357e35fa29a"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "difference_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1534.9132209578565,
+      "yaw_travel_deg": 46.57201228427254,
+      "commanded_yaw_deg": 39.515980303287506,
+      "wall_seconds": 6162.180017750012,
+      "energy_mwh": 1.5349132209578566,
+      "mean_turbine_power_mw": [
+        1.166578688826942,
+        0.4598540083510782,
+        0.42011826409912195
+      ],
+      "actual_yaw_travel_deg": [
+        13.923950971137021,
+        27.776764155918695,
+        4.871297157216823
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4633470475674,
+      "native_vs_mpi_power_max_abs_error_mw": 0.0109301176758001,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "crosses_270",
+          "difference_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072927/baseline_mappo.cleanrl_model_0": "4ae9e524e8e557798bd4fbb79d5f8b5b473547872ce77f3c457e59a55ca17335",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072927/baseline_mappo.cleanrl_model_1": "4096f79e49ab894a19d3639aad10dcdb62a3243f94f64fe0fa0b4c9efad4ba88",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072927/baseline_mappo.cleanrl_model_2": "80f8ecd21d7ab2c3892d6065397c4a0b07bc565581a9d263f6d96ce9f3888ee7"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "difference_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 2,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1719.022776921157,
+      "yaw_travel_deg": 57.63725681232037,
+      "commanded_yaw_deg": 45.521291613578796,
+      "wall_seconds": 6233.017439041985,
+      "energy_mwh": 1.719022776921157,
+      "mean_turbine_power_mw": [
+        1.1627640138459296,
+        0.41530697334289396,
+        0.7139593820393855
+      ],
+      "actual_yaw_travel_deg": [
+        15.381437138649419,
+        35.50658510652448,
+        6.749234567146475
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4645546972752,
+      "native_vs_mpi_power_max_abs_error_mw": 0.007693873046899946,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "crosses_270",
+          "floris_lookup",
+          -1
+        ],
+        "native_protocol_sha256": "a8d26bde03ffc197327bf2e6ff8e5473ad8c7177758159d4a3e694fc2d71a16b",
+        "checkpoint_sha256": {},
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "floris_lookup",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": -1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1749.6614766260748,
+      "yaw_travel_deg": 187.4303130522877,
+      "commanded_yaw_deg": 173.4682676754892,
+      "wall_seconds": 6025.533875999972,
+      "energy_mwh": 1.7496614766260747,
+      "mean_turbine_power_mw": [
+        1.014714330221663,
+        0.5652941721960028,
+        0.7528734664171007
+      ],
+      "actual_yaw_travel_deg": [
+        82.94322708021156,
+        82.29646921271657,
+        22.190616759359553
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4667723178864,
+      "native_vs_mpi_power_max_abs_error_mw": 0.01362384912110004,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup.",
+      "reused_from": "results/wfcrl_reward_experiment_45min/fastfarm_comparison.json"
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "crosses_270",
+          "greedy_alignment",
+          -1
+        ],
+        "native_protocol_sha256": "a8d26bde03ffc197327bf2e6ff8e5473ad8c7177758159d4a3e694fc2d71a16b",
+        "checkpoint_sha256": {},
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "greedy_alignment",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": -1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1589.397708096397,
+      "yaw_travel_deg": 55.07649276053801,
+      "commanded_yaw_deg": 47.82130513340235,
+      "wall_seconds": 6063.3236847079825,
+      "energy_mwh": 1.589397708096397,
+      "mean_turbine_power_mw": [
+        1.1718266299890605,
+        0.49984154769558153,
+        0.44752876644388756
+      ],
+      "actual_yaw_travel_deg": [
+        18.593883858131214,
+        18.746008236225233,
+        17.736600666181566
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4631422758102,
+      "native_vs_mpi_power_max_abs_error_mw": 0.009475354736300012,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup.",
+      "reused_from": "results/wfcrl_reward_experiment_45min/fastfarm_comparison.json"
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "crosses_270",
+          "shared_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796073497/baseline_mappo.cleanrl_model_0": "6cbc678022328c20ed6d20379ca9ac6bcf7c1d2f49430b1afda598e209263b1d",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796073497/baseline_mappo.cleanrl_model_1": "bce923082a500890942d86fcc56fb35d53114cfcbae7d9dac94018ca00d292df",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796073497/baseline_mappo.cleanrl_model_2": "ac2ae1d5701a24cc77886d86b346b61b565f7313e89b983570b0f684d225fa0e"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "shared_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 0,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1514.3140052413978,
+      "yaw_travel_deg": 49.22566333942412,
+      "commanded_yaw_deg": 42.54429852962494,
+      "wall_seconds": 6179.153908916051,
+      "energy_mwh": 1.5143140052413977,
+      "mean_turbine_power_mw": [
+        1.1532219910549626,
+        0.4470280861940751,
+        0.41883526307282604
+      ],
+      "actual_yaw_travel_deg": [
+        17.09657779119461,
+        24.775423408636048,
+        7.353662139593469
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4633895456791,
+      "native_vs_mpi_power_max_abs_error_mw": 0.015058739013700029,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "crosses_270",
+          "shared_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796073540/baseline_mappo.cleanrl_model_0": "41820d50b4618860df2a0e11dc5be4e7503d12a969d448719426177bf432ec2a",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796073540/baseline_mappo.cleanrl_model_1": "3c0963cc462b9889a1cb701d30a13ce0c8d4df02762beccfcd4467596d1dad9b",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796073540/baseline_mappo.cleanrl_model_2": "1613561ec7a27fec6ce22c32a363f47aedffa9f8694be27df369ebfb533d92e6"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "shared_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1519.5229347012773,
+      "yaw_travel_deg": 44.60580093553893,
+      "commanded_yaw_deg": 37.563228607177734,
+      "wall_seconds": 6093.577078667004,
+      "energy_mwh": 1.5195229347012773,
+      "mean_turbine_power_mw": [
+        1.1287687978334684,
+        0.4667662185725466,
+        0.4304955631956879
+      ],
+      "actual_yaw_travel_deg": [
+        22.23930105346358,
+        11.494962514656134,
+        10.871537367419217
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4633236527443,
+      "native_vs_mpi_power_max_abs_error_mw": 0.00680832226560002,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "changing",
+          "crosses_270",
+          "shared_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796073656/baseline_mappo.cleanrl_model_0": "f5f3991562073061ab108a5ddcd7a0774178f36882f75ac13f0f060e2b53fe1e",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796073656/baseline_mappo.cleanrl_model_1": "ee7cd5f93fb90ce6b43f4db28993bf74ff398a336e1a8fdc0795493b8cbe9c5c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/changing/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796073656/baseline_mappo.cleanrl_model_2": "0eb496174944fda56357fbae65566c6dc1188dd402c597296655051f276c7323"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "changing",
+      "arm": "shared_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 2,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1552.5047454499168,
+      "yaw_travel_deg": 38.926159003483036,
+      "commanded_yaw_deg": 31.88717484474182,
+      "wall_seconds": 6049.851528875064,
+      "energy_mwh": 1.5525047454499168,
+      "mean_turbine_power_mw": [
+        1.1676513401850979,
+        0.4810107405909804,
+        0.4213442464904775
+      ],
+      "actual_yaw_travel_deg": [
+        6.062163976734249,
+        25.855972649013207,
+        7.008022377735579
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4627471268177,
+      "native_vs_mpi_power_max_abs_error_mw": 0.0070892812500000235,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "above_270",
+          "difference_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_0": "105a8cf35174e0e07eb267918419970b1e085aee1c9ceb5ae2c80dd902ee5baf",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_1": "36b8e8a7ac8155fed16859bbec291ec64c5b56215efa43e4fe9c3b89892194b1",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_2": "19775113addea4101954482363f45e6801986dea2a548c0b094bb2f354f8e0c6"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 0,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 4347.412874410016,
+      "yaw_travel_deg": 85.24371645438505,
+      "commanded_yaw_deg": 62.65606760978699,
+      "wall_seconds": 6085.9283334999345,
+      "energy_mwh": 4.347412874410016,
+      "mean_turbine_power_mw": [
+        1.5529074548543365,
+        1.7782827082361412,
+        2.4653603361228766
+      ],
+      "actual_yaw_travel_deg": [
+        40.06091386003646,
+        31.063980704760542,
+        14.118821889588052
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4700019955635,
+      "native_vs_mpi_power_max_abs_error_mw": 0.03484152539100016,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "above_270",
+          "difference_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796071853/baseline_mappo.cleanrl_model_0": "8e516731a000a430658ca2d911074bc5da357518fc654dc1cdf5e7ef430752ad",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796071853/baseline_mappo.cleanrl_model_1": "cf72896b0c49d6b66aba09fa5d1666ea3a94e556e31e75ccfa74508f1f9c9958",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796071853/baseline_mappo.cleanrl_model_2": "82291c0219efa8fa5c9a0ab6e18254c7f517724d3b7340769b20adbe68c9f3d2"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 4214.425658755837,
+      "yaw_travel_deg": 82.41518352002856,
+      "commanded_yaw_deg": 58.98641484975815,
+      "wall_seconds": 6219.669805458048,
+      "energy_mwh": 4.214425658755837,
+      "mean_turbine_power_mw": [
+        1.5367050768229196,
+        1.6476527462067931,
+        2.434876388644736
+      ],
+      "actual_yaw_travel_deg": [
+        39.99705773526014,
+        34.487401610564405,
+        7.930724174204011
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.469235688448,
+      "native_vs_mpi_power_max_abs_error_mw": 0.03257532812500008,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "above_270",
+          "difference_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796071853/baseline_mappo.cleanrl_model_0": "de55e0cf77da4c583c7b79be2c951113ee51de888f84e9a3e6a4eb340a862ff9",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796071853/baseline_mappo.cleanrl_model_1": "8e4117ff81b6f8225454d7f6104bf0e6732fb4c815fb850f4c59b951234d92d0",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796071853/baseline_mappo.cleanrl_model_2": "051dfaa6eebfd17343b9a53ae78f2229042ee87a311ff467a5d6aa8125bc85ae"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 2,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 3901.7669443215227,
+      "yaw_travel_deg": 76.2844441190224,
+      "commanded_yaw_deg": 60.51314353942871,
+      "wall_seconds": 6029.196866958169,
+      "energy_mwh": 3.9017669443215226,
+      "mean_turbine_power_mw": [
+        2.230780306052874,
+        1.4715603212517705,
+        1.500015298457386
+      ],
+      "actual_yaw_travel_deg": [
+        34.86730847704783,
+        34.12327251550955,
+        7.29386312646503
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4716662764549,
+      "native_vs_mpi_power_max_abs_error_mw": 0.04033892578100007,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "above_270",
+          "difference_reward",
+          3
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796071853/baseline_mappo.cleanrl_model_0": "dd00e4c6b88bd5024097d390dd42f1422d22d06e8ad26e111f9cdfe421be79de",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796071853/baseline_mappo.cleanrl_model_1": "a5a4e1a9b2e314029e12131bcde9788318c41edf7c7878a9ab57235b7023b07d",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796071853/baseline_mappo.cleanrl_model_2": "6013c6b30a30a6736a4a26419ce9c363a795743207ded684c64b65af8014cbb9"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 3,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 3831.5141561881196,
+      "yaw_travel_deg": 78.80394213983337,
+      "commanded_yaw_deg": 63.15812188386917,
+      "wall_seconds": 6177.098586875014,
+      "energy_mwh": 3.8315141561881196,
+      "mean_turbine_power_mw": [
+        2.2086257202849118,
+        1.4275209380719218,
+        1.4725388832273258
+      ],
+      "actual_yaw_travel_deg": [
+        35.100517610224315,
+        35.07420954855333,
+        8.629214981055732
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.471789419651,
+      "native_vs_mpi_power_max_abs_error_mw": 0.044414146483999994,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "above_270",
+          "difference_reward",
+          4
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796071853/baseline_mappo.cleanrl_model_0": "60bb42f4199f00c0a069bd65c8dbe3e18e6da2eb243d67c4b4794b81efc6a5b8",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796071853/baseline_mappo.cleanrl_model_1": "f4db06e179e1ad238c450a5e7c0ce68e0ad531ba037f42f60688d9da47f25993",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796071853/baseline_mappo.cleanrl_model_2": "74974e3ae77fb6989cc45203a91ea598459e894cf6184ac001b08bf18d539250"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 4,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 3894.606278397452,
+      "yaw_travel_deg": 79.65990393786578,
+      "commanded_yaw_deg": 63.96604001522064,
+      "wall_seconds": 6120.9860089169815,
+      "energy_mwh": 3.894606278397452,
+      "mean_turbine_power_mw": [
+        2.2396729471322465,
+        1.4695723690343738,
+        1.4835630550299828
+      ],
+      "actual_yaw_travel_deg": [
+        34.30028996718589,
+        34.255217171653456,
+        11.104396799026429
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4703478813171,
+      "native_vs_mpi_power_max_abs_error_mw": 0.04464358593749995,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "above_270",
+          "shared_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796072934/baseline_mappo.cleanrl_model_0": "76f3d04c043ff8365b58bb5405d9525eb7f25681f2da9326adbf63db6728b7e1",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796072934/baseline_mappo.cleanrl_model_1": "a845a5bf890f5eb886aa01c5e6bf0c09dfca93e0976a1f0c595a4525ec93fd9c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796072934/baseline_mappo.cleanrl_model_2": "1c9ad840ddd6089b53beb11f5bd12fb7cc04a27b8ac12ee017447d263903b1c8"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 0,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 4046.6814351331955,
+      "yaw_travel_deg": 92.39804083666402,
+      "commanded_yaw_deg": 67.75090938806534,
+      "wall_seconds": 6008.610853292048,
+      "energy_mwh": 4.046681435133196,
+      "mean_turbine_power_mw": [
+        1.449444999719686,
+        1.5623792618769936,
+        2.3837509852475813
+      ],
+      "actual_yaw_travel_deg": [
+        42.622724352466946,
+        36.90611804171306,
+        12.869198442484013
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4705280065536,
+      "native_vs_mpi_power_max_abs_error_mw": 0.06039747753899993,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "above_270",
+          "shared_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072938/baseline_mappo.cleanrl_model_0": "bc37c616214b250856e274a11a5f34c9273500bd62b8c09e6bedd7a552af0a30",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072938/baseline_mappo.cleanrl_model_1": "124d06c5698907037232dde911a6f2f48429d7d69b0569b046c113d78a2545ae",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072938/baseline_mappo.cleanrl_model_2": "6405c62a6dd4dc2d85324f87d8effa596d480b2f9d244eb7857bbeabc89f0621"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 4101.58149587844,
+      "yaw_travel_deg": 88.31445286291327,
+      "commanded_yaw_deg": 63.9089320898056,
+      "wall_seconds": 6017.328158250079,
+      "energy_mwh": 4.10158149587844,
+      "mean_turbine_power_mw": [
+        1.4516763009394906,
+        1.555517477591056,
+        2.4615815493073736
+      ],
+      "actual_yaw_travel_deg": [
+        42.54142361792665,
+        37.295713073692696,
+        8.477316171293923
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4703575670719,
+      "native_vs_mpi_power_max_abs_error_mw": 0.03340211132799986,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "above_270",
+          "shared_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072966/baseline_mappo.cleanrl_model_0": "aca239b3501aa8f92c53c633987dfd1c3ca23a1d6433a8ff0ed8918aadd47472",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072966/baseline_mappo.cleanrl_model_1": "e42532ddf0744e2e6ecfee4677e388f2c279773f104d714c3bbd515a9ee777e7",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072966/baseline_mappo.cleanrl_model_2": "a4399f963a352ffadef8a863685aa0b6ee76a670b68d002d0246e707650c81c8"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 2,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 3777.4547329372676,
+      "yaw_travel_deg": 87.67779810831648,
+      "commanded_yaw_deg": 71.99337840080261,
+      "wall_seconds": 6040.987968791043,
+      "energy_mwh": 3.777454732937268,
+      "mean_turbine_power_mw": [
+        2.171404045075582,
+        1.3715013154647238,
+        1.4937009500427187
+      ],
+      "actual_yaw_travel_deg": [
+        36.63236890123265,
+        36.59564576226584,
+        14.449783444817985
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.473085641861,
+      "native_vs_mpi_power_max_abs_error_mw": 0.047258771483999595,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "above_270",
+          "shared_reward",
+          3
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796073087/baseline_mappo.cleanrl_model_0": "1c2fa9aa184676d97b27b5d50d35da776408f48edce2b6d84ddd65d82f49383e",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796073087/baseline_mappo.cleanrl_model_1": "2c0c750157ed472938c69777243ca4257bbb5b4efeb97deb7b2824e0990f2a4c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796073087/baseline_mappo.cleanrl_model_2": "c1f1f2151f2f10446f9b001e8f7f54a6eaa5be0ec07d71328474866106c03300"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 3,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 3750.130022602511,
+      "yaw_travel_deg": 81.34181874552708,
+      "commanded_yaw_deg": 65.43313193321228,
+      "wall_seconds": 6020.262453833129,
+      "energy_mwh": 3.750130022602511,
+      "mean_turbine_power_mw": [
+        2.165214924339031,
+        1.3703358695735162,
+        1.464622569557467
+      ],
+      "actual_yaw_travel_deg": [
+        36.6942986049127,
+        36.83462510206553,
+        7.812895038548842
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4731974005699,
+      "native_vs_mpi_power_max_abs_error_mw": 0.04617543164099991,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "above_270",
+          "shared_reward",
+          4
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796073494/baseline_mappo.cleanrl_model_0": "4cce87ae53500d299868d206b6a7ebdaa303964d56623006256bae0bb2fac67c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796073494/baseline_mappo.cleanrl_model_1": "60dfb253172c0ddc4e97c6a04673735b2f0abccefe50205e7670b16bb97f91e5",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796073494/baseline_mappo.cleanrl_model_2": "00b37b5ddb57afd79fed1333aa14d94e5418a8a83f57da3fb9dad56cd3cbf919"
+        },
+        "inflow": [
+          [
+            9.86,
+            284.8776467040021
+          ],
+          [
+            8.081999999999999,
+            282.1866343267212
+          ],
+          [
+            8.66,
+            278.4457573407453
+          ],
+          [
+            9.809999999999999,
+            277.14572313210937
+          ],
+          [
+            9.192,
+            275.1559245328209
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "above_270",
+      "inflow": "changing",
+      "seed": 4,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 3788.073314459899,
+      "yaw_travel_deg": 93.45477603779663,
+      "commanded_yaw_deg": 77.99106115102768,
+      "wall_seconds": 6142.272422374925,
+      "energy_mwh": 3.788073314459899,
+      "mean_turbine_power_mw": [
+        2.178498425516761,
+        1.3676782184482073,
+        1.504587775314896
+      ],
+      "actual_yaw_travel_deg": [
+        36.4188126111615,
+        37.55988869780534,
+        19.476074728829804
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.472776055336,
+      "native_vs_mpi_power_max_abs_error_mw": 0.044256138671999956,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "below_270",
+          "difference_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_0": "105a8cf35174e0e07eb267918419970b1e085aee1c9ceb5ae2c80dd902ee5baf",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_1": "36b8e8a7ac8155fed16859bbec291ec64c5b56215efa43e4fe9c3b89892194b1",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_2": "19775113addea4101954482363f45e6801986dea2a548c0b094bb2f354f8e0c6"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 0,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1509.700513418835,
+      "yaw_travel_deg": 68.25802930303536,
+      "commanded_yaw_deg": 59.225677996873856,
+      "wall_seconds": 6145.144174707821,
+      "energy_mwh": 1.509700513418835,
+      "mean_turbine_power_mw": [
+        1.14667195721436,
+        0.3999696899233207,
+        0.4662923707540994
+      ],
+      "actual_yaw_travel_deg": [
+        33.515732470840646,
+        29.124512007688523,
+        5.617784824506181
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4640695750713,
+      "native_vs_mpi_power_max_abs_error_mw": 0.008138250000000014,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "below_270",
+          "difference_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796071853/baseline_mappo.cleanrl_model_0": "8e516731a000a430658ca2d911074bc5da357518fc654dc1cdf5e7ef430752ad",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796071853/baseline_mappo.cleanrl_model_1": "cf72896b0c49d6b66aba09fa5d1666ea3a94e556e31e75ccfa74508f1f9c9958",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796071853/baseline_mappo.cleanrl_model_2": "82291c0219efa8fa5c9a0ab6e18254c7f517724d3b7340769b20adbe68c9f3d2"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1494.794434455446,
+      "yaw_travel_deg": 71.53070576695886,
+      "commanded_yaw_deg": 62.39912664890289,
+      "wall_seconds": 6109.357217709068,
+      "energy_mwh": 1.494794434455446,
+      "mean_turbine_power_mw": [
+        1.133278677779587,
+        0.3909516034726734,
+        0.4688289646883344
+      ],
+      "actual_yaw_travel_deg": [
+        34.19249695989453,
+        30.484892180204817,
+        6.853316626859529
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.464669495821,
+      "native_vs_mpi_power_max_abs_error_mw": 0.008181580078000072,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "below_270",
+          "difference_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796071853/baseline_mappo.cleanrl_model_0": "de55e0cf77da4c583c7b79be2c951113ee51de888f84e9a3e6a4eb340a862ff9",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796071853/baseline_mappo.cleanrl_model_1": "8e4117ff81b6f8225454d7f6104bf0e6732fb4c815fb850f4c59b951234d92d0",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796071853/baseline_mappo.cleanrl_model_2": "051dfaa6eebfd17343b9a53ae78f2229042ee87a311ff467a5d6aa8125bc85ae"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 2,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 2169.37131844711,
+      "yaw_travel_deg": 77.0609913473608,
+      "commanded_yaw_deg": 62.10562252998352,
+      "wall_seconds": 6168.03312983294,
+      "energy_mwh": 2.16937131844711,
+      "mean_turbine_power_mw": [
+        0.9185289662441648,
+        0.8374616455925888,
+        1.1365044794260597
+      ],
+      "actual_yaw_travel_deg": [
+        33.8682091278954,
+        35.47880359615395,
+        7.71397862331145
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4690729081631,
+      "native_vs_mpi_power_max_abs_error_mw": 0.011970955078099976,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "below_270",
+          "difference_reward",
+          3
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796071853/baseline_mappo.cleanrl_model_0": "dd00e4c6b88bd5024097d390dd42f1422d22d06e8ad26e111f9cdfe421be79de",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796071853/baseline_mappo.cleanrl_model_1": "a5a4e1a9b2e314029e12131bcde9788318c41edf7c7878a9ab57235b7023b07d",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796071853/baseline_mappo.cleanrl_model_2": "6013c6b30a30a6736a4a26419ce9c363a795743207ded684c64b65af8014cbb9"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 3,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 2135.2034684825394,
+      "yaw_travel_deg": 77.20836919559082,
+      "commanded_yaw_deg": 62.69303226470947,
+      "wall_seconds": 6139.362151999958,
+      "energy_mwh": 2.1352034684825396,
+      "mean_turbine_power_mw": [
+        0.8982298186283746,
+        0.7567477255113396,
+        1.1919604138370055
+      ],
+      "actual_yaw_travel_deg": [
+        33.895025972653315,
+        36.0187158197194,
+        7.294627403218108
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4696803092957,
+      "native_vs_mpi_power_max_abs_error_mw": 0.015196254882799964,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "below_270",
+          "difference_reward",
+          4
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796071853/baseline_mappo.cleanrl_model_0": "60bb42f4199f00c0a069bd65c8dbe3e18e6da2eb243d67c4b4794b81efc6a5b8",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796071853/baseline_mappo.cleanrl_model_1": "f4db06e179e1ad238c450a5e7c0ce68e0ad531ba037f42f60688d9da47f25993",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796071853/baseline_mappo.cleanrl_model_2": "74974e3ae77fb6989cc45203a91ea598459e894cf6184ac001b08bf18d539250"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 4,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 2165.6298252448955,
+      "yaw_travel_deg": 76.69285777160952,
+      "commanded_yaw_deg": 61.795692443847656,
+      "wall_seconds": 6125.398022708949,
+      "energy_mwh": 2.1656298252448956,
+      "mean_turbine_power_mw": [
+        0.9221972851833709,
+        0.8048317133416084,
+        1.1604774351348817
+      ],
+      "actual_yaw_travel_deg": [
+        33.357901815753614,
+        35.04791470402348,
+        8.28704125183244
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4700653553009,
+      "native_vs_mpi_power_max_abs_error_mw": 0.01564080371089993,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "below_270",
+          "shared_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796072934/baseline_mappo.cleanrl_model_0": "76f3d04c043ff8365b58bb5405d9525eb7f25681f2da9326adbf63db6728b7e1",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796072934/baseline_mappo.cleanrl_model_1": "a845a5bf890f5eb886aa01c5e6bf0c09dfca93e0976a1f0c595a4525ec93fd9c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796072934/baseline_mappo.cleanrl_model_2": "1c9ad840ddd6089b53beb11f5bd12fb7cc04a27b8ac12ee017447d263903b1c8"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 0,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1471.7423948114138,
+      "yaw_travel_deg": 77.68837674173575,
+      "commanded_yaw_deg": 68.22030258178711,
+      "wall_seconds": 6064.247550749918,
+      "energy_mwh": 1.4717423948114137,
+      "mean_turbine_power_mw": [
+        1.1070869428010064,
+        0.3822154449847209,
+        0.4730208052961574
+      ],
+      "actual_yaw_travel_deg": [
+        36.35283536125114,
+        31.455082228884596,
+        9.880459151600018
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4646480977535,
+      "native_vs_mpi_power_max_abs_error_mw": 0.009749904297000178,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "below_270",
+          "shared_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072938/baseline_mappo.cleanrl_model_0": "bc37c616214b250856e274a11a5f34c9273500bd62b8c09e6bedd7a552af0a30",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072938/baseline_mappo.cleanrl_model_1": "124d06c5698907037232dde911a6f2f48429d7d69b0569b046c113d78a2545ae",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072938/baseline_mappo.cleanrl_model_2": "6405c62a6dd4dc2d85324f87d8effa596d480b2f9d244eb7857bbeabc89f0621"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1472.7851227853578,
+      "yaw_travel_deg": 75.50159020925368,
+      "commanded_yaw_deg": 65.98975098133087,
+      "wall_seconds": 6217.357700207969,
+      "energy_mwh": 1.4727851227853577,
+      "mean_turbine_power_mw": [
+        1.1076776599663625,
+        0.3788356616459612,
+        0.4772001754348197
+      ],
+      "actual_yaw_travel_deg": [
+        36.34137982600062,
+        31.774099638484586,
+        7.386110744768473
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4648202359676,
+      "native_vs_mpi_power_max_abs_error_mw": 0.009732886719000078,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "below_270",
+          "shared_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072966/baseline_mappo.cleanrl_model_0": "aca239b3501aa8f92c53c633987dfd1c3ca23a1d6433a8ff0ed8918aadd47472",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072966/baseline_mappo.cleanrl_model_1": "e42532ddf0744e2e6ecfee4677e388f2c279773f104d714c3bbd515a9ee777e7",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072966/baseline_mappo.cleanrl_model_2": "a4399f963a352ffadef8a863685aa0b6ee76a670b68d002d0246e707650c81c8"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 2,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 2085.496353946705,
+      "yaw_travel_deg": 82.88618022264986,
+      "commanded_yaw_deg": 68.39081299304962,
+      "wall_seconds": 6033.027377292048,
+      "energy_mwh": 2.085496353946705,
+      "mean_turbine_power_mw": [
+        0.8588791718908295,
+        0.7119361483945564,
+        1.2098464849768868
+      ],
+      "actual_yaw_travel_deg": [
+        35.27541280191174,
+        37.13426538473373,
+        10.47650203600439
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4666678011417,
+      "native_vs_mpi_power_max_abs_error_mw": 0.012813730468799966,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "below_270",
+          "shared_reward",
+          3
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796073087/baseline_mappo.cleanrl_model_0": "1c2fa9aa184676d97b27b5d50d35da776408f48edce2b6d84ddd65d82f49383e",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796073087/baseline_mappo.cleanrl_model_1": "2c0c750157ed472938c69777243ca4257bbb5b4efeb97deb7b2824e0990f2a4c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796073087/baseline_mappo.cleanrl_model_2": "c1f1f2151f2f10446f9b001e8f7f54a6eaa5be0ec07d71328474866106c03300"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 3,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 2082.9035621570993,
+      "yaw_travel_deg": 78.99265360829959,
+      "commanded_yaw_deg": 64.38379654288292,
+      "wall_seconds": 6118.5776546660345,
+      "energy_mwh": 2.0829035621570995,
+      "mean_turbine_power_mw": [
+        0.8537811050324662,
+        0.7123207193942599,
+        1.2111029251160732
+      ],
+      "actual_yaw_travel_deg": [
+        35.36172986421158,
+        36.94785257284372,
+        6.683071171244288
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4670294225216,
+      "native_vs_mpi_power_max_abs_error_mw": 0.012775844726599983,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "below_270",
+          "shared_reward",
+          4
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796073494/baseline_mappo.cleanrl_model_0": "4cce87ae53500d299868d206b6a7ebdaa303964d56623006256bae0bb2fac67c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796073494/baseline_mappo.cleanrl_model_1": "60dfb253172c0ddc4e97c6a04673735b2f0abccefe50205e7670b16bb97f91e5",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796073494/baseline_mappo.cleanrl_model_2": "00b37b5ddb57afd79fed1333aa14d94e5418a8a83f57da3fb9dad56cd3cbf919"
+        },
+        "inflow": [
+          [
+            7.314,
+            266.659991142476
+          ],
+          [
+            7.62,
+            265.4541799928207
+          ],
+          [
+            7.290000000000001,
+            262.23928043256814
+          ],
+          [
+            7.145999999999999,
+            265.51813802545894
+          ],
+          [
+            7.812,
+            265.1842535373712
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "below_270",
+      "inflow": "changing",
+      "seed": 4,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 2078.263559936098,
+      "yaw_travel_deg": 86.38732028013706,
+      "commanded_yaw_deg": 71.87504881620407,
+      "wall_seconds": 6099.615450249985,
+      "energy_mwh": 2.0782635599360977,
+      "mean_turbine_power_mw": [
+        0.858058866909456,
+        0.704911199085372,
+        1.208048013919969
+      ],
+      "actual_yaw_travel_deg": [
+        35.260113958532145,
+        37.6091341585041,
+        13.518072163100811
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4668897986412,
+      "native_vs_mpi_power_max_abs_error_mw": 0.01278020507809996,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "constant_8ms_270",
+          "difference_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_0": "105a8cf35174e0e07eb267918419970b1e085aee1c9ceb5ae2c80dd902ee5baf",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_1": "36b8e8a7ac8155fed16859bbec291ec64c5b56215efa43e4fe9c3b89892194b1",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_2": "19775113addea4101954482363f45e6801986dea2a548c0b094bb2f354f8e0c6"
+        },
+        "inflow": [
+          [
+            8.0,
+            270.0
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "constant_8ms_270",
+      "inflow": "constant",
+      "seed": 0,
+      "warmup_s": 30,
+      "duration_s": 2700.0,
+      "decision_interval_s": 3.0,
+      "energy_kwh": 2321.9062138790514,
+      "yaw_travel_deg": 76.95504662527505,
+      "commanded_yaw_deg": 62.51880794763565,
+      "wall_seconds": 5541.482818874996,
+      "score": 1527.012891047875,
+      "energy_mwh": 2.3219062138790516,
+      "mean_turbine_power_mw": [
+        1.2838087738941295,
+        0.7272412351899292,
+        1.0848249427546766
+      ],
+      "actual_yaw_travel_deg": [
+        35.12130165904314,
+        28.1828450896364,
+        13.650899876595506
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4655731320381,
+      "native_vs_mpi_power_max_abs_error_mw": 0.267802287109,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "constant_8ms_270",
+          "difference_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796071853/baseline_mappo.cleanrl_model_0": "8e516731a000a430658ca2d911074bc5da357518fc654dc1cdf5e7ef430752ad",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796071853/baseline_mappo.cleanrl_model_1": "cf72896b0c49d6b66aba09fa5d1666ea3a94e556e31e75ccfa74508f1f9c9958",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796071853/baseline_mappo.cleanrl_model_2": "82291c0219efa8fa5c9a0ab6e18254c7f517724d3b7340769b20adbe68c9f3d2"
+        },
+        "inflow": [
+          [
+            8.0,
+            270.0
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "constant_8ms_270",
+      "inflow": "constant",
+      "seed": 1,
+      "warmup_s": 30,
+      "duration_s": 2700.0,
+      "decision_interval_s": 3.0,
+      "energy_kwh": 2326.8764906692427,
+      "yaw_travel_deg": 76.92930212839818,
+      "commanded_yaw_deg": 62.70611211657524,
+      "wall_seconds": 5517.514087541029,
+      "score": 1530.9482542364726,
+      "energy_mwh": 2.3268764906692425,
+      "mean_turbine_power_mw": [
+        1.2821245183738388,
+        0.7161242622963225,
+        1.104253206888829
+      ],
+      "actual_yaw_travel_deg": [
+        35.228057392645,
+        29.021777127746542,
+        12.679467608006636
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.465861260891,
+      "native_vs_mpi_power_max_abs_error_mw": 0.26893585156199995,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "constant_8ms_270",
+          "difference_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796071853/baseline_mappo.cleanrl_model_0": "de55e0cf77da4c583c7b79be2c951113ee51de888f84e9a3e6a4eb340a862ff9",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796071853/baseline_mappo.cleanrl_model_1": "8e4117ff81b6f8225454d7f6104bf0e6732fb4c815fb850f4c59b951234d92d0",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796071853/baseline_mappo.cleanrl_model_2": "051dfaa6eebfd17343b9a53ae78f2229042ee87a311ff467a5d6aa8125bc85ae"
+        },
+        "inflow": [
+          [
+            8.0,
+            270.0
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "constant_8ms_270",
+      "inflow": "constant",
+      "seed": 2,
+      "warmup_s": 30,
+      "duration_s": 2700.0,
+      "decision_interval_s": 3.0,
+      "energy_kwh": 2363.262870396076,
+      "yaw_travel_deg": 84.8104268243279,
+      "commanded_yaw_deg": 67.40646016597748,
+      "wall_seconds": 5584.816656500101,
+      "score": 1545.4187022413985,
+      "energy_mwh": 2.363262870396076,
+      "mean_turbine_power_mw": [
+        1.2608810504602477,
+        0.6581634249471039,
+        1.2319726851207493
+      ],
+      "actual_yaw_travel_deg": [
+        34.51304845280703,
+        38.933836181014655,
+        11.363542190506225
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4649847447872,
+      "native_vs_mpi_power_max_abs_error_mw": 0.26750212207,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "constant_8ms_270",
+          "difference_reward",
+          3
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796071853/baseline_mappo.cleanrl_model_0": "dd00e4c6b88bd5024097d390dd42f1422d22d06e8ad26e111f9cdfe421be79de",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796071853/baseline_mappo.cleanrl_model_1": "a5a4e1a9b2e314029e12131bcde9788318c41edf7c7878a9ab57235b7023b07d",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796071853/baseline_mappo.cleanrl_model_2": "6013c6b30a30a6736a4a26419ce9c363a795743207ded684c64b65af8014cbb9"
+        },
+        "inflow": [
+          [
+            8.0,
+            270.0
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "constant_8ms_270",
+      "inflow": "constant",
+      "seed": 3,
+      "warmup_s": 30,
+      "duration_s": 2700.0,
+      "decision_interval_s": 3.0,
+      "energy_kwh": 2358.524712477812,
+      "yaw_travel_deg": 85.55557119422181,
+      "commanded_yaw_deg": 64.6585122346878,
+      "wall_seconds": 5569.561417042045,
+      "score": 1541.414204593659,
+      "energy_mwh": 2.358524712477812,
+      "mean_turbine_power_mw": [
+        1.2662360461019004,
+        0.6789979056780807,
+        1.1994656648571014
+      ],
+      "actual_yaw_travel_deg": [
+        34.27067308080495,
+        37.40274258442692,
+        13.882155528989948
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4651942849159,
+      "native_vs_mpi_power_max_abs_error_mw": 0.26782462304700005,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "constant_8ms_270",
+          "difference_reward",
+          4
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796071853/baseline_mappo.cleanrl_model_0": "60bb42f4199f00c0a069bd65c8dbe3e18e6da2eb243d67c4b4794b81efc6a5b8",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796071853/baseline_mappo.cleanrl_model_1": "f4db06e179e1ad238c450a5e7c0ce68e0ad531ba037f42f60688d9da47f25993",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796071853/baseline_mappo.cleanrl_model_2": "74974e3ae77fb6989cc45203a91ea598459e894cf6184ac001b08bf18d539250"
+        },
+        "inflow": [
+          [
+            8.0,
+            270.0
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "constant_8ms_270",
+      "inflow": "constant",
+      "seed": 4,
+      "warmup_s": 30,
+      "duration_s": 2700.0,
+      "decision_interval_s": 3.0,
+      "energy_kwh": 2353.1616574130626,
+      "yaw_travel_deg": 86.26740214230045,
+      "commanded_yaw_deg": 67.13637828081846,
+      "wall_seconds": 5673.880822083913,
+      "score": 1537.3191748319562,
+      "energy_mwh": 2.3531616574130627,
+      "mean_turbine_power_mw": [
+        1.273008337106209,
+        0.6814666989893032,
+        1.183073840455238
+      ],
+      "actual_yaw_travel_deg": [
+        33.87433509239264,
+        36.54555531254199,
+        15.847511737365815
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4655326902866,
+      "native_vs_mpi_power_max_abs_error_mw": 0.26764960937500004,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "constant_8ms_270",
+          "shared_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796072934/baseline_mappo.cleanrl_model_0": "76f3d04c043ff8365b58bb5405d9525eb7f25681f2da9326adbf63db6728b7e1",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796072934/baseline_mappo.cleanrl_model_1": "a845a5bf890f5eb886aa01c5e6bf0c09dfca93e0976a1f0c595a4525ec93fd9c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796072934/baseline_mappo.cleanrl_model_2": "1c9ad840ddd6089b53beb11f5bd12fb7cc04a27b8ac12ee017447d263903b1c8"
+        },
+        "inflow": [
+          [
+            8.0,
+            270.0
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "constant_8ms_270",
+      "inflow": "constant",
+      "seed": 0,
+      "warmup_s": 30,
+      "duration_s": 2700.0,
+      "decision_interval_s": 3.0,
+      "energy_kwh": 2335.9657878714606,
+      "yaw_travel_deg": 86.86514479260157,
+      "commanded_yaw_deg": 73.18430293351412,
+      "wall_seconds": 5531.056244832929,
+      "score": 1537.9220071294976,
+      "energy_mwh": 2.335965787871461,
+      "mean_turbine_power_mw": [
+        1.2562194487304634,
+        0.717754369731761,
+        1.1406472320330567
+      ],
+      "actual_yaw_travel_deg": [
+        36.55077505861421,
+        31.392929051820374,
+        18.92144068216698
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4661942124367,
+      "native_vs_mpi_power_max_abs_error_mw": 0.26923044140600005,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "constant_8ms_270",
+          "shared_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072938/baseline_mappo.cleanrl_model_0": "bc37c616214b250856e274a11a5f34c9273500bd62b8c09e6bedd7a552af0a30",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072938/baseline_mappo.cleanrl_model_1": "124d06c5698907037232dde911a6f2f48429d7d69b0569b046c113d78a2545ae",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072938/baseline_mappo.cleanrl_model_2": "6405c62a6dd4dc2d85324f87d8effa596d480b2f9d244eb7857bbeabc89f0621"
+        },
+        "inflow": [
+          [
+            8.0,
+            270.0
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "constant_8ms_270",
+      "inflow": "constant",
+      "seed": 1,
+      "warmup_s": 30,
+      "duration_s": 2700.0,
+      "decision_interval_s": 3.0,
+      "energy_kwh": 2337.5477969707936,
+      "yaw_travel_deg": 81.85812929496055,
+      "commanded_yaw_deg": 66.43593126535416,
+      "wall_seconds": 5475.254350125091,
+      "score": 1538.979006306598,
+      "energy_mwh": 2.3375477969707936,
+      "mean_turbine_power_mw": [
+        1.255622277734826,
+        0.7136832552309401,
+        1.147424862995292
+      ],
+      "actual_yaw_travel_deg": [
+        36.573028095974394,
+        31.62362477612039,
+        13.661476422865768
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4645290076733,
+      "native_vs_mpi_power_max_abs_error_mw": 0.26923044140600005,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "constant_8ms_270",
+          "shared_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072966/baseline_mappo.cleanrl_model_0": "aca239b3501aa8f92c53c633987dfd1c3ca23a1d6433a8ff0ed8918aadd47472",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072966/baseline_mappo.cleanrl_model_1": "e42532ddf0744e2e6ecfee4677e388f2c279773f104d714c3bbd515a9ee777e7",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072966/baseline_mappo.cleanrl_model_2": "a4399f963a352ffadef8a863685aa0b6ee76a670b68d002d0246e707650c81c8"
+        },
+        "inflow": [
+          [
+            8.0,
+            270.0
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "constant_8ms_270",
+      "inflow": "constant",
+      "seed": 2,
+      "warmup_s": 30,
+      "duration_s": 2700.0,
+      "decision_interval_s": 3.0,
+      "energy_kwh": 2292.0843668695934,
+      "yaw_travel_deg": 94.96108912958533,
+      "commanded_yaw_deg": 77.25131565332413,
+      "wall_seconds": 5619.393463833956,
+      "score": 1537.1852348061602,
+      "energy_mwh": 2.2920843668695934,
+      "mean_turbine_power_mw": [
+        1.2006370817237946,
+        0.6529646450783058,
+        1.202510762357357
+      ],
+      "actual_yaw_travel_deg": [
+        35.891192718851045,
+        38.8062746122563,
+        20.26362179847798
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4654304981232,
+      "native_vs_mpi_power_max_abs_error_mw": 0.2693302382809999,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "constant_8ms_270",
+          "shared_reward",
+          3
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796073087/baseline_mappo.cleanrl_model_0": "1c2fa9aa184676d97b27b5d50d35da776408f48edce2b6d84ddd65d82f49383e",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796073087/baseline_mappo.cleanrl_model_1": "2c0c750157ed472938c69777243ca4257bbb5b4efeb97deb7b2824e0990f2a4c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796073087/baseline_mappo.cleanrl_model_2": "c1f1f2151f2f10446f9b001e8f7f54a6eaa5be0ec07d71328474866106c03300"
+        },
+        "inflow": [
+          [
+            8.0,
+            270.0
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "constant_8ms_270",
+      "inflow": "constant",
+      "seed": 3,
+      "warmup_s": 30,
+      "duration_s": 2700.0,
+      "decision_interval_s": 3.0,
+      "energy_kwh": 2375.592935553659,
+      "yaw_travel_deg": 87.91130995226355,
+      "commanded_yaw_deg": 67.13350224494934,
+      "wall_seconds": 5530.507088292157,
+      "score": 1554.1238693224677,
+      "energy_mwh": 2.375592935553659,
+      "mean_turbine_power_mw": [
+        1.2389087400105836,
+        0.687786799257627,
+        1.240761708136668
+      ],
+      "actual_yaw_travel_deg": [
+        35.539840026820926,
+        39.2095129085062,
+        13.161957016936421
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4665018618107,
+      "native_vs_mpi_power_max_abs_error_mw": 0.2693302382809999,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "constant_8ms_270",
+          "shared_reward",
+          4
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796073494/baseline_mappo.cleanrl_model_0": "4cce87ae53500d299868d206b6a7ebdaa303964d56623006256bae0bb2fac67c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796073494/baseline_mappo.cleanrl_model_1": "60dfb253172c0ddc4e97c6a04673735b2f0abccefe50205e7670b16bb97f91e5",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796073494/baseline_mappo.cleanrl_model_2": "00b37b5ddb57afd79fed1333aa14d94e5418a8a83f57da3fb9dad56cd3cbf919"
+        },
+        "inflow": [
+          [
+            8.0,
+            270.0
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "constant_8ms_270",
+      "inflow": "constant",
+      "seed": 4,
+      "warmup_s": 30,
+      "duration_s": 2700.0,
+      "decision_interval_s": 3.0,
+      "energy_kwh": 2372.0070153427105,
+      "yaw_travel_deg": 94.91215024086068,
+      "commanded_yaw_deg": 78.13894700817764,
+      "wall_seconds": 5467.057950166054,
+      "score": 1551.5010715905055,
+      "energy_mwh": 2.3720070153427106,
+      "mean_turbine_power_mw": [
+        1.2460202599215995,
+        0.6760879322826261,
+        1.240567828252722
+      ],
+      "actual_yaw_travel_deg": [
+        35.194215101090435,
+        39.790397842166136,
+        19.927537297604122
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4673930704594,
+      "native_vs_mpi_power_max_abs_error_mw": 0.2693302382809999,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "crosses_270",
+          "difference_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_0": "105a8cf35174e0e07eb267918419970b1e085aee1c9ceb5ae2c80dd902ee5baf",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_1": "36b8e8a7ac8155fed16859bbec291ec64c5b56215efa43e4fe9c3b89892194b1",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796071853/baseline_mappo.cleanrl_model_2": "19775113addea4101954482363f45e6801986dea2a548c0b094bb2f354f8e0c6"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 0,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1437.309147809762,
+      "yaw_travel_deg": 69.86313176720174,
+      "commanded_yaw_deg": 60.15770709514618,
+      "wall_seconds": 6053.18461037497,
+      "energy_mwh": 1.437309147809762,
+      "mean_turbine_power_mw": [
+        0.9593717522786416,
+        0.4124358746371742,
+        0.5446045701638669
+      ],
+      "actual_yaw_travel_deg": [
+        32.60126659089563,
+        28.947828770778656,
+        8.314036405527451
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4661681950092,
+      "native_vs_mpi_power_max_abs_error_mw": 0.009289246093800108,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "crosses_270",
+          "difference_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796071853/baseline_mappo.cleanrl_model_0": "8e516731a000a430658ca2d911074bc5da357518fc654dc1cdf5e7ef430752ad",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796071853/baseline_mappo.cleanrl_model_1": "cf72896b0c49d6b66aba09fa5d1666ea3a94e556e31e75ccfa74508f1f9c9958",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796071853/baseline_mappo.cleanrl_model_2": "82291c0219efa8fa5c9a0ab6e18254c7f517724d3b7340769b20adbe68c9f3d2"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1441.3870443526469,
+      "yaw_travel_deg": 71.54403329460146,
+      "commanded_yaw_deg": 61.34089094400406,
+      "wall_seconds": 6068.370819082949,
+      "energy_mwh": 1.4413870443526469,
+      "mean_turbine_power_mw": [
+        0.945072571178304,
+        0.4087488302261921,
+        0.5680279910656999
+      ],
+      "actual_yaw_travel_deg": [
+        33.1661703268318,
+        29.181378842724765,
+        9.196484125044888
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4657702445984,
+      "native_vs_mpi_power_max_abs_error_mw": 0.014032582519500014,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "crosses_270",
+          "difference_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796071853/baseline_mappo.cleanrl_model_0": "de55e0cf77da4c583c7b79be2c951113ee51de888f84e9a3e6a4eb340a862ff9",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796071853/baseline_mappo.cleanrl_model_1": "8e4117ff81b6f8225454d7f6104bf0e6732fb4c815fb850f4c59b951234d92d0",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796071853/baseline_mappo.cleanrl_model_2": "051dfaa6eebfd17343b9a53ae78f2229042ee87a311ff467a5d6aa8125bc85ae"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 2,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1764.9259932496836,
+      "yaw_travel_deg": 69.98389365855306,
+      "commanded_yaw_deg": 59.7938449382782,
+      "wall_seconds": 6125.461917457869,
+      "energy_mwh": 1.7649259932496837,
+      "mean_turbine_power_mw": [
+        0.8345790688679982,
+        0.6722474535251215,
+        0.846408135273125
+      ],
+      "actual_yaw_travel_deg": [
+        33.41393280101697,
+        31.33317230664855,
+        5.236788550887534
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4641116559505,
+      "native_vs_mpi_power_max_abs_error_mw": 0.009628719726599955,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "crosses_270",
+          "difference_reward",
+          3
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796071853/baseline_mappo.cleanrl_model_0": "dd00e4c6b88bd5024097d390dd42f1422d22d06e8ad26e111f9cdfe421be79de",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796071853/baseline_mappo.cleanrl_model_1": "a5a4e1a9b2e314029e12131bcde9788318c41edf7c7878a9ab57235b7023b07d",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796071853/baseline_mappo.cleanrl_model_2": "6013c6b30a30a6736a4a26419ce9c363a795743207ded684c64b65af8014cbb9"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 3,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1728.3610133243226,
+      "yaw_travel_deg": 72.68095676152598,
+      "commanded_yaw_deg": 61.97084903717041,
+      "wall_seconds": 5976.9350500418805,
+      "energy_mwh": 1.7283610133243226,
+      "mean_turbine_power_mw": [
+        0.8198030843924129,
+        0.5855079333699582,
+        0.8991703333367258
+      ],
+      "actual_yaw_travel_deg": [
+        33.31307220580888,
+        33.97849415336037,
+        5.389390402356717
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4640336036682,
+      "native_vs_mpi_power_max_abs_error_mw": 0.010486662109000067,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "crosses_270",
+          "difference_reward",
+          4
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796071853/baseline_mappo.cleanrl_model_0": "60bb42f4199f00c0a069bd65c8dbe3e18e6da2eb243d67c4b4794b81efc6a5b8",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796071853/baseline_mappo.cleanrl_model_1": "f4db06e179e1ad238c450a5e7c0ce68e0ad531ba037f42f60688d9da47f25993",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/difference_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796071853/baseline_mappo.cleanrl_model_2": "74974e3ae77fb6989cc45203a91ea598459e894cf6184ac001b08bf18d539250"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "difference_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 4,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1750.594497571302,
+      "yaw_travel_deg": 72.15694353704983,
+      "commanded_yaw_deg": 62.15200924873352,
+      "wall_seconds": 5993.987061083084,
+      "energy_mwh": 1.7505944975713021,
+      "mean_turbine_power_mw": [
+        0.8380065548638194,
+        0.619118844135423,
+        0.8770005977624938
+      ],
+      "actual_yaw_travel_deg": [
+        32.89810562195065,
+        32.75319407907456,
+        6.505643836024612
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4651232659817,
+      "native_vs_mpi_power_max_abs_error_mw": 0.013271914306599963,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "crosses_270",
+          "shared_reward",
+          0
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796072934/baseline_mappo.cleanrl_model_0": "76f3d04c043ff8365b58bb5405d9525eb7f25681f2da9326adbf63db6728b7e1",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796072934/baseline_mappo.cleanrl_model_1": "a845a5bf890f5eb886aa01c5e6bf0c09dfca93e0976a1f0c595a4525ec93fd9c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_0/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_0__1796072934/baseline_mappo.cleanrl_model_2": "1c9ad840ddd6089b53beb11f5bd12fb7cc04a27b8ac12ee017447d263903b1c8"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 0,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1450.25865730328,
+      "yaw_travel_deg": 82.21797991355642,
+      "commanded_yaw_deg": 70.99997186660767,
+      "wall_seconds": 6061.199236291926,
+      "energy_mwh": 1.45025865730328,
+      "mean_turbine_power_mw": [
+        0.9186556811478236,
+        0.4171779904276517,
+        0.5978445381622315
+      ],
+      "actual_yaw_travel_deg": [
+        34.407733170134364,
+        31.14287710314863,
+        16.667369640273424
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.467418640852,
+      "native_vs_mpi_power_max_abs_error_mw": 0.013535371582000022,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "crosses_270",
+          "shared_reward",
+          1
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072938/baseline_mappo.cleanrl_model_0": "bc37c616214b250856e274a11a5f34c9273500bd62b8c09e6bedd7a552af0a30",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072938/baseline_mappo.cleanrl_model_1": "124d06c5698907037232dde911a6f2f48429d7d69b0569b046c113d78a2545ae",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_1/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_1__1796072938/baseline_mappo.cleanrl_model_2": "6405c62a6dd4dc2d85324f87d8effa596d480b2f9d244eb7857bbeabc89f0621"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 1,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1452.0386113442294,
+      "yaw_travel_deg": 76.77544212875014,
+      "commanded_yaw_deg": 65.30098009109497,
+      "wall_seconds": 6100.154598833062,
+      "energy_mwh": 1.4520386113442294,
+      "mean_turbine_power_mw": [
+        0.9159262251496479,
+        0.4165843058443457,
+        0.6035409507983123
+      ],
+      "actual_yaw_travel_deg": [
+        34.46944734210403,
+        31.541131497858817,
+        10.764863288787298
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4632576704025,
+      "native_vs_mpi_power_max_abs_error_mw": 0.014739229003900012,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "crosses_270",
+          "shared_reward",
+          2
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072966/baseline_mappo.cleanrl_model_0": "aca239b3501aa8f92c53c633987dfd1c3ca23a1d6433a8ff0ed8918aadd47472",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072966/baseline_mappo.cleanrl_model_1": "e42532ddf0744e2e6ecfee4677e388f2c279773f104d714c3bbd515a9ee777e7",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_2/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_2__1796072966/baseline_mappo.cleanrl_model_2": "a4399f963a352ffadef8a863685aa0b6ee76a670b68d002d0246e707650c81c8"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 2,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1696.2074973102203,
+      "yaw_travel_deg": 79.3157373921442,
+      "commanded_yaw_deg": 67.69686138629913,
+      "wall_seconds": 6228.481523292139,
+      "energy_mwh": 1.6962074973102204,
+      "mean_turbine_power_mw": [
+        0.7876542923900506,
+        0.5549281891321249,
+        0.9190275148914517
+      ],
+      "actual_yaw_travel_deg": [
+        34.57979297661248,
+        35.48539923185447,
+        9.250545183677245
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4679379463196,
+      "native_vs_mpi_power_max_abs_error_mw": 0.01137537841799996,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "crosses_270",
+          "shared_reward",
+          3
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796073087/baseline_mappo.cleanrl_model_0": "1c2fa9aa184676d97b27b5d50d35da776408f48edce2b6d84ddd65d82f49383e",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796073087/baseline_mappo.cleanrl_model_1": "2c0c750157ed472938c69777243ca4257bbb5b4efeb97deb7b2824e0990f2a4c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_3/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_3__1796073087/baseline_mappo.cleanrl_model_2": "c1f1f2151f2f10446f9b001e8f7f54a6eaa5be0ec07d71328474866106c03300"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 3,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1698.0344925342138,
+      "yaw_travel_deg": 75.61537867596608,
+      "commanded_yaw_deg": 63.808490328490734,
+      "wall_seconds": 6005.550220249919,
+      "energy_mwh": 1.6980344925342137,
+      "mean_turbine_power_mw": [
+        0.7842684988810255,
+        0.557496625599045,
+        0.922280865565548
+      ],
+      "actual_yaw_travel_deg": [
+        34.68341732124286,
+        35.40746305891475,
+        5.524498295808472
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.465546309948,
+      "native_vs_mpi_power_max_abs_error_mw": 0.012147174804699956,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "crosses_270",
+          "shared_reward",
+          4
+        ],
+        "native_protocol_sha256": "68dddaa1afcdc5e7d522952633028eb3439a695bb57a5264e1a361bba4779990",
+        "checkpoint_sha256": {
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796073494/baseline_mappo.cleanrl_model_0": "4cce87ae53500d299868d206b6a7ebdaa303964d56623006256bae0bb2fac67c",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796073494/baseline_mappo.cleanrl_model_1": "60dfb253172c0ddc4e97c6a04673735b2f0abccefe50205e7670b16bb97f91e5",
+          "/Users/erictan/Desktop/wind-farm/results/wfcrl_mappo_experiment_45min/training/constant/shared_reward/seed_4/runs/Dec_Turb3_Row1_Floris__baseline_mappo__constant_4__1796073494/baseline_mappo.cleanrl_model_2": "00b37b5ddb57afd79fed1333aa14d94e5418a8a83f57da3fb9dad56cd3cbf919"
+        },
+        "inflow": [
+          [
+            6.9799999999999995,
+            274.63480457971855
+          ],
+          [
+            7.087999999999999,
+            270.0320156948243
+          ],
+          [
+            7.098000000000001,
+            265.08165778731023
+          ],
+          [
+            7.13,
+            264.703560537189
+          ],
+          [
+            6.890000000000001,
+            266.07794703174056
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "shared_reward",
+      "wind": "crosses_270",
+      "inflow": "changing",
+      "seed": 4,
+      "warmup_s": 300,
+      "duration_s": 2700,
+      "decision_interval_s": 60,
+      "energy_kwh": 1695.3808421215388,
+      "yaw_travel_deg": 82.88573243782004,
+      "commanded_yaw_deg": 71.14894437789917,
+      "wall_seconds": 6017.283829207998,
+      "energy_mwh": 1.6953808421215388,
+      "mean_turbine_power_mw": [
+        0.7870698605018849,
+        0.5527489382685914,
+        0.920688990724909
+      ],
+      "actual_yaw_travel_deg": [
+        34.531279564482915,
+        35.820785507734755,
+        12.53366736560237
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4678510427475,
+      "native_vs_mpi_power_max_abs_error_mw": 0.009596767089800062,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    }
+  ],
+  "algorithm": "MAPPO",
+  "new_rollouts": 58,
+  "reused_baseline_rollouts": 6
+}

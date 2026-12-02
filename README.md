@@ -395,6 +395,37 @@ The repository includes checkpoint files, training curves, wind inputs,
 protocols, and result summaries. Raw simulator output and logs are generated
 locally during an experiment.
 
+## Matched MAPPO follow-up
+
+MAPPO uses the same training wind windows, hold-action reward, and seeds as
+the final IPPO experiment. Both MAPPO variants use the same centralized critic
+with one return prediction per turbine. The training patch pools valid reward
+samples across turbines for normalization and captures the last transition
+before bootstrapping. Normalization uses a fresh tensor for each update and
+zeros the padding beyond the last transition. The actors still use
+turbine-local observations.
+
+Start all 16 MAPPO training runs in FLORIS with six parallel jobs:
+
+```sh
+.venv/bin/python train_wfcrl_mappo_experiment.py --jobs 6
+```
+
+After training, run the matched FAST.Farm evaluation:
+
+```sh
+export FI_PROVIDER=tcp FI_TCP_IFACE=lo HYDRA_IFACE=lo0 MPIR_CVAR_OFI_SKIP_IPV6=1
+caffeinate -i .venv/bin/python run_wfcrl_mappo_fastfarm_45min.py --jobs 4
+```
+
+The evaluator runs 58 new learned-policy rollouts and reuses the six verified
+greedy and lookup runs from the IPPO report. The same commands resume from
+completed checkpoints and rollouts. Both commands accept `--prepare-only` to
+check the protocol. Training and evaluation write to
+`results/wfcrl_mappo_experiment_45min/`. The `architecture_comparison.json`
+report compares the effect of difference reward within each algorithm for
+energy and measured yaw travel on the same seed–wind pairs.
+
 ## Sources
 
 - [WFCRL paper](https://arxiv.org/abs/2501.13592)
