@@ -7,6 +7,7 @@
   const status = byId("status");
   const canvas = byId("canvas");
   const ctx = canvas.getContext("2d");
+  const localFiles = location.protocol === "file:";
   const windConstant = "constant_8ms_270";
   const numeric = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const signed = new Intl.NumberFormat("en-US", { signDisplay: "exceptZero", maximumFractionDigits: 1,
@@ -22,16 +23,34 @@
   const arms = [
     ["shared_reward", "Shared-reward IPPO"],
     ["difference_reward", "Difference-reward IPPO"],
+    ["mappo_shared_reward", "Shared-reward MAPPO"],
+    ["mappo_difference_reward", "Difference-reward MAPPO"],
   ];
   const baselines = [
     ["changing_floris_lookup", "Static FLORIS lookup"],
     ["changing_greedy_alignment", "Greedy alignment"],
   ];
   let layout, active, frame = 0, timer, generation = 0;
+  let localReplayData;
   const cached = new Map();
   const total = (values) => values.reduce((sum, value) => sum + value, 0);
 
-  function fetchJson(path) {
+  function readReplayJson(name) {
+    if (localFiles) {
+      // The browser can load a classic script beside the HTML file without using fetch().
+      localReplayData ??= new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "replay/local-data.js";
+        script.onload = () => resolve(window.wakeReplayLocalData);
+        script.onerror = () => reject(new Error("Could not load local replay data"));
+        document.head.append(script);
+      });
+      return localReplayData.then((data) => {
+        if (!data || !Object.hasOwn(data, name)) throw new Error(`Missing replay data: ${name}`);
+        return data[name];
+      });
+    }
+    const path = `replay/${name}.json`;
     return fetch(path).then((response) => {
       if (!response.ok) throw new Error(`Could not load ${path}`);
       return response.json();
@@ -42,8 +61,8 @@
     if (!cached.has(id)) {
       const src = `replay/${id}`;
       const image = new Image();
-      image.src = `${src}.png?v=2`;
-      const request = Promise.all([fetchJson(`${src}.json`), image.decode()])
+      image.src = `${src}.png`;
+      const request = Promise.all([readReplayJson(id), image.decode()])
         .then(([rows]) => ({ rows, image }))
         .catch((error) => { cached.delete(id); throw error; });
       cached.set(id, request);
@@ -67,10 +86,10 @@
     }
     addControllerGroup("Constant-wind training", arms.map(([id, name]) => [`constant_${id}`, name]));
     if (!constant) addControllerGroup("Baselines", baselines);
-    const sameArm = previous.replace(/^(changing|constant)_/, "");
+    const arm = (value) => value.replace(/^(changing|constant)_/, "");
     const available = [...controller.options];
     const choice = available.find((option) => option.value === previous)
-      ?? available.find((option) => option.value.endsWith(sameArm));
+      ?? available.find((option) => arm(option.value) === arm(previous));
     if (choice) controller.value = choice.value;
   }
 
@@ -237,12 +256,14 @@
     }, 240);
   });
   new ResizeObserver(draw).observe(canvas);
-  fetchJson("replay/layout.json?v=2").then((meta) => {
+  readReplayJson("layout").then((meta) => {
     layout = meta;
     setControllers();
     load();
   }).catch(() => {
     status.hidden = false;
-    status.textContent = "The layout could not load. Reload the page to try again.";
+    status.textContent = localFiles
+      ? "The replay files could not load. Keep this page beside its replay folder or use the hosted website."
+      : "The layout could not load. Reload the page to try again.";
   });
 })();

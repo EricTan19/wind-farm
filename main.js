@@ -5,6 +5,8 @@ const { runs, winds } = window.wakeSteeringData;
 const policies = {
   shared_reward: { label: "Shared-reward IPPO", color: "#22604d", shape: "shared" },
   difference_reward: { label: "Difference-reward IPPO", color: "#a44627", shape: "difference" },
+  mappo_shared_reward: { label: "Shared-reward MAPPO", color: "#006b80", shape: "mappo-shared" },
+  mappo_difference_reward: { label: "Difference-reward MAPPO", color: "#8d3b72", shape: "mappo-difference" },
   floris_lookup: { label: "Static FLORIS lookup", color: "#425b90", shape: "lookup" },
   greedy_alignment: { label: "Greedy alignment", color: "#566a62", shape: "greedy" },
 };
@@ -18,9 +20,9 @@ const windNames = {
 };
 
 const captions = {
-  main: "The IPPO series each average three seeds per trace. The lookup and greedy alignment each ran once per trace.",
-  transfer: "Both policies trained at fixed wind. Each series averages five seeds per selected changing-wind trace.",
-  constant: "Both policies trained and tested at 8 m/s and 270°. Each series averages five matched seeds.",
+  main: "Each learned controller averages three matched seeds per trace. IPPO and MAPPO share one lookup and one greedy rollout per trace.",
+  transfer: "The learned controllers trained at fixed wind. Each series averages five matched seeds per changing-wind trace.",
+  constant: "The learned controllers trained and tested at 8 m/s and 270°. Each series averages five matched seeds.",
 };
 
 const view = {

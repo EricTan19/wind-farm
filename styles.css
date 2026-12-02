@@ -105,9 +105,13 @@ thead th { border-top: 1px solid var(--line); color: var(--muted); font-size: .7
 .dot { display: inline-block; height: 11px; width: 11px; background: var(--policy-color); border-radius: 50%; flex: 0 0 11px; }
 .marker .dot { width: 15px; height: 15px; box-shadow: 0 0 0 1.5px #fffffa; }
 .dot.difference { border-radius: 2px; }
+.dot.mappo-shared { border-radius: 0; clip-path: polygon(50% 0, 100% 94%, 0 94%); }
+.dot.mappo-difference { border-radius: 0; clip-path: polygon(24% 0, 100% 0, 76% 100%, 0 100%); }
 .dot.lookup { border-radius: 1px; transform: rotate(45deg); }
 .dot.greedy { background: transparent; border: 2px solid var(--policy-color); }
 .marker .dot.greedy { background: #fffffa; }
+.comparison-sources { display: flex; flex-wrap: wrap; gap: 4px 15px; margin-left: auto; }
+.comparison-sources .data-link { margin-left: 0; }
 .axis-note { color: var(--muted); font-size: .74rem; padding: 0 18px 16px 25px; }
 .axis-note span { color: var(--evergreen); font-size: 1rem; margin-right: 3px; }
 .details { background: #f8faf4; border-left: 1px solid #e0e6dc; }
@@ -207,6 +211,7 @@ figcaption { padding: 12px 22px; border-top: 1px solid #e0e6dc; color: var(--mut
   .figure-controls select { padding: 6px; min-width: 0; max-width: 100%; }
   .figure-controls label { min-width: 0; }
   .data-link { margin-left: 0; margin-right: auto; padding: 2px 0; }
+  .comparison-sources { margin-left: 0; }
   .plot-shell { padding-inline: 4px; }
   .plot { height: 290px; }
   .details { border-left: 0; border-top: 1px solid #e0e6dc; }
