@@ -21,7 +21,7 @@ const windNames = {
 
 const captions = {
   main: "Each learned controller averages three matched seeds per trace. IPPO and MAPPO share one lookup and one greedy rollout per trace.",
-  transfer: "The learned controllers trained at fixed wind. Each series averages five matched seeds per changing-wind trace.",
+  transfer: "Each learned controller averages five matched seeds per trace. Greedy alignment and static FLORIS lookup each reuse one rollout per trace from the changing-wind comparison.",
   constant: "The learned controllers trained and tested at 8 m/s and 270°. Each series averages five matched seeds.",
 };
 
@@ -43,8 +43,14 @@ let shown = [];
 let selected = "shared_reward";
 
 function getRows() {
-  const filtered = runs.filter(row => row.test === view.test.value &&
-    (view.wind.value === "all" || view.wind.value === row.wind));
+  const test = view.test.value;
+  const wind = view.wind.value;
+  const filtered = runs.filter(row => {
+    if (wind !== "all" && row.wind !== wind) return false;
+    const sharedBaseline = test === "transfer" && row.test === "main" &&
+      (row.controller === "floris_lookup" || row.controller === "greedy_alignment");
+    return row.test === test || sharedBaseline;
+  });
 
   const group = new Map();
   for (const row of filtered) {
