@@ -292,6 +292,25 @@ def launch(output, item, threads):
     return farm.read_json(summary)
 
 
+def collect_delegated_case(output, item):
+    """Wait for an imported result when another machine owns this case."""
+    manifest = output / "delegated_cases.json"
+    inbox = task_folder(output / ".delegated-results", item) / "summary.json"
+    waiting = False
+    while manifest.is_file() and list(item) in farm.read_json(manifest):
+        if inbox.is_file():
+            result = farm.read_json(inbox)
+            if result["status"] != "completed" or result["inputs"] != inputs_signature(output, item):
+                raise ValueError(f"Delegated result has different inputs: {inbox}")
+            farm.save_json(task_folder(output, item) / "summary.json", result)
+            return True
+        if not waiting:
+            print(f"Waiting for delegated FAST.Farm result: {item}", flush=True)
+            waiting = True
+        time.sleep(10)
+    return False
+
+
 def paired_differences(rows):
     index = {(r["training"], r["wind"], r["arm"], r["seed"]): r for r in rows}
     differences = []
@@ -383,7 +402,9 @@ def main():
     output = args.output.resolve()
     if args.worker:
         scenario, wind, arm, seed = args.worker
-        worker(output, (scenario, wind, arm, int(seed)), args.threads, args.smoke)
+        item = (scenario, wind, arm, int(seed))
+        if args.smoke or not collect_delegated_case(output, item):
+            worker(output, item, args.threads, args.smoke)
         return
     if min(args.jobs, args.threads) < 1:
         parser.error("Use a positive number of jobs and threads")
