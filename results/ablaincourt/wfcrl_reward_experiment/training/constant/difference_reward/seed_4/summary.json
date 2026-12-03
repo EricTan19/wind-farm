@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "scenario": "constant",
+  "arm": "difference_reward",
+  "seed": 4,
+  "protocol_sha256": "4b5780e2093d799d8b51e348416aae9ea131fc206ac5e68d83d9edf93228d81c",
+  "argv": [
+    "C:\\_Aldo\\wind-farm\\external\\wfcrl-benchmark\\algos\\baseline_ippo.py",
+    "--seed",
+    "4",
+    "--env-id",
+    "Dec_Ablaincourt_Floris",
+    "--total-timesteps",
+    "200000",
+    "--scenario",
+    "constant",
+    "--episode-length",
+    "150",
+    "--num-steps",
+    "2048",
+    "--load-coef",
+    "1",
+    "--no-track",
+    "--no-cuda"
+  ],
+  "collected_decisions": 198656,
+  "counterfactual_solver_queries": 1229725,
+  "wall_seconds": 9616.202999999998,
+  "checkpoint_sha256": {
+    "runs\\Dec_Ablaincourt_Floris__baseline_ippo__constant_4__1796117872\\baseline_ippo.cleanrl_model_0": "d83af3a6d74fd513a583bde9b382bf58300821dc775c34032fa9c89ba19c9474",
+    "runs\\Dec_Ablaincourt_Floris__baseline_ippo__constant_4__1796117872\\baseline_ippo.cleanrl_model_1": "c9e3ddea464d01539e64152f8a6616c6002c22ddeb7b7b4793340e8653a28881",
+    "runs\\Dec_Ablaincourt_Floris__baseline_ippo__constant_4__1796117872\\baseline_ippo.cleanrl_model_2": "c62ffa17b4e5c5d96128709f1ee5fff7c65e7255631b14b06bbba8bfe072b4cf",
+    "runs\\Dec_Ablaincourt_Floris__baseline_ippo__constant_4__1796117872\\baseline_ippo.cleanrl_model_3": "39266b7e16f0b74dc5d8e364e8198f315915fddd28eb6fe4e069b2de14d088bb",
+    "runs\\Dec_Ablaincourt_Floris__baseline_ippo__constant_4__1796117872\\baseline_ippo.cleanrl_model_4": "c66e9df4ff9403fe691f965d6bff75e0becd76eb9ff0b02df48205e3cc115628",
+    "runs\\Dec_Ablaincourt_Floris__baseline_ippo__constant_4__1796117872\\baseline_ippo.cleanrl_model_5": "34155ce7d7e1df726f362340e2f5ed58eda401c69704352ea9645017a75a3663",
+    "runs\\Dec_Ablaincourt_Floris__baseline_ippo__constant_4__1796117872\\baseline_ippo.cleanrl_model_6": "4aed1cd5553dc541ac48eaaf4c44d6c247c02ba83f622c47e75a45c1470bdebe"
+  }
+}

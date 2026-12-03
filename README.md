@@ -391,6 +391,21 @@ Add `--smoke` to the FAST.Farm command for a 60-second fixed-wind policy check.
 The full native batch writes comparable energy and measured yaw travel to
 `fastfarm_comparison.json`. FLORIS reports yaw-target travel separately.
 
+### Ablaincourt presentation results
+
+The seven-turbine experiment completed 16 training runs and all 64 FLORIS
+rollouts. The archived FAST.Farm snapshot contains 57 of 64 verified rollouts
+and records the seven missing cases. The IPPO figures pair policies by seed
+and wind within each training regime.
+
+- [FAST.Farm changing-wind comparison](results/ablaincourt/figures/fastfarm_changing_wind.pdf)
+- [FAST.Farm paired reward comparison](results/ablaincourt/figures/fastfarm_paired_reward_effect.pdf)
+- [FLORIS changing-wind comparison](results/ablaincourt/figures/floris_changing_wind.pdf)
+- [Verified FAST.Farm snapshot](results/ablaincourt/figures/fastfarm_snapshot.json)
+
+Regenerate the figures from the archived reports with
+`python plot_ablaincourt_results.py`.
+
 ## Sources
 
 - [WFCRL paper](https://arxiv.org/abs/2501.13592)

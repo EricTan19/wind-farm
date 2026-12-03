@@ -1,0 +1,19 @@
+{
+  "wind": "crosses_270",
+  "score": 82.17554009814052,
+  "energy_kwh": 3752.6753285857076,
+  "yaw_travel_deg": 169.43019745498896,
+  "final_yaw_deg": [
+    40.0,
+    3.6451098918914795,
+    -4.082675933837891,
+    40.0,
+    40.0,
+    40.0,
+    0.06595494598150253
+  ],
+  "training": "changing",
+  "arm": "difference_reward",
+  "seed": 2,
+  "inflow": "changing"
+}

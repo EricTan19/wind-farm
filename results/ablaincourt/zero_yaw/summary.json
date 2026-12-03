@@ -1,0 +1,45 @@
+{
+  "policy": "zero_yaw_increment_from_zero_initial_yaw",
+  "environment": "Ablaincourt_Floris",
+  "simulator": "FLORIS 3.5 (steady state; no wake or actuator dynamics)",
+  "seed": 0,
+  "wind_speed_m_s": 8.0,
+  "wind_direction_deg": 270.0,
+  "num_turbines": 7,
+  "steps": 150,
+  "interval_seconds": 60.0,
+  "represented_duration_hours": 2.5,
+  "mean_farm_power_mw": 8.534315116415039,
+  "energy_mwh": 21.335787791037593,
+  "mean_turbine_power_mw": [
+    1.6913266483808496,
+    0.3963019655691529,
+    1.6887079220567482,
+    1.311322203906627,
+    1.3002654350460645,
+    1.2096917323342287,
+    0.9366992091213727
+  ],
+  "yaw_travel_deg_total": 0.0,
+  "max_abs_yaw_deg": 0.0,
+  "wfcrl_reward_sum_load_coef_1": 320.57994342086636,
+  "load_indicator": "FLORIS upstream proxy, not physical fatigue damage",
+  "wall_seconds": 2.6296796000005997,
+  "python_version": "3.11.14",
+  "wfcrl_commit": "6634d468c12d00d8d6b0950684bcd67a55f02551",
+  "package_versions": {
+    "WFCRL": "0.0.1",
+    "FLORIS": "3.5",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "mpi4py": "4.1.2"
+  },
+  "floris_config_sha256": "b923483b76da20ba5027f4b3a6bed45137ff200136a0a8b9a6e254684dc025ed",
+  "checks": {
+    "zero_yaw": true,
+    "constant_inflow_constant_power": true,
+    "native_w_to_mw": true,
+    "completed_horizon": true
+  },
+  "interpretation": "Installation baseline, not a reproduction of a trained policy or a dynamic evaluation."
+}

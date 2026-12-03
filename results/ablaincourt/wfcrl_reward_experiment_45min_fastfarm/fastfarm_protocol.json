@@ -1,0 +1,73 @@
+{
+  "training_protocol_sha256": "a27de659a9f4d1127998df5906a0a6ffb4f31ca325b4020110664e56cf5fd463",
+  "workflow_sha256": "283029aa606cf5f27bdff385f1f0971b6fe431e7f0dd9714d0e5f15cbfa4b582",
+  "native_runtime_sha256": "8f3e3ceef8580accbcf164c9a23dd6041a99ebbc9f771dcee1a6f81c66484a69",
+  "controllers": {
+    "original_openfast_sha256": "ef236a522df90687ec60ae0112374767d00768d21e4de6910818396649a1565d",
+    "stack_reserve_bytes": 268435456,
+    "compiler": "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0",
+    "openfast_sha256": "8f3e3ceef8580accbcf164c9a23dd6041a99ebbc9f771dcee1a6f81c66484a69",
+    "mpi_sha256": "fa9758a6bf20a3c09494afd0688432d9c7aa23581361dc8c7edd0855f81594fe",
+    "DISCON": {
+      "upstream_sha256": "ee13cafa2c07d5063b6e67bdbddf0ba722cd9772a8c339a329bbf28db18ef675",
+      "source_sha256": "4264f2217bd649e16f53ada776f64e2eaba8d8ae749a0ade6a5553cb0c8b808f",
+      "library_sha256": "8fa3cc9abf329260ea9ce458d07310ce25325315e81ca1f755ccae83c7e0faa2",
+      "build_command": [
+        "C:\\_Aldo\\wind-farm\\external\\mingw64\\bin\\gfortran.exe",
+        "-shared",
+        "-fPIC",
+        "-cpp",
+        "-DIMPLICIT_DLLEXPORT",
+        "-ffree-line-length-none",
+        "-fdefault-real-8",
+        "-fallow-argument-mismatch",
+        "-O2",
+        "external\\fastfarm-controllers\\DISCON.F90",
+        "-o",
+        "external\\fastfarm-controllers\\DISCON_WT1.dll",
+        "-static-libgfortran",
+        "-static-libgcc"
+      ]
+    },
+    "SC_DLL": {
+      "upstream_sha256": "117f7a21b817462ee4a0f3151e65fb6b5b296c52bf6f663b39debe376fb90a5f",
+      "source_sha256": "9ce1999a59154d2343f64e242cf517df5d55298707f052d494c779fb51393fc9",
+      "library_sha256": "6389c17b7e873b50e5c3553a1dcf58c8dd694ef7cae8ecbf6525a8621ae27149",
+      "build_command": [
+        "C:\\_Aldo\\wind-farm\\external\\mingw64\\bin\\gfortran.exe",
+        "-shared",
+        "-fPIC",
+        "-cpp",
+        "-DIMPLICIT_DLLEXPORT",
+        "-ffree-line-length-none",
+        "-fdefault-real-8",
+        "-fallow-argument-mismatch",
+        "-O2",
+        "external\\fastfarm-controllers\\SC_DLL.F90",
+        "-o",
+        "external\\fastfarm-controllers\\SC_DLL.dll",
+        "-static-libgfortran",
+        "-static-libgcc",
+        "external\\fastfarm-controllers\\mpi_aliases.s",
+        "-IC:\\_Aldo\\wind-farm\\.venv-ab\\Library\\include",
+        "C:\\_Aldo\\wind-farm\\.venv-ab\\Library\\lib\\impi.lib"
+      ]
+    }
+  },
+  "lookup_sha256": "44cda4008809e05e84f165006c58b380b557e10132d3be5603e83e9e9d527d23",
+  "threads_per_worker": 1,
+  "layout": "Dec_Ablaincourt_Fastfarm",
+  "reference": {
+    "warmup_s": 30,
+    "steps": 900,
+    "decision_interval_s": 3.0
+  },
+  "changing": {
+    "warmup_s": 300,
+    "duration_s": 2700,
+    "decision_interval_s": 60
+  },
+  "yaw_limits": "WFCRL \u00b15 degree increment, \u00b140 degree target, prior-command 10% actuation gate; native reference turbine yaw motor, all controllers at matched decision times.",
+  "observation": "WFCRL commanded yaw target and causal turbine-local FAST.Farm wind speed/direction. Lookups use the upstream turbine wind estimate.",
+  "wind": "8 m/s and 270 degrees for the reference; the frozen held-out time series for transfer and changing."
+}

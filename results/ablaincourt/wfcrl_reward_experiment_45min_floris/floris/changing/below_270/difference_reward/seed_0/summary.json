@@ -1,0 +1,19 @@
+{
+  "wind": "below_270",
+  "score": 96.16048103176774,
+  "energy_kwh": 4882.099098940287,
+  "yaw_travel_deg": 278.1686096191406,
+  "final_yaw_deg": [
+    -40.0,
+    -40.0,
+    -40.0,
+    -38.168609619140625,
+    -40.0,
+    -40.0,
+    40.0
+  ],
+  "training": "changing",
+  "arm": "difference_reward",
+  "seed": 0,
+  "inflow": "changing"
+}

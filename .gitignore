@@ -71,3 +71,10 @@ results/**/simulator/
 /results/ablaincourt/wfcrl_reward_experiment/**/console.log
 /results/ablaincourt/wfcrl_reward_experiment/**/events.out.tfevents.*
 /results/ablaincourt/wfcrl_reward_experiment/**/plot.png
+
+# Publish the native input manifests and the verified snapshot under figures.
+# The working directory also contains lock files, retry logs and raw outputs.
+/results/ablaincourt/wfcrl_reward_experiment_45min_fastfarm/*
+!/results/ablaincourt/wfcrl_reward_experiment_45min_fastfarm/protocol.json
+!/results/ablaincourt/wfcrl_reward_experiment_45min_fastfarm/fastfarm_protocol.json
+!/results/ablaincourt/wfcrl_reward_experiment_45min_fastfarm/native_lookup.json
