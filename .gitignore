@@ -67,6 +67,10 @@ results/**/simulator/
 !/results/wfcrl_reward_experiment_45min/fastfarm_protocol.json
 !/results/wfcrl_reward_experiment_45min/fastfarm_comparison.json
 !/results/wfcrl_reward_experiment_45min/floris_comparison.json
+!/results/wfcrl_reward_experiment_45min/constant_baselines/
+/results/wfcrl_reward_experiment_45min/constant_baselines/*
+!/results/wfcrl_reward_experiment_45min/constant_baselines/fastfarm_comparison.json
+!/results/wfcrl_reward_experiment_45min/constant_baselines/constant_wind_comparison.json
 
 # MAPPO's simulator output, local trainer copy, and checkpoints are generated.
 /results/wfcrl_mappo_experiment_45min/*

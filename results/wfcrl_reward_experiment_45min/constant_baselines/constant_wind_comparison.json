@@ -1,0 +1,69 @@
+{
+  "status": "completed",
+  "wind_speed_m_s": 8.0,
+  "wind_direction_deg": 270.0,
+  "scored_duration_s": 2700,
+  "warmup_s": 30,
+  "decision_interval_s": 3,
+  "source_sha256": {
+    "results/wfcrl_reward_experiment_45min/constant_baselines/fastfarm_comparison.json": "cf0527d79e6b8832a4f6570a9a53891587793a25ebb2f71089eee6323ae96000",
+    "results/wfcrl_reward_experiment_45min/fastfarm_comparison.json": "a5d1ce461121a29f4a83cf6dd2a0df1482b7310bb9550715cdd1d651bd6eaf6c",
+    "results/wfcrl_mappo_experiment_45min/fastfarm_comparison.json": "0f7323f5c1293637d044187af46e2d5a753da367e5a481bddd24ad65d54b62c3"
+  },
+  "comparisons": [
+    {
+      "algorithm": "Baselines",
+      "controller": "floris_lookup",
+      "rollouts": 1,
+      "energy_kwh": 2343.491125308579,
+      "mean_farm_power_mw": 3.124654833744772,
+      "yaw_travel_deg": 79.75602824431928,
+      "energy_gain_vs_greedy_pct": 11.80430057631321
+    },
+    {
+      "algorithm": "Baselines",
+      "controller": "greedy_alignment",
+      "rollouts": 1,
+      "energy_kwh": 2096.0652794469243,
+      "mean_farm_power_mw": 2.7947537059292324,
+      "yaw_travel_deg": 8.878552453199525,
+      "energy_gain_vs_greedy_pct": 0.0
+    },
+    {
+      "algorithm": "IPPO",
+      "controller": "difference_reward",
+      "rollouts": 5,
+      "energy_kwh": 2297.9951720269087,
+      "mean_farm_power_mw": 3.063993562702545,
+      "yaw_travel_deg": 94.74907757222688,
+      "energy_gain_vs_greedy_pct": 9.633759719223356
+    },
+    {
+      "algorithm": "IPPO",
+      "controller": "shared_reward",
+      "rollouts": 5,
+      "energy_kwh": 2354.674099217564,
+      "mean_farm_power_mw": 3.139565465623419,
+      "yaw_travel_deg": 86.35017978095938,
+      "energy_gain_vs_greedy_pct": 12.337822791419818
+    },
+    {
+      "algorithm": "MAPPO",
+      "controller": "difference_reward",
+      "rollouts": 5,
+      "energy_kwh": 2344.746388967049,
+      "mean_farm_power_mw": 3.126328518622732,
+      "yaw_travel_deg": 82.10354978290468,
+      "energy_gain_vs_greedy_pct": 11.864187244480418
+    },
+    {
+      "algorithm": "MAPPO",
+      "controller": "shared_reward",
+      "rollouts": 5,
+      "energy_kwh": 2342.6395805216434,
+      "mean_farm_power_mw": 3.1235194406955245,
+      "yaw_travel_deg": 89.30156468205433,
+      "energy_gain_vs_greedy_pct": 11.763674704815541
+    }
+  ]
+}

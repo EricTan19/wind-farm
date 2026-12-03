@@ -29,9 +29,17 @@ is the sum of measured turbine motion in degrees.
 | Constant | Changing | 15 | 2,411.4 / 80.1 | 2,599.0 / 64.3 |
 | Changing | Changing | 9 | 2,822.9 / 41.1 | 2,775.4 / 42.0 |
 
-The six baseline rollouts bring the total to **64**. Across the three changing
-winds, static FLORIS lookup averaged **3,020.3 kWh and 144.3°** and led on energy
-on each trace. Greedy alignment averaged **2,764.4 kWh and 65.6°**.
+The original **64-rollout IPPO batch** includes six conventional baseline runs
+on the three changing winds. Static FLORIS lookup averaged **3,020.3 kWh and
+144.3°** and led on energy on each trace. Greedy alignment averaged **2,764.4 kWh
+and 65.6°**.
+
+Two additional baseline rollouts used the same 45-minute constant-wind test
+at 8 m/s and 270°. Shared-reward IPPO averaged **2,354.7 kWh**, a **12.3%** gain
+over greedy alignment (**2,096.1 kWh**). Static FLORIS lookup generated
+**2,343.5 kWh**. The [six-controller comparison](results/wfcrl_reward_experiment_45min/constant_baselines/constant_wind_comparison.json)
+reports energy and measured yaw travel for both baselines and both reward
+variants of IPPO and MAPPO.
 
 On the same held-out winds and matched seeds, changing-wind training increased
 shared-reward IPPO's mean energy by **20.2%** and reduced yaw travel by **38.7°**

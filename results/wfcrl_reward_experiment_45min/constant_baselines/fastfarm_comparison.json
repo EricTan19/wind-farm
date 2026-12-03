@@ -1,0 +1,121 @@
+{
+  "status": "completed",
+  "completed_rollouts": 2,
+  "planned_rollouts": 2,
+  "failures": [],
+  "comparisons": [
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "floris_lookup",
+      "runs": 1,
+      "energy_kwh": 2343.491125308579,
+      "yaw_travel_deg": 79.75602824431928,
+      "score": 1543.8783686775473
+    },
+    {
+      "training": "constant",
+      "inflow": "constant",
+      "arm": "greedy_alignment",
+      "runs": 1,
+      "energy_kwh": 2096.0652794469243,
+      "yaw_travel_deg": 8.878552453199525,
+      "score": 1351.255263898085
+    }
+  ],
+  "paired_differences": [],
+  "runs": [
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "constant_8ms_270",
+          "floris_lookup",
+          -1
+        ],
+        "native_protocol_sha256": "a8d26bde03ffc197327bf2e6ff8e5473ad8c7177758159d4a3e694fc2d71a16b",
+        "checkpoint_sha256": {},
+        "inflow": [
+          [
+            8.0,
+            270.0
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "floris_lookup",
+      "wind": "constant_8ms_270",
+      "inflow": "constant",
+      "seed": -1,
+      "warmup_s": 30,
+      "duration_s": 2700.0,
+      "decision_interval_s": 3.0,
+      "energy_kwh": 2343.491125308579,
+      "yaw_travel_deg": 79.75602824431928,
+      "commanded_yaw_deg": 60.0,
+      "wall_seconds": 2414.9865483338945,
+      "score": 1543.8783686775473,
+      "energy_mwh": 2.343491125308579,
+      "mean_turbine_power_mw": [
+        1.2644527369723957,
+        0.6677861472122801,
+        1.1924159495600954
+      ],
+      "actual_yaw_travel_deg": [
+        35.96959257834476,
+        33.46891019183092,
+        10.31752547414359
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.4645290076733,
+      "native_vs_mpi_power_max_abs_error_mw": 0.26923044140600005,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    },
+    {
+      "status": "completed",
+      "inputs": {
+        "case": [
+          "constant",
+          "constant_8ms_270",
+          "greedy_alignment",
+          -1
+        ],
+        "native_protocol_sha256": "a8d26bde03ffc197327bf2e6ff8e5473ad8c7177758159d4a3e694fc2d71a16b",
+        "checkpoint_sha256": {},
+        "inflow": [
+          [
+            8.0,
+            270.0
+          ]
+        ]
+      },
+      "training": "constant",
+      "arm": "greedy_alignment",
+      "wind": "constant_8ms_270",
+      "inflow": "constant",
+      "seed": -1,
+      "warmup_s": 30,
+      "duration_s": 2700.0,
+      "decision_interval_s": 3.0,
+      "energy_kwh": 2096.0652794469243,
+      "yaw_travel_deg": 8.878552453199525,
+      "commanded_yaw_deg": 0.0,
+      "wall_seconds": 2452.2758993748575,
+      "score": 1351.255263898085,
+      "energy_mwh": 2.096065279446924,
+      "mean_turbine_power_mw": [
+        1.7070020481883996,
+        0.5852419699492236,
+        0.5025096877916089
+      ],
+      "actual_yaw_travel_deg": [
+        3.6669655782825465,
+        2.9017975417809785,
+        2.309789333135999
+      ],
+      "max_abs_measured_yaw_rate_deg_s": 0.00512349139899,
+      "native_vs_mpi_power_max_abs_error_mw": 0.2674588281250001,
+      "energy_integration": "Trapezoid of native GenPwr at 0.1 s, excluding warmup."
+    }
+  ]
+}
