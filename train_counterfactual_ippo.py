@@ -2,7 +2,6 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-import fcntl
 import os
 from pathlib import Path
 import subprocess
@@ -11,6 +10,7 @@ import time
 
 import numpy as np
 import torch
+from filelock import FileLock
 from torch import nn
 from torch.distributions import Normal
 
@@ -319,8 +319,7 @@ def main():
         train(output, arm, int(seed))
         return
     output.mkdir(parents=True, exist_ok=True)
-    with (output / ".training.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with FileLock(str(output / ".training.lock"), timeout=0):
         spec = protocol(output, args.updates)
         if not args.prepare:
             training_report(output, spec, args.jobs)

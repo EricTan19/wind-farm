@@ -3,9 +3,11 @@
 # This is deliberately a small, resolved-at-install-time specification rather
 # than the macOS/Python-3.11 snapshot in requirements-reproduction-lock.txt.
 # It is installed only into the notebook's private virtual environment.
-numpy>=1.26.4,<2
+numpy>=1.26.4,<2; python_version < '3.13'
+numpy>=2.1,<2.3; python_version >= '3.13'
 pandas==2.2.*
-PyYAML==6.0.1
+PyYAML==6.0.1; python_version < '3.13'
+PyYAML>=6.0.2,<7; python_version >= '3.13'
 gymnasium==0.29.1
 pettingzoo==1.24.3
 FLORIS==3.5
@@ -17,3 +19,4 @@ tyro==0.8.3
 stable-baselines3==2.1.0
 seaborn>=0.13,<0.14
 python-dotenv>=1,<2
+filelock>=3,<4

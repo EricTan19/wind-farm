@@ -1,4 +1,6 @@
 .venv/
+.wind-farm-notebook-venv/
+.wind-farm-python314-check/
 .cache/
 __pycache__/
 .pytest_cache/
