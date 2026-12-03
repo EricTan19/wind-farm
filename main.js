@@ -22,7 +22,7 @@ const windNames = {
 const captions = {
   main: "Each learned controller averages three matched seeds per trace. IPPO and MAPPO share one lookup and one greedy rollout per trace.",
   transfer: "Each learned controller averages five matched seeds per trace. Greedy alignment and static FLORIS lookup each reuse one rollout per trace from the changing-wind comparison.",
-  constant: "The learned controllers trained and tested at 8 m/s and 270°. Each series averages five matched seeds.",
+  constant: "All controllers were tested at 8 m/s and 270°. Each learned controller averages five matched seeds. Greedy alignment and static FLORIS lookup each ran once.",
 };
 
 const view = {
@@ -33,6 +33,7 @@ const view = {
   markers: document.querySelector("#markers"),
   table: document.querySelector("#controller-table"),
   caption: document.querySelector("#figure-caption"),
+  fixedBaselineSource: document.querySelector("#fixed-baseline-source"),
   scope: document.querySelector("#plot-scope"),
   selection: document.querySelector("#selection"),
 };
@@ -213,6 +214,7 @@ function rebuild() {
   }
 
   view.scope.textContent = windNames[view.wind.value];
+  if (view.fixedBaselineSource) view.fixedBaselineSource.hidden = view.test.value !== "constant";
   const trace = winds[view.wind.value];
   const range = trace ? " Recorded wind direction ranged from " +
     decimals.format(Math.min(...trace.map(sample => sample[1]))) + "° to " +

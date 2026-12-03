@@ -7,9 +7,9 @@
   <meta name="description" content="A Turb3Row1 research project comparing shared and counterfactual rewards for IPPO and MAPPO. Explore 45-minute FAST.Farm results and wake replays by wind trace.">
   <title>Wake steering under changing winds</title>
   <link rel="stylesheet" href="styles.css?v=3">
-  <script src="data.js?v=3" defer></script>
-  <script src="main.js?v=4" defer></script>
-  <script src="replay.js?v=3" defer></script>
+  <script src="data.js?v=5" defer></script>
+  <script src="main.js?v=5" defer></script>
+  <script src="replay.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#purpose">Skip to project</a>
@@ -37,7 +37,7 @@
       <dl class="wrap scope-grid">
         <div><dt>Turb3Row1</dt><dd>Three turbines in a row</dd></div>
         <div><dt>3</dt><dd>Held-out wind traces</dd></div>
-        <div><dt>122</dt><dd>Unique FAST.Farm rollouts</dd></div>
+        <div><dt>124</dt><dd>Unique FAST.Farm rollouts</dd></div>
         <div><dt>45 min</dt><dd>Scored per rollout</dd></div>
       </dl>
     </div>
@@ -111,12 +111,12 @@
         <div><h3>Shared reward</h3><p>Each agent receives normalized farm power minus the WFCRL load penalty.</p></div>
         <div><h3>Difference reward</h3><p>From the same farm score, subtract the FLORIS score if this turbine held its previous yaw target under the same wind while the other turbines kept their applied targets.</p></div>
       </div>
-      <p class="learning-split">Both reward variants use nominal 150-step episodes, a 200,000-step budget, and matched training winds. Changing-wind training uses records before 2018, validation uses 2018 records, and final tests use three 2019 traces. MAPPO adds 58 learned-controller rollouts and reuses the six original baseline runs.</p>
+      <p class="learning-split">Both reward variants use nominal 150-step episodes, a 200,000-step budget, and matched training winds. Changing-wind training uses records before 2018, validation uses 2018 records, and final tests use three 2019 traces. The algorithms share the same baseline runs.</p>
       <div class="table-wrap experiment-table">
         <table>
           <thead><tr><th scope="col">Training wind</th><th scope="col">FAST.Farm test wind</th><th scope="col">Design</th><th scope="col">Unique rollouts</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Constant</th><td>Constant, 8 m/s at 270°</td><td>Two algorithms × two rewards × five seeds</td><td>20</td></tr>
+            <tr><th scope="row">Constant</th><td>Constant, 8 m/s at 270°</td><td>Two algorithms × two rewards × five seeds, plus two baseline runs</td><td>22</td></tr>
             <tr><th scope="row">Constant</th><td>Changing, held out</td><td>Two algorithms × two rewards × five seeds × three winds</td><td>60</td></tr>
             <tr><th scope="row">Changing</th><td>Changing, held out</td><td>Two algorithms × two rewards × three seeds × three winds, plus six baseline runs</td><td>42</td></tr>
           </tbody>
@@ -133,7 +133,7 @@
       <div class="method-grid validation-grid">
         <article><h3>Units and limiting cases</h3><p>Integrate native generator power in kW at 0.1 s resolution over the scored window. Unit tests check zero energy at zero power, repeatability under constant inflow, and zero relative yaw when facing the wind.</p></article>
         <article><h3>Paper reproduction</h3><p>At 8 m/s and 270°, five Scenario I seeds gave <strong>239.49 ± 2.38</strong> in normalized FLORIS episode score. WFCRL Table 7 reports <strong>239.5 ± 2.4</strong>.</p></article>
-        <article><h3>Measured yaw-rate exceedances</h3><p>Measured yaw rate exceeded the 0.3°/s demand cap in <strong>59 of 64</strong> original rollouts, peaking at <strong>0.471°/s</strong>. It exceeded the cap in <strong>58 of 58</strong> additional MAPPO rollouts, with a peak of <strong>0.473°/s</strong>.</p></article>
+        <article><h3>Measured yaw-rate exceedances</h3><p>Measured yaw rate exceeded the 0.3°/s demand cap in <strong>118 of 124</strong> rollouts, peaking at <strong>0.473°/s</strong>. Among the two fixed-wind baseline runs, static FLORIS lookup exceeded the cap.</p></article>
       </div>
       <p class="split-note">The prescribed winds are held out by year. Results depend on a single benchmark layout, the simulator’s response to yaw, and three changing wind traces. The tests characterize simulator behavior. Field controller performance and fatigue limits were outside the evaluation scope.</p>
       <div class="evidence-links">
@@ -234,6 +234,7 @@
             <div class="comparison-sources">
               <a class="data-link" href="https://github.com/EricTan19/wind-farm/blob/1c5636d/results/wfcrl_reward_experiment_45min/fastfarm_comparison.json">IPPO run data</a>
               <a class="data-link" href="https://github.com/EricTan19/wind-farm/blob/750144c/results/wfcrl_mappo_experiment_45min/fastfarm_comparison.json">MAPPO run data</a>
+              <a class="data-link" id="fixed-baseline-source" href="fixed-wind-baselines.json" hidden>Fixed-wind baseline data</a>
             </div>
           </div>
           <div class="figure-grid">

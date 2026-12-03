@@ -1,0 +1,23 @@
+{
+  "layout": "Dec_Turb3_Row1_Fastfarm",
+  "wind_speed_m_s": 8.0,
+  "wind_direction_deg": 270.0,
+  "scored_duration_s": 2700.0,
+  "warmup_s": 30,
+  "decision_interval_s": 3.0,
+  "source_report_sha256": "cf0527d79e6b8832a4f6570a9a53891587793a25ebb2f71089eee6323ae96000",
+  "runs": [
+    {
+      "arm": "floris_lookup",
+      "energy_kwh": 2343.491125308579,
+      "yaw_travel_deg": 79.75602824431928,
+      "max_abs_measured_yaw_rate_deg_s": 0.4645290076733
+    },
+    {
+      "arm": "greedy_alignment",
+      "energy_kwh": 2096.0652794469243,
+      "yaw_travel_deg": 8.878552453199525,
+      "max_abs_measured_yaw_rate_deg_s": 0.00512349139899
+    }
+  ]
+}

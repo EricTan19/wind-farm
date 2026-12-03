@@ -27,9 +27,10 @@
     ["mappo_difference_reward", "Difference-reward MAPPO"],
   ];
   const baselines = [
-    ["changing_floris_lookup", "Static FLORIS lookup"],
-    ["changing_greedy_alignment", "Greedy alignment"],
+    ["floris_lookup", "Static FLORIS lookup"],
+    ["greedy_alignment", "Greedy alignment"],
   ];
+  const arm = (value) => value.replace(/^(changing|constant)_/, "");
   let layout, active, frame = 0, timer, generation = 0;
   let localReplayData;
   const cached = new Map();
@@ -85,8 +86,8 @@
       addControllerGroup("Changing-wind training", arms.map(([id, name]) => [`changing_${id}`, name]));
     }
     addControllerGroup("Constant-wind training", arms.map(([id, name]) => [`constant_${id}`, name]));
-    if (!constant) addControllerGroup("Baselines", baselines);
-    const arm = (value) => value.replace(/^(changing|constant)_/, "");
+    const baselineRegime = constant ? "constant" : "changing";
+    addControllerGroup("Baselines", baselines.map(([id, name]) => [`${baselineRegime}_${id}`, name]));
     const available = [...controller.options];
     const choice = available.find((option) => option.value === previous)
       ?? available.find((option) => arm(option.value) === arm(previous));
@@ -110,7 +111,7 @@
     if (!layout) return;
     const current = ++generation;
     const id = `${wind.value}_${controller.value}`;
-    const baseline = baselines.some(([name]) => controller.value === name);
+    const baseline = baselines.some(([name]) => arm(controller.value) === name);
     const training = controller.value.startsWith("changing") ? "Changing" : "Constant";
     byId("context").textContent = baseline ? "Baseline rollout" : `${training}-wind training · seed 0`;
     pause();
